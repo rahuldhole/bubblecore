@@ -1,0 +1,44 @@
+@layer bubble.components {
+  /* Inline form controls: strictly NO backdrop-filter */
+  .bc-input,
+  .bc-select {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-inner);
+    background-color: var(--bc-surface);
+    color: var(--bc-fg);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    box-shadow: var(--bc-rim-subtle);
+    transition:
+      border-color var(--bc-duration-fast) ease,
+      box-shadow var(--bc-duration-fast) ease;
+  }
+
+  .bc-select {
+    cursor: pointer;
+  }
+
+  .bc-input::placeholder {
+    color: var(--bc-fg-muted);
+  }
+
+  .bc-input:focus,
+  .bc-select:focus {
+    border-color: var(--bc-accent);
+    box-shadow: 0 0 0 3px var(--bc-accent-subtle);
+    outline: none;
+  }
+
+  .bc-input:disabled,
+  .bc-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .bc-input:hover:not(:disabled),
+  .bc-select:hover:not(:disabled) {
+    border-color: var(--bc-border-strong);
+  }
+}

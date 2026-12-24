@@ -1,0 +1,60 @@
+@layer bubble.components {
+  /* Floating layer: backdrop-filter allowed with semi-opaque fallback */
+  .bc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background-color: var(--bc-surface-backdrop);
+    -webkit-backdrop-filter: blur(var(--bc-blur-sm));
+    backdrop-filter: blur(var(--bc-blur-sm));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--bc-duration-base) ease;
+  }
+
+  .bc-modal-backdrop[data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .bc-modal {
+    --bc-modal-pad: 20px;
+
+    width: min(100%, 440px);
+    padding: var(--bc-modal-pad);
+    border: 1px solid var(--bc-border);
+    border-radius: calc(var(--bc-radius-inner) + var(--bc-modal-pad));
+    background-color: var(--bc-surface-float);
+    box-shadow: var(--bc-rim), var(--bc-shadow-lg);
+    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
+    backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
+    transform: translateY(10px) scale(0.96);
+    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-modal-backdrop[data-state="open"] > .bc-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .bc-modal__title {
+    margin: 0 0 0.45rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .bc-modal__body {
+    margin: 0 0 1.25rem;
+    font-size: 0.9rem;
+    color: var(--bc-fg-muted);
+  }
+
+  .bc-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+}

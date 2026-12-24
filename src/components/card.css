@@ -1,0 +1,39 @@
+@layer bubble.components {
+  /* Inline surface: strictly NO backdrop-filter */
+  .bc-card {
+    --bc-card-pad: var(--bc-pad);
+    --bc-card-radius-inner: var(--bc-radius-inner);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: var(--bc-card-pad);
+    border: 1px solid var(--bc-border);
+    border-radius: calc(var(--bc-card-radius-inner) + var(--bc-card-pad));
+    background-color: var(--bc-surface);
+    box-shadow: var(--bc-rim), var(--bc-shadow-sm);
+    transition:
+      border-color var(--bc-duration-base) var(--bc-ease-spring),
+      box-shadow var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-card__inner {
+    padding: 0.75rem;
+    border-radius: var(--bc-card-radius-inner);
+    background-color: var(--bc-surface-subtle);
+    border: 1px solid var(--bc-border);
+  }
+
+  .bc-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .bc-card__body {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--bc-fg-muted);
+  }
+}

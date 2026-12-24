@@ -1,0 +1,69 @@
+@layer bubble.components {
+  /* Smooth height transition via grid-template-rows: 0fr -> 1fr */
+  .bc-accordion {
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-outer);
+    background-color: var(--bc-surface);
+    box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
+    overflow: hidden;
+  }
+
+  .bc-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--bc-fg);
+    font-size: 0.925rem;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .bc-accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .bc-accordion__trigger::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.75px solid var(--bc-fg-muted);
+    border-bottom: 1.75px solid var(--bc-fg-muted);
+    transform: rotate(45deg);
+    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-accordion[data-state="open"] > .bc-accordion__trigger::after,
+  .bc-accordion[open] > .bc-accordion__trigger::after {
+    transform: rotate(-135deg);
+  }
+
+  .bc-accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-accordion[data-state="open"] > .bc-accordion__panel,
+  .bc-accordion[open] > .bc-accordion__panel {
+    grid-template-rows: 1fr;
+  }
+
+  .bc-accordion__content {
+    overflow: hidden;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    color: var(--bc-fg-muted);
+    transition: padding var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-accordion[data-state="open"] > .bc-accordion__panel > .bc-accordion__content,
+  .bc-accordion[open] > .bc-accordion__panel > .bc-accordion__content {
+    padding: 0 1rem 0.95rem;
+  }
+}

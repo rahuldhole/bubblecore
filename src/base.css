@@ -1,0 +1,85 @@
+@layer bubble.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bc-bg);
+    color: var(--bc-fg);
+    font-family: var(--bc-font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer bubble.base {
+  :is(button, a, input, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--bc-focus-ring);
+    outline-offset: 2px;
+  }
+
+  [data-reduced-motion="true"] {
+    --bc-duration-fast: 0ms;
+    --bc-duration-base: 0ms;
+    --bc-duration-slow: 0ms;
+    --bc-scale-press: 1;
+    --bc-scale-inflate: 1;
+  }
+
+  [data-reduced-motion="true"] *,
+  [data-reduced-motion="true"] *::before,
+  [data-reduced-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --bc-duration-fast: 0ms;
+      --bc-duration-base: 0ms;
+      --bc-duration-slow: 0ms;
+      --bc-scale-press: 1;
+      --bc-scale-inflate: 1;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer bubble.utilities {
+  /* Elevated floating lens surface: ONLY place backdrop-filter is permitted */
+  .bc-lens-float {
+    background-color: var(--bc-surface-float);
+    border: 1px solid var(--bc-border);
+    box-shadow: var(--bc-rim), var(--bc-shadow-lg);
+    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
+    backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
+  }
+
+  /* Inline optical surface: strictly NO backdrop-filter */
+  .bc-surface-inline {
+    background-color: var(--bc-surface);
+    border: 1px solid var(--bc-border);
+    box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
+  }
+}

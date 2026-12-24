@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-physics="damped" data-reduced-motion="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BubbleCore v0.1 Playground</title>
+    <link rel="stylesheet" href="../dist/bubblecore.css" />
+    <style>
+      .pg-wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 4rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .pg-topbar {
+        position: sticky;
+        top: 12px;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        border-radius: var(--bc-radius-pill);
+      }
+
+      .pg-brand {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        padding-left: 0.25rem;
+      }
+
+      .pg-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .pg-hero {
+        padding: 1.5rem 0.25rem 0.5rem;
+      }
+
+      .pg-hero h1 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(1.65rem, 3vw, 2.25rem);
+        letter-spacing: -0.03em;
+      }
+
+      .pg-hero p {
+        margin: 0;
+        color: var(--bc-fg-muted);
+        max-width: 60ch;
+      }
+
+      .pg-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+
+      .pg-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .pg-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--bc-fg-muted);
+        margin: 0 0 0.35rem;
+      }
+
+      .pg-field {
+        display: grid;
+        gap: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="pg-wrap">
+      <header class="pg-topbar bc-lens-float">
+        <div class="pg-brand">BubbleCore v0.1</div>
+        <div class="pg-controls">
+          <div class="bc-segmented" role="group" aria-label="Theme">
+            <button class="bc-segmented__item" data-theme-btn="auto" data-state="active" type="button">Auto</button>
+            <button class="bc-segmented__item" data-theme-btn="light" type="button">Light</button>
+            <button class="bc-segmented__item" data-theme-btn="dark" type="button">Dark</button>
+          </div>
+          <div class="bc-segmented" role="group" aria-label="Physics">
+            <button class="bc-segmented__item" data-physics-btn="damped" data-state="active" type="button">Damped</button>
+            <button class="bc-segmented__item" data-physics-btn="buoyant" type="button">Buoyant</button>
+          </div>
+          <label class="bc-switch" title="Toggle reduced motion">
+            <input class="bc-switch__input" type="checkbox" id="motion-toggle" />
+            <span>Reduced motion</span>
+          </label>
+        </div>
+      </header>
+
+      <section class="pg-hero">
+        <h1>Optical bubble CSS, without the bloat.</h1>
+        <p>
+          Concentric nested radii, floating-only glass blur, damped vs. buoyant physics, and accessible reduced-motion defaults—running strictly from built <code>dist/bubblecore.css</code>.
+        </p>
+      </section>
+
+      <section class="pg-grid">
+        <article class="bc-card">
+          <p class="pg-label">Buttons</p>
+          <div class="pg-row">
+            <button class="bc-btn bc-btn--primary" type="button">Primary</button>
+            <button class="bc-btn" type="button">Default</button>
+            <button class="bc-btn bc-btn--subtle" type="button">Subtle</button>
+            <button class="bc-btn bc-btn--ghost" type="button">Ghost</button>
+          </div>
+          <div class="bc-card__inner">
+            <h2 class="bc-card__title">Concentric Card Geometry</h2>
+            <p class="bc-card__body">
+              Outer radius = inner radius + padding. Inline cards never use <code>backdrop-filter</code>.
+            </p>
+          </div>
+        </article>
+
+        <article class="bc-card">
+          <p class="pg-label">Inputs &amp; Controls</p>
+          <div class="pg-field">
+            <input class="bc-input" type="text" placeholder="Type a bubble label..." aria-label="Bubble label" />
+            <select class="bc-select" aria-label="Surface tier">
+              <option value="inline">Inline surface (no blur)</option>
+              <option value="float">Floating lens (blurred)</option>
+            </select>
+          </div>
+          <div class="pg-row" style="justify-content: space-between; margin-top: 0.25rem;">
+            <label class="bc-switch">
+              <input class="bc-switch__input" type="checkbox" checked />
+              <span>Specular rim</span>
+            </label>
+            <span style="font-size: 0.8rem; color: var(--bc-fg-muted);" id="slider-readout">Tension: 64%</span>
+          </div>
+          <input class="bc-slider" id="tension-slider" type="range" min="0" max="100" value="64" aria-label="Tension" />
+        </article>
+
+        <article class="bc-card">
+          <p class="pg-label">Floating Layers</p>
+          <p class="bc-card__body">
+            Trigger elevated surfaces where optical <code>backdrop-filter: blur()</code> is permitted.
+          </p>
+          <div class="pg-row">
+            <button class="bc-btn bc-btn--primary" type="button" id="open-modal">Open Modal</button>
+            <button class="bc-btn" type="button" id="open-drawer">Open Drawer</button>
+            <button class="bc-btn bc-btn--subtle" type="button" id="show-toast">Show Toast</button>
+          </div>
+        </article>
+
+        <article class="bc-card">
+          <p class="pg-label">Segmented Control</p>
+          <div class="bc-segmented" role="tablist" aria-label="Demo tabs" id="demo-tabs">
+            <button class="bc-segmented__item" role="tab" data-state="active" aria-selected="true" type="button">Overview</button>
+            <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Tokens</button>
+            <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Motion</button>
+          </div>
+          <p class="bc-card__body" id="tab-caption">
+            Active tab lifts smoothly with concentric pill geometry and crisp specular rim.
+          </p>
+        </article>
+      </section>
+
+      <section style="display: grid; gap: 0.75rem;">
+        <div class="bc-accordion" data-state="open" id="acc-1">
+          <button class="bc-accordion__trigger" type="button" aria-expanded="true">
+            How does BubbleCore animate accordions smoothly without layout hacks?
+          </button>
+          <div class="bc-accordion__panel">
+            <div class="bc-accordion__content">
+              It transitions <code>grid-template-rows</code> from <code>0fr</code> to <code>1fr</code> around an <code>overflow: hidden</code> wrapper, so it works across evergreen browsers without relying solely on <code>interpolate-size: allow-keywords</code>.
+            </div>
+          </div>
+        </div>
+        <div class="bc-accordion" data-state="closed" id="acc-2">
+          <button class="bc-accordion__trigger" type="button" aria-expanded="false">
+            Why is backdrop-filter banned on inline elements?
+          </button>
+          <div class="bc-accordion__panel">
+            <div class="bc-accordion__content">
+              Restricting blur strictly to floating layers (nav, modal, drawer, toast) avoids GPU compositing bottlenecks and keeps dense text crisp and legible.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="bc-modal-backdrop" id="demo-modal" data-state="closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bc-modal">
+        <h2 class="bc-modal__title" id="modal-title">Optical Glass Modal</h2>
+        <p class="bc-modal__body">
+          This floating dialog uses <code>backdrop-filter</code> over a semi-opaque fallback surface, nested radius math, and the active physics curve.
+        </p>
+        <div class="bc-modal__actions">
+          <button class="bc-btn bc-btn--ghost" type="button" id="close-modal">Cancel</button>
+          <button class="bc-btn bc-btn--primary" type="button" id="confirm-modal">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bc-drawer" id="demo-drawer" data-state="closed" aria-label="Meniscus drawer">
+      <div class="bc-drawer__header">
+        <h2 class="bc-drawer__title">Meniscus Drawer</h2>
+        <button class="bc-btn bc-btn--subtle" type="button" id="close-drawer">Close</button>
+      </div>
+      <div class="bc-drawer__body">
+        <p>
+          Elevated sheet with asymmetric meniscus corner radii, top specular rim, and floating-layer blur.
+        </p>
+        <p>
+          Try switching between <strong>Damped</strong> and <strong>Buoyant</strong> physics in the top bar, or enable <strong>Reduced motion</strong>.
+        </p>
+      </div>
+    </aside>
+
+    <div class="bc-toast" id="demo-toast" data-state="closed" role="status" aria-live="polite">
+      <span class="bc-toast__dot" aria-hidden="true"></span>
+      <span id="toast-text">Surface tension tuned.</span>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+
+      function bindGroup(selector, attr, dataKey) {
+        const buttons = document.querySelectorAll(selector);
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.setAttribute("data-state", "closed"));
+            btn.setAttribute("data-state", "active");
+            root.setAttribute(attr, btn.dataset[dataKey]);
+          });
+        });
+      }
+
+      bindGroup("[data-theme-btn]", "data-theme", "themeBtn");
+      bindGroup("[data-physics-btn]", "data-physics", "physicsBtn");
+
+      document.getElementById("motion-toggle").addEventListener("change", (e) => {
+        root.setAttribute("data-reduced-motion", e.target.checked ? "true" : "false");
+      });
+
+      document.getElementById("tension-slider").addEventListener("input", (e) => {
+        document.getElementById("slider-readout").textContent = `Tension: ${e.target.value}%`;
+      });
+
+      const tabCaptions = [
+        "Active tab lifts smoothly with concentric pill geometry and crisp specular rim.",
+        "All custom properties are prefixed with --bc-* inside @layer bubble.tokens.",
+        "Toggle Damped vs. Buoyant above to compare spring overshoot live."
+      ];
+      const tabs = document.querySelectorAll("#demo-tabs .bc-segmented__item");
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.setAttribute("data-state", "closed");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.setAttribute("data-state", "active");
+          tab.setAttribute("aria-selected", "true");
+          document.getElementById("tab-caption").textContent = tabCaptions[idx];
+        });
+      });
+
+      document.querySelectorAll(".bc-accordion").forEach((acc) => {
+        const trigger = acc.querySelector(".bc-accordion__trigger");
+        trigger.addEventListener("click", () => {
+          const isOpen = acc.getAttribute("data-state") === "open";
+          acc.setAttribute("data-state", isOpen ? "closed" : "open");
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      const modal = document.getElementById("demo-modal");
+      document.getElementById("open-modal").addEventListener("click", () => modal.setAttribute("data-state", "open"));
+      document.getElementById("close-modal").addEventListener("click", () => modal.setAttribute("data-state", "closed"));
+      document.getElementById("confirm-modal").addEventListener("click", () => modal.setAttribute("data-state", "closed"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.setAttribute("data-state", "closed");
+      });
+
+      const drawer = document.getElementById("demo-drawer");
+      document.getElementById("open-drawer").addEventListener("click", () => drawer.setAttribute("data-state", "open"));
+      document.getElementById("close-drawer").addEventListener("click", () => drawer.setAttribute("data-state", "closed"));
+
+      const toast = document.getElementById("demo-toast");
+      let toastTimer;
+      document.getElementById("show-toast").addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        toast.setAttribute("data-state", "open");
+        toastTimer = setTimeout(() => toast.setAttribute("data-state", "closed"), 2600);
+      });
+    </script>
+  </body>
+</html>

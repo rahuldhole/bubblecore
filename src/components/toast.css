@@ -1,0 +1,43 @@
+@layer bubble.components {
+  /* Floating notification layer: backdrop-filter allowed */
+  .bc-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: min(calc(100vw - 32px), 360px);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-float);
+    color: var(--bc-fg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--bc-rim), var(--bc-shadow-lg);
+    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
+    backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.95);
+    transition:
+      opacity var(--bc-duration-base) ease,
+      transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-toast[data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .bc-toast__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-accent);
+    flex-shrink: 0;
+  }
+}

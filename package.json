@@ -1,0 +1,37 @@
+{
+  "name": "bubblecore",
+  "version": "0.1.0",
+  "description": "Optical bubble CSS UI library and token specification with floating-only glass blur, nested radius math, and damped/buoyant physics.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rahul Dhole",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rahuldhole/bubblecore.git"
+  },
+  "homepage": "https://github.com/rahuldhole/bubblecore",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/bubblecore.css",
+    "./tokens": "./dist/tokens.css",
+    "./core": "./dist/core.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "stylelint \"src/**/*.css\""
+  },
+  "devDependencies": {
+    "lightningcss": "^1.29.2",
+    "stylelint": "^16.14.1",
+    "stylelint-config-standard": "^37.0.0"
+  }
+}

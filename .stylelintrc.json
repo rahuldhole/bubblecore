@@ -1,0 +1,16 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "custom-property-pattern": "^bc-[a-z0-9-]+$",
+    "selector-class-pattern": "^bc-[a-z0-9-]+(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "media-feature-range-notation": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "declaration-block-no-duplicate-custom-properties": null,
+    "import-notation": "string",
+    "value-keyword-case": ["lower", { "ignoreProperties": ["--bc-font-sans"] }]
+  }
+}

@@ -1,0 +1,40 @@
+@layer bubble.components {
+  .bc-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-subtle);
+  }
+
+  .bc-segmented__item {
+    padding: 0.35rem 0.85rem;
+    border: 0;
+    border-radius: var(--bc-radius-pill);
+    background-color: transparent;
+    color: var(--bc-fg-muted);
+    font-size: 0.8125rem;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--bc-duration-fast) var(--bc-ease-spring),
+      color var(--bc-duration-fast) ease,
+      box-shadow var(--bc-duration-fast) ease,
+      transform var(--bc-duration-fast) var(--bc-ease-spring);
+  }
+
+  .bc-segmented__item:hover:not([data-state="active"]) {
+    color: var(--bc-fg);
+  }
+
+  .bc-segmented__item[data-state="active"],
+  .bc-segmented__item[aria-selected="true"] {
+    background-color: var(--bc-surface);
+    color: var(--bc-fg);
+    box-shadow: var(--bc-rim), var(--bc-shadow-sm);
+    transform: scale(var(--bc-scale-inflate));
+  }
+}

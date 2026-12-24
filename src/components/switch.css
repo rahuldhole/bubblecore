@@ -1,0 +1,61 @@
+@layer bubble.components {
+  .bc-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.875rem;
+  }
+
+  .bc-switch__input {
+    appearance: none;
+    position: relative;
+    width: 44px;
+    height: 26px;
+    margin: 0;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-subtle);
+    cursor: pointer;
+    transition:
+      background-color var(--bc-duration-base) var(--bc-ease-spring),
+      border-color var(--bc-duration-fast) ease;
+  }
+
+  .bc-switch__input::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface);
+    box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
+    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-switch__input:checked {
+    background-color: var(--bc-accent);
+    border-color: transparent;
+  }
+
+  .bc-switch__input:checked::after {
+    transform: translateX(18px);
+  }
+
+  .bc-switch__input:active::after {
+    transform: scale(var(--bc-scale-press));
+  }
+
+  .bc-switch__input:checked:active::after {
+    transform: translateX(18px) scale(var(--bc-scale-press));
+  }
+
+  .bc-switch__input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
