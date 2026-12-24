@@ -32,7 +32,7 @@
     "dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "watch": "node scripts/build.mjs --watch",
-    "playground": "python3 -m http.server 4173",
+    "example": "python3 -m http.server 4173",
     "lint": "stylelint \"src/**/*.css\""
   },
   "devDependencies": {

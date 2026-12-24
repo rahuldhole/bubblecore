@@ -21,4 +21,4 @@ pnpm lint
 pnpm build
 ```
 
-Open `playground/index.html` after running `pnpm build` to verify Light, Dark, Auto, Damped, Buoyant, and Reduced Motion states.
+Open `examples/index.html` after running `pnpm build` to verify Light, Dark, Auto, and Reduced Motion states.

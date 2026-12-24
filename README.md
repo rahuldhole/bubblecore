@@ -52,11 +52,12 @@ Targets evergreen Chromium (111+), Safari (16.4+), and Firefox (113+). Floating 
 
 ```bash
 pnpm install
+pnpm dev       # Storybook studio with live HMR
 pnpm lint
 pnpm build
 ```
 
-Open `playground/index.html` after building to preview all components interactively.
+Open `examples/index.html` after building to preview the full `dist/` bundle interactively.
 
 ## License
 MIT © 2026 Rahul Dhole
