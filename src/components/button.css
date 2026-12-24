@@ -31,17 +31,9 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      radial-gradient(
-        130px circle at var(--bc-mx, 50%) var(--bc-my, 18%),
-        rgba(255, 255, 255, 0.34),
-        rgba(56, 189, 248, var(--bc-irid-alpha)) 36%,
-        rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.7)) 58%,
-        transparent 76%
-      ),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 55%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 55%);
     pointer-events: none;
-    opacity: 0.58;
+    opacity: 0.72;
     transition: opacity 180ms ease;
   }
 
@@ -54,6 +46,14 @@
   .bc-btn:hover:not(:disabled)::before,
   .bc-btn:active:not(:disabled)::before {
     opacity: 1;
+    background:
+      radial-gradient(
+        110px circle at var(--bc-mx, 50%) var(--bc-my, 20%),
+        rgba(255, 255, 255, 0.28),
+        rgba(56, 189, 248, 0.1) 52%,
+        transparent 76%
+      ),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 55%);
   }
 
   .bc-btn:hover:not(:disabled) {

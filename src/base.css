@@ -38,12 +38,10 @@
     --bc-scale-inflate: 1;
     --bc-squash-x: 1;
     --bc-squash-y: 1;
-    --bc-part-dist: 0px;
-    --bc-px: 0px;
-    --bc-py: 0px;
+    --bc-px: 0;
+    --bc-py: 0;
     --bc-sx: 1;
     --bc-sy: 1;
-    --bc-rot: 0deg;
   }
 
   [data-reduced-motion="true"] *,
@@ -64,12 +62,10 @@
       --bc-scale-inflate: 1;
       --bc-squash-x: 1;
       --bc-squash-y: 1;
-      --bc-part-dist: 0px;
-      --bc-px: 0px;
-      --bc-py: 0px;
+      --bc-px: 0;
+      --bc-py: 0;
       --bc-sx: 1;
       --bc-sy: 1;
-      --bc-rot: 0deg;
     }
 
     *,

@@ -1,18 +1,8 @@
-const SELECTOR =
-  ".bc-btn,.bc-card,.bc-chip,.bc-switch-btn,.bc-avatar,.bc-swarm__btn,.bc-swarm__item,[data-bubble]";
-
-const PROFILES = {
-  damped: { k: 340, d: 28, sk: 320, sd: 24, press: 0.04, partR: 0, partF: 0, waveR: 0, waveF: 0, scroll: 0 },
-  buoyant: { k: 260, d: 14, sk: 250, sd: 12, press: 0.085, partR: 130, partF: 7, waveR: 220, waveF: 90, scroll: 0.08 },
-  tub: { k: 210, d: 11, sk: 220, sd: 9.5, press: 0.125, partR: 210, partF: 18, waveR: 340, waveF: 180, scroll: 0.22 },
-};
+const CONTROL_SEL = ".bc-btn,.bc-chip,.bc-switch-btn,.bc-avatar,.bc-swarm__btn,.bc-swarm__item";
+const SPECULAR_SEL = `${CONTROL_SEL},.bc-card,[data-bubble]`;
+const TUB_BUBBLE_SEL = "[data-bubble-tub] [data-bubble]";
 
 const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
-
-function getProfile(docEl) {
-  const name = docEl.getAttribute("data-physics") || "damped";
-  return PROFILES[name] || PROFILES.damped;
-}
 
 function isReducedMotion(docEl, mq) {
   return docEl.getAttribute("data-reduced-motion") === "true" || Boolean(mq?.matches);
@@ -26,23 +16,23 @@ function clearLive(el, s) {
   el.style.removeProperty("--bc-py");
   el.style.removeProperty("--bc-sx");
   el.style.removeProperty("--bc-sy");
-  el.style.removeProperty("--bc-rot");
-  el.style.removeProperty("--bc-stress");
 }
 
 /**
- * Attach a lightweight, auto-sleeping 2D bubble physics field to a root container.
+ * Unified bubble physics runtime:
+ * - UI controls stay anchored (cursor specular tracking + subtle volume-preserving press + gentle click ripple).
+ * - Cards stay completely anchored (specular tracking only).
+ * - [data-bubble-tub] [data-bubble] orbs run real 2D sphere-to-sphere soft-body collisions and pointer parting.
  * @param {Document|Element} [root=document]
- * @param {{ selector?: string }} [options]
  */
-export function createBubbleTub(root = document, options = {}) {
-  const selector = options.selector || SELECTOR;
+export function createBubbleTub(root = document) {
   const docEl = document.documentElement;
   const mq = typeof window !== "undefined" && window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : null;
 
   const states = new Map();
+  const tubBubbles = [];
   let pointerX = -9999;
   let pointerY = -9999;
   let pointerActive = false;
@@ -51,20 +41,18 @@ export function createBubbleTub(root = document, options = {}) {
   let rectsDirty = true;
   let rafId = 0;
   let lastTs = 0;
-  let lastScrollY = typeof window !== "undefined" ? window.scrollY : 0;
-  let scrollVel = 0;
   let destroyed = false;
 
   function ensureState(el) {
     let s = states.get(el);
     if (s) return s;
+    const isTub = el.matches(TUB_BUBBLE_SEL);
     s = {
+      el, isTub, tub: isTub ? el.closest("[data-bubble-tub]") : null,
       x: 0, y: 0, vx: 0, vy: 0,
       sx: 1, sy: 1, vsx: 0, vsy: 0,
-      rot: 0, vrot: 0,
-      tx: 0, ty: 0, tsx: 1, tsy: 1, trot: 0,
-      cx: 0, cy: 0, w: 60, h: 36, m: 1,
-      live: false,
+      cx: 0, cy: 0, w: 60, h: 36, r: 28, m: 1,
+      visible: true, live: false,
     };
     states.set(el, s);
     return s;
@@ -72,8 +60,7 @@ export function createBubbleTub(root = document, options = {}) {
 
   function refresh() {
     const scope = root && root.querySelectorAll ? root : document;
-    const found = new Set(scope.querySelectorAll(selector));
-    if (root instanceof Element && root.matches(selector)) found.add(root);
+    const found = new Set(scope.querySelectorAll(`${CONTROL_SEL},${TUB_BUBBLE_SEL}`));
 
     for (const [el, s] of states) {
       if (!found.has(el) || !el.isConnected) {
@@ -81,8 +68,12 @@ export function createBubbleTub(root = document, options = {}) {
         states.delete(el);
       }
     }
+    tubBubbles.length = 0;
     for (const el of found) {
-      ensureState(el);
+      const s = ensureState(el);
+      s.isTub = el.matches(TUB_BUBBLE_SEL);
+      s.tub = s.isTub ? el.closest("[data-bubble-tub]") : null;
+      if (s.isTub) tubBubbles.push(s);
     }
     rectsDirty = true;
   }
@@ -94,10 +85,11 @@ export function createBubbleTub(root = document, options = {}) {
       const r = el.getBoundingClientRect();
       s.w = r.width;
       s.h = r.height;
+      s.r = Math.max(r.width, r.height) * 0.5;
       s.cx = r.left + r.width * 0.5 - s.x;
       s.cy = r.top + r.height * 0.5 - s.y;
-      s.visible = r.bottom > -240 && r.top < vh + 240 && r.width > 0 && r.height > 0;
-      s.m = clamp(Math.sqrt(r.width * r.height) / 60, 0.65, 3.2);
+      s.visible = r.bottom > -200 && r.top < vh + 200 && r.width > 0 && r.height > 0;
+      s.m = clamp(Math.sqrt(r.width * r.height) / 56, 0.7, 2.6);
     }
     rectsDirty = false;
   }
@@ -108,9 +100,9 @@ export function createBubbleTub(root = document, options = {}) {
       rafId = 0;
     }
     for (const [el, s] of states) {
-      s.x = s.y = s.vx = s.vy = s.rot = s.vrot = 0;
-      s.sx = s.sy = s.tsx = s.tsy = 1;
-      s.vsx = s.vsy = s.tx = s.ty = s.trot = 0;
+      s.x = s.y = s.vx = s.vy = 0;
+      s.sx = s.sy = 1;
+      s.vsx = s.vsy = 0;
       clearLive(el, s);
     }
   }
@@ -123,27 +115,25 @@ export function createBubbleTub(root = document, options = {}) {
 
   function ripple(x, y, strength = 1) {
     if (destroyed || isReducedMotion(docEl, mq)) return;
-    const p = getProfile(docEl);
-    if (p.waveR <= 0) return;
     if (rectsDirty) updateRects();
 
-    const radius = p.waveR;
-    const force = p.waveF * strength;
     for (const [el, s] of states) {
-      if (!s.visible || el.disabled || el === pressedEl) continue;
-      const dx = s.cx - x;
-      const dy = s.cy - y;
+      if (!s.visible || el.disabled || el === pressedEl || el.classList.contains("bc-popping")) continue;
+      const radius = s.isTub ? 340 : 190;
+      const force = (s.isTub ? 190 : 42) * strength;
+      const px = s.cx + s.x;
+      const py = s.cy + s.y;
+      const dx = px - x;
+      const dy = py - y;
       const dist = Math.hypot(dx, dy);
       if (dist < 1 || dist > radius) continue;
-      const falloff = (1 - dist / radius);
-      const invM = 1 / s.m;
-      const impulse = force * falloff * falloff * invM;
-      s.vx += (dx / dist) * impulse;
-      s.vy += (dy / dist) * impulse;
-      const squash = 0.09 * falloff * invM * strength;
-      s.vsx += squash * 8;
-      s.vsy -= squash * 8;
-      s.vrot += clamp((dx / radius) * 28 * falloff * invM, -18, 18);
+      const falloff = 1 - dist / radius;
+      const imp = (force * falloff * falloff) / s.m;
+      s.vx += (dx / dist) * imp;
+      s.vy += (dy / dist) * imp;
+      const sq = (s.isTub ? 0.12 : 0.04) * falloff * strength / s.m;
+      s.vsx += sq * 9;
+      s.vsy -= sq * 9;
     }
     wake();
   }
@@ -151,10 +141,8 @@ export function createBubbleTub(root = document, options = {}) {
   function pop(el) {
     if (!el || destroyed) return;
     const r = el.getBoundingClientRect();
-    const cx = r.left + r.width * 0.5;
-    const cy = r.top + r.height * 0.5;
     el.classList.add("bc-popping");
-    ripple(cx, cy, 1.35);
+    ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 1.4);
     setTimeout(() => {
       const s = states.get(el);
       if (s) {
@@ -162,6 +150,7 @@ export function createBubbleTub(root = document, options = {}) {
         states.delete(el);
       }
       el.remove();
+      refresh();
     }, 240);
   }
 
@@ -173,13 +162,74 @@ export function createBubbleTub(root = document, options = {}) {
     }
     const dt = Math.min(0.032, Math.max(0.001, (ts - lastTs) / 1000));
     lastTs = ts;
-    const p = getProfile(docEl);
     if (rectsDirty) updateRects();
 
-    let energy = 0;
-    const scrollKick = scrollVel * p.scroll;
-    scrollVel *= Math.exp(-dt * 12);
+    // Pointer parting ONLY inside [data-bubble-tub] clusters (never on UI buttons)
+    if (pointerActive && tubBubbles.length) {
+      for (const s of tubBubbles) {
+        if (!s.visible || s.el.classList.contains("bc-popping")) continue;
+        const bx = s.cx + s.x;
+        const by = s.cy + s.y;
+        const dx = bx - pointerX;
+        const dy = by - pointerY;
+        const dist = Math.hypot(dx, dy);
+        const reach = s.r + 74;
+        if (dist > 0.5 && dist < reach) {
+          const f = 1 - dist / reach;
+          const push = (520 * f * dt) / s.m;
+          s.vx += (dx / dist) * push;
+          s.vy += (dy / dist) * push;
+        }
+      }
+    }
 
+    // Real 2D sphere-to-sphere collision & momentum transfer inside tub clusters
+    for (let i = 0; i < tubBubbles.length; i++) {
+      const a = tubBubbles[i];
+      if (!a.visible || a.el.classList.contains("bc-popping")) continue;
+      for (let j = i + 1; j < tubBubbles.length; j++) {
+        const b = tubBubbles[j];
+        if (a.tub !== b.tub || !b.visible || b.el.classList.contains("bc-popping")) continue;
+        const dx = (b.cx + b.x) - (a.cx + a.x);
+        const dy = (b.cy + b.y) - (a.cy + a.y);
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const minDist = a.r + b.r + 6;
+        if (dist >= minDist) continue;
+
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const overlap = minDist - dist;
+        const totalM = a.m + b.m;
+        const ra = b.m / totalM;
+        const rb = a.m / totalM;
+
+        // Soft-body separation
+        a.x -= nx * overlap * ra * 0.55;
+        a.y -= ny * overlap * ra * 0.55;
+        b.x += nx * overlap * rb * 0.55;
+        b.y += ny * overlap * rb * 0.55;
+
+        // Elastic bounce + subtle squash on collision
+        const rvx = b.vx - a.vx;
+        const rvy = b.vy - a.vy;
+        const rel = rvx * nx + rvy * ny;
+        if (rel < 0) {
+          const imp = (-1.45 * rel) / (1 / a.m + 1 / b.m);
+          a.vx -= (imp * nx) / a.m;
+          a.vy -= (imp * ny) / a.m;
+          b.vx += (imp * nx) / b.m;
+          b.vy += (imp * ny) / b.m;
+
+          const sq = clamp(-rel * 0.0022, 0, 0.08);
+          a.vsx += (Math.abs(ny) - Math.abs(nx)) * sq * 12;
+          a.vsy += (Math.abs(nx) - Math.abs(ny)) * sq * 12;
+          b.vsx += (Math.abs(ny) - Math.abs(nx)) * sq * 12;
+          b.vsy += (Math.abs(nx) - Math.abs(ny)) * sq * 12;
+        }
+      }
+    }
+
+    let energy = 0;
     for (const [el, s] of states) {
       if (!el.isConnected) {
         states.delete(el);
@@ -190,83 +240,34 @@ export function createBubbleTub(root = document, options = {}) {
         continue;
       }
 
-      s.tx = 0;
-      s.ty = 0;
-      s.tsx = 1;
-      s.tsy = 1;
-      s.trot = 0;
-
-      const isHovered = el === hoveredEl;
-      const isPressed = el === pressedEl;
-
-      // Scroll-velocity buoyancy weighted by bubble mass
-      if (s.visible && Math.abs(scrollKick) > 0.2) {
-        s.vy += clamp(scrollKick / s.m, -140, 140) * dt * 10;
-      }
-
-      // Pointer parting field for non-hovered neighbor bubbles
-      if (pointerActive && p.partR > 0 && s.visible && !isHovered) {
-        const dx = s.cx - pointerX;
-        const dy = s.cy - pointerY;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < p.partR) {
-          const f = (1 - dist / p.partR);
-          const push = (p.partF * f * f) / s.m;
-          s.tx = (dx / dist) * push;
-          s.ty = (dy / dist) * push;
-          s.trot = clamp((dx / p.partR) * -3.5 * f, -3.5, 3.5);
-        }
-      }
-
-      // Hovered bubble lifts subtly toward cursor; pressed squashes with volume preservation
-      if (isHovered && pointerActive && s.visible) {
-        const dx = clamp((pointerX - s.cx) / Math.max(24, s.w * 0.5), -1, 1);
-        const dy = clamp((pointerY - s.cy) / Math.max(24, s.h * 0.5), -1, 1);
-        if (p.partR > 0) {
-          s.tx = dx * 3.5;
-          s.ty = dy * 2.5 - 2;
-          s.trot = dx * 1.6;
-        } else {
-          s.ty = -1.5;
-        }
-        const inf = p.press * 0.35;
-        s.tsx = 1 + inf;
-        s.tsy = 1 + inf;
-      }
-
-      if (isPressed) {
-        const sx = 1 + p.press;
-        s.tsx = sx;
-        s.tsy = 1 / sx;
-      }
-
+      const k = s.isTub ? 120 : 280;
+      const d = s.isTub ? 8.5 : 22;
+      const sk = 260;
+      const sd = s.isTub ? 11 : 18;
       const invM = 1 / s.m;
-      const ax = (s.tx - s.x) * p.k * invM - s.vx * p.d * invM;
-      const ay = (s.ty - s.y) * p.k * invM - s.vy * p.d * invM;
-      s.vx += ax * dt;
-      s.vy += ay * dt;
-      s.x += s.vx * dt;
-      s.y += s.vy * dt;
 
-      const asx = (s.tsx - s.sx) * p.sk - s.vsx * p.sd;
-      const asy = (s.tsy - s.sy) * p.sk - s.vsy * p.sd;
-      s.vsx += asx * dt;
-      s.vsy += asy * dt;
-      s.sx += s.vsx * dt;
-      s.sy += s.vsy * dt;
+      const isPressed = el === pressedEl;
+      const pressAmp = s.isTub ? 0.08 : 0.04;
+      const tsx = isPressed ? 1 + pressAmp : 1;
+      const tsy = isPressed ? 1 / (1 + pressAmp) : 1;
 
-      const arot = (s.trot - s.rot) * p.k * 0.7 - s.vrot * p.d * 0.85;
-      s.vrot += arot * dt;
-      s.rot += s.vrot * dt;
+      s.vx += (-s.x * k - s.vx * d) * invM * dt;
+      s.vy += (-s.y * k - s.vy * d) * invM * dt;
+      s.x = clamp(s.x + s.vx * dt, -68, 68);
+      s.y = clamp(s.y + s.vy * dt, -52, 52);
+
+      s.vsx += ((tsx - s.sx) * sk - s.vsx * sd) * dt;
+      s.vsy += ((tsy - s.sy) * sk - s.vsy * sd) * dt;
+      s.sx = clamp(s.sx + s.vsx * dt, 0.88, 1.12);
+      s.sy = clamp(s.sy + s.vsy * dt, 0.88, 1.12);
 
       const e =
         Math.abs(s.x) + Math.abs(s.y) +
-        Math.abs(s.vx) * 0.04 + Math.abs(s.vy) * 0.04 +
+        (Math.abs(s.vx) + Math.abs(s.vy)) * 0.04 +
         (Math.abs(s.sx - 1) + Math.abs(s.sy - 1)) * 22 +
-        (Math.abs(s.vsx) + Math.abs(s.vsy)) * 1.4 +
-        Math.abs(s.rot) * 1.5 + Math.abs(s.vrot) * 0.05;
+        (Math.abs(s.vsx) + Math.abs(s.vsy)) * 1.4;
 
-      if (e > 0.04 || isHovered || isPressed) {
+      if (e > 0.04 || isPressed) {
         energy += e;
         if (!s.live) {
           s.live = true;
@@ -276,62 +277,54 @@ export function createBubbleTub(root = document, options = {}) {
         el.style.setProperty("--bc-py", `${s.y.toFixed(2)}px`);
         el.style.setProperty("--bc-sx", s.sx.toFixed(4));
         el.style.setProperty("--bc-sy", s.sy.toFixed(4));
-        el.style.setProperty("--bc-rot", `${s.rot.toFixed(2)}deg`);
-        const stress = clamp((Math.abs(s.sx - 1) + Math.abs(s.sy - 1)) * 6 + (isHovered ? 0.5 : 0), 0, 1);
-        el.style.setProperty("--bc-stress", stress.toFixed(2));
       } else {
-        s.x = s.y = s.vx = s.vy = s.rot = s.vrot = 0;
+        s.x = s.y = s.vx = s.vy = 0;
         s.sx = s.sy = 1;
         s.vsx = s.vsy = 0;
         clearLive(el, s);
       }
     }
 
-    if (energy > 0.002 || Math.abs(scrollVel) > 0.5 || pressedEl) {
+    if (energy > 0.002 || pressedEl) {
       rafId = requestAnimationFrame(step);
     }
-  }
-
-  function findBubble(target) {
-    if (!(target instanceof Element)) return null;
-    const el = target.closest(selector);
-    if (!el || (root instanceof Element && !root.contains(el))) return null;
-    if (!states.has(el)) ensureState(el);
-    return el;
   }
 
   function onPointerMove(e) {
     pointerX = e.clientX;
     pointerY = e.clientY;
     pointerActive = true;
-    const hit = findBubble(e.target);
-    if (hit !== hoveredEl) {
-      hoveredEl = hit;
-      rectsDirty = true;
-    }
+
+    const hit = e.target instanceof Element ? e.target.closest(SPECULAR_SEL) : null;
+    if (hit !== hoveredEl) hoveredEl = hit;
     if (hit) {
       const r = hit.getBoundingClientRect();
       hit.style.setProperty("--bc-mx", `${(e.clientX - r.left).toFixed(1)}px`);
       hit.style.setProperty("--bc-my", `${(e.clientY - r.top).toFixed(1)}px`);
     }
-    if (hit || getProfile(docEl).partR > 0) wake();
+
+    // Only wake the loop when moving near a [data-bubble-tub] cluster
+    if (tubBubbles.length) {
+      const overTub = e.target instanceof Element && e.target.closest("[data-bubble-tub]");
+      if (overTub) wake();
+    }
   }
 
   function onPointerLeave() {
     pointerActive = false;
     hoveredEl = null;
-    wake();
   }
 
   function onPointerDown(e) {
-    const hit = findBubble(e.target);
+    if (!(e.target instanceof Element)) return;
+    const hit = e.target.closest(`${CONTROL_SEL},${TUB_BUBBLE_SEL}`);
     if (!hit || hit.disabled) return;
     pressedEl = hit;
     const s = ensureState(hit);
-    const p = getProfile(docEl);
-    s.vsx += p.press * 18;
-    s.vsy -= p.press * 18;
-    ripple(e.clientX, e.clientY, 1);
+    const amp = s.isTub ? 0.08 : 0.04;
+    s.vsx += amp * 12;
+    s.vsy -= amp * 12;
+    ripple(e.clientX, e.clientY, s.isTub ? 1.1 : 0.8);
     wake();
   }
 
@@ -339,23 +332,15 @@ export function createBubbleTub(root = document, options = {}) {
     if (!pressedEl) return;
     const s = states.get(pressedEl);
     if (s) {
-      const p = getProfile(docEl);
-      s.vsx -= p.press * 14;
-      s.vsy += p.press * 14;
+      const amp = s.isTub ? 0.07 : 0.035;
+      s.vsx -= amp * 10;
+      s.vsy += amp * 10;
     }
     pressedEl = null;
     wake();
   }
 
-  function onScroll() {
-    const y = window.scrollY;
-    scrollVel = clamp((y - lastScrollY) * 1.4, -90, 90);
-    lastScrollY = y;
-    rectsDirty = true;
-    if (getProfile(docEl).scroll > 0) wake();
-  }
-
-  function onResize() {
+  function markDirty() {
     rectsDirty = true;
   }
 
@@ -365,19 +350,16 @@ export function createBubbleTub(root = document, options = {}) {
   target.addEventListener("pointerdown", onPointerDown, { passive: true });
   window.addEventListener("pointerup", onPointerUp, { passive: true });
   window.addEventListener("pointercancel", onPointerUp, { passive: true });
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("scroll", markDirty, { passive: true });
+  window.addEventListener("resize", markDirty, { passive: true });
 
-  const mo = new MutationObserver(() => {
-    refresh();
-  });
+  const mo = new MutationObserver(refresh);
   mo.observe(root === document ? document.body : root, { childList: true, subtree: true });
 
   const attrMo = new MutationObserver(() => {
     if (isReducedMotion(docEl, mq)) resetAll();
-    else wake();
   });
-  attrMo.observe(docEl, { attributes: true, attributeFilter: ["data-physics", "data-reduced-motion"] });
+  attrMo.observe(docEl, { attributes: true, attributeFilter: ["data-reduced-motion"] });
 
   const onMqChange = () => {
     if (isReducedMotion(docEl, mq)) resetAll();
@@ -401,9 +383,10 @@ export function createBubbleTub(root = document, options = {}) {
       target.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", markDirty);
+      window.removeEventListener("resize", markDirty);
       states.clear();
+      tubBubbles.length = 0;
     },
   };
 }

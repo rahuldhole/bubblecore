@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-physics="tub" data-reduced-motion="false">
+<html lang="en" data-theme="auto" data-reduced-motion="false">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -508,12 +508,6 @@
         </nav>
 
         <div class="pg-controls">
-          <button class="bc-btn pg-pill-toggle" id="physics-toggle" type="button" title="Cycle physics profile (Damped, Buoyant, Tub)">
-            <span class="pg-dot pg-dot--emerald" id="physics-dot" aria-hidden="true"></span>
-            <span style="color: var(--bc-fg-muted);">Physics:</span>
-            <span id="physics-label" style="font-weight: 650;">Tub</span>
-          </button>
-
           <div class="bc-segmented" role="group" aria-label="Theme">
             <button class="bc-segmented__item" data-theme-btn="light" type="button">Light</button>
             <button class="bc-segmented__item" data-theme-btn="dark" type="button">Dark</button>
@@ -561,7 +555,7 @@
               <span class="pg-kicker">Live Physics Medium</span>
               <h2 class="pg-section__title" style="font-size: 1.25rem; margin-top: 0.1rem;">Bubble Tub Sandbox</h2>
               <p class="pg-subcopy" style="margin: 0.15rem 0 0;">
-                Sweep your cursor to part the cluster, press to squash with volume preservation, click to ripple, or <strong>double-click any bubble to pop</strong>. Mode: <strong id="tub-mode-hint">Tub</strong>
+                Sweep your cursor through the foam to push and collide bubbles together, click to ripple, or <strong>double-click any bubble to pop</strong>.
               </p>
             </div>
             <div class="pg-row">
@@ -570,7 +564,7 @@
             </div>
           </div>
 
-          <div class="pg-tub-stage" id="tub-stage" aria-label="Interactive bubble physics cluster">
+          <div class="pg-tub-stage" id="tub-stage" data-bubble-tub aria-label="Interactive bubble physics cluster">
             <button class="bc-bubble bc-bubble-float pg-orb pg-orb--lg pg-orb--accent" data-bubble style="--bc-i: 0;" type="button">Buoyancy</button>
             <button class="bc-bubble bc-bubble-float pg-orb pg-orb--sm" data-bubble style="--bc-i: 1;" type="button">Pop</button>
             <button class="bc-bubble bc-bubble-float pg-orb pg-orb--violet" data-bubble style="--bc-i: 2;" type="button">Surface Tension</button>
@@ -909,13 +903,9 @@
                     <span style="font-size: 0.78rem; font-weight: 650;">Quick Refraction</span>
                     <span style="font-size: 0.7rem; font-weight: 650; color: var(--bc-accent);">20px Blur</span>
                   </div>
-                  <p class="pg-subcopy" style="margin-bottom: 0.75rem;">
+                  <p class="pg-subcopy" style="margin-bottom: 0;">
                     Popovers support live interactive controls while inflating from their anchor corner.
                   </p>
-                  <div class="pg-between pg-divider" style="padding-top: 0.65rem;">
-                    <span style="font-size: 0.78rem; font-weight: 550;">Physics Mode (Cycle)</span>
-                    <button class="bc-switch-btn" id="popover-physics-sw" type="button" role="switch" aria-checked="true" aria-label="Cycle Physics Mode"></button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -1188,13 +1178,6 @@
           </p>
           <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
             <div>
-              <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Bubble Physics (Cycle)</p>
-              <p class="pg-subcopy" style="margin: 0;">Damped &rarr; Buoyant &rarr; Tub</p>
-            </div>
-            <button class="bc-switch-btn" id="drawer-physics-sw" type="button" role="switch" aria-checked="true" aria-label="Cycle Physics Profile"></button>
-          </div>
-          <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
-            <div>
               <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Reduced Motion</p>
               <p class="pg-subcopy" style="margin: 0;">Instant accessible transitions</p>
             </div>
@@ -1220,7 +1203,6 @@
           <div class="bc-hover-list" id="cmd-list">
             <div class="bc-hover-pill" id="cmd-pill" style="border-radius: 12px;" aria-hidden="true"></div>
             <button class="bc-cmd__row" data-cmd="theme" type="button"><span>Switch Light / Dark Theme</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Appearance</span></button>
-            <button class="bc-cmd__row" data-cmd="physics" type="button"><span>Cycle Physics: Damped / Buoyant / Tub</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Motion</span></button>
             <button class="bc-cmd__row" data-cmd="rm" type="button"><span>Toggle Reduced Motion</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">A11y</span></button>
             <button class="bc-cmd__row" data-cmd="drawer" type="button"><span>Open Meniscus Side Drawer</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Overlay</span></button>
             <button class="bc-cmd__row" data-cmd="toast" type="button"><span>Fire Success Optical Toast</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Feedback</span></button>
@@ -1279,34 +1261,7 @@
           showToast(`Theme switched to ${next === "dark" ? "Dark Obsidian" : "Light Pearl"}`, "accent");
         }
 
-        /* 2. Physics & Reduced Motion (3-mode cycle: damped -> buoyant -> tub) */
-        const physicsLabel = document.getElementById("physics-label");
-        const physicsDot = document.getElementById("physics-dot");
-        const tubModeHint = document.getElementById("tub-mode-hint");
-        const popPhysicsSw = document.getElementById("popover-physics-sw");
-        const drawerPhysicsSw = document.getElementById("drawer-physics-sw");
-        const physicsOrder = ["damped", "buoyant", "tub"];
-        const physicsMeta = {
-          damped: { label: "Damped", dot: "pg-dot", tone: "accent", active: false, toast: "Damped (Apple optical)" },
-          buoyant: { label: "Buoyant", dot: "pg-dot pg-dot--amber", tone: "amber", active: true, toast: "Buoyant (jelly wobble)" },
-          tub: { label: "Tub", dot: "pg-dot pg-dot--emerald", tone: "emerald", active: true, toast: "Tub (full coupled field)" },
-        };
-        function togglePhysics() {
-          const cur = root.getAttribute("data-physics") || "tub";
-          const next = physicsOrder[(physicsOrder.indexOf(cur) + 1) % physicsOrder.length];
-          const meta = physicsMeta[next];
-          root.setAttribute("data-physics", next);
-          physicsLabel.textContent = meta.label;
-          physicsDot.className = meta.dot;
-          if (tubModeHint) tubModeHint.textContent = meta.label;
-          popPhysicsSw.setAttribute("aria-checked", String(meta.active));
-          drawerPhysicsSw.setAttribute("aria-checked", String(meta.active));
-          showToast(`Physics profile: ${meta.toast}`, meta.tone);
-        }
-        document.getElementById("physics-toggle").addEventListener("click", togglePhysics);
-        popPhysicsSw.addEventListener("click", togglePhysics);
-        drawerPhysicsSw.addEventListener("click", togglePhysics);
-
+        /* 2. Reduced Motion */
         const motionBtn = document.getElementById("motion-toggle");
         const motionDot = document.getElementById("motion-dot");
         const motionLabel = document.getElementById("motion-label");
@@ -1570,7 +1525,6 @@
         function executeCmd(cmd) {
           setOverlay(cmdPalette, false);
           if (cmd === "theme") cycleLightDark();
-          if (cmd === "physics") togglePhysics();
           if (cmd === "rm") toggleRM();
           if (cmd === "drawer") setOverlay(drawer, true);
           if (cmd === "toast") showToast("Executed from Spotlight \u2318K", "emerald");
@@ -1722,7 +1676,7 @@
         });
 
         document.querySelectorAll(".bc-switch-btn").forEach((sw) => {
-          if (["popover-physics-sw", "drawer-physics-sw", "drawer-rm-sw"].includes(sw.id)) return;
+          if (sw.id === "drawer-rm-sw") return;
           sw.addEventListener("click", () => {
             sw.setAttribute("aria-checked", String(sw.getAttribute("aria-checked") !== "true"));
           });
