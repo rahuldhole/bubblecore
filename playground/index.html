@@ -3,66 +3,262 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BubbleCore v0.1 Playground</title>
+    <title>BubbleCore v0.1 — Optical Fluid System</title>
     <link rel="stylesheet" href="../dist/bubblecore.css" />
     <style>
-      .pg-wrap {
-        position: relative;
-        z-index: 1;
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 1.5rem 1.25rem 4rem;
-        display: grid;
-        gap: 1.25rem;
+      html {
+        scroll-behavior: smooth;
       }
 
-      .pg-topbar {
+      /* Page shell & editorial rhythm */
+      .pg-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.25rem 6rem;
+      }
+
+      /* Sticky floating optical glass header */
+      .pg-header {
         position: sticky;
-        top: 12px;
-        z-index: 20;
+        top: 0;
+        z-index: 30;
+        padding: 0.75rem 1.25rem 0;
+      }
+
+      .pg-header__bar {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.45rem 0.65rem 0.45rem 0.55rem;
+        border-radius: var(--bc-radius-pill);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.65rem 0.9rem;
-        border-radius: var(--bc-radius-pill);
+        gap: 0.65rem;
       }
 
       .pg-brand {
-        font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        padding-left: 0.25rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: inherit;
+        padding-left: 0.15rem;
+      }
+
+      .pg-brand__orb {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--bc-radius-pill);
+        background-color: var(--bc-accent);
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        box-shadow: 0 4px 12px -4px rgba(0, 113, 227, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .pg-brand__orb::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: var(--bc-radius-pill);
+        background-color: rgba(255, 255, 255, 0.94);
+        transform: translate(-2px, -2px);
+      }
+
+      .pg-brand__name {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 650;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+      }
+
+      .pg-brand__sub {
+        display: block;
+        font-size: 0.68rem;
+        color: var(--bc-fg-muted);
+        line-height: 1.15;
+      }
+
+      .pg-nav {
+        display: none;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 3px;
+        border-radius: var(--bc-radius-pill);
+        background-color: var(--bc-surface-subtle);
+      }
+
+      .pg-nav a {
+        padding: 0.32rem 0.72rem;
+        border-radius: var(--bc-radius-pill);
+        font-size: 0.75rem;
+        font-weight: 550;
+        color: var(--bc-fg-muted);
+        text-decoration: none;
+        transition: color 160ms ease, background-color 160ms ease;
+      }
+
+      .pg-nav a:hover {
+        color: var(--bc-fg);
+        background-color: var(--bc-surface);
       }
 
       .pg-controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        gap: 0.4rem;
+      }
+
+      .pg-pill-toggle {
+        padding: 0.38rem 0.72rem;
+        font-size: 0.75rem;
+        background-color: var(--bc-surface-subtle);
+        border-color: var(--bc-border);
+        box-shadow: none;
+      }
+
+      .pg-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: var(--bc-radius-pill);
+        background-color: var(--bc-accent);
+        flex-shrink: 0;
+      }
+
+      .pg-dot--emerald {
+        background-color: var(--bc-status-emerald);
+      }
+
+      .pg-dot--amber {
+        background-color: var(--bc-status-amber);
+      }
+
+      .pg-main {
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.25rem;
+      }
+
+      /* Hero showcase panel */
+      .pg-hero {
+        border-radius: var(--bc-radius-outer);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.75rem;
+      }
+
+      .pg-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.28rem 0.75rem;
+        border-radius: var(--bc-radius-pill);
+        background-color: var(--bc-accent-subtle);
+        color: var(--bc-accent);
+        font-size: 0.75rem;
+        font-weight: 600;
+        width: fit-content;
+      }
+
+      .pg-hero__title {
+        margin: 0.85rem 0 0.65rem;
+        font-size: clamp(2rem, 4.2vw, 3.1rem);
+        font-weight: 700;
+        line-height: 1.07;
+        letter-spacing: -0.028em;
+      }
+
+      .pg-hero__copy {
+        margin: 0;
+        max-width: 54ch;
+        font-size: 0.96rem;
+        line-height: 1.6;
+        color: var(--bc-fg-muted);
+      }
+
+      .pg-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      /* Sections */
+      .pg-section {
+        scroll-margin-top: 88px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .pg-section__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
         gap: 0.5rem;
       }
 
-      .pg-hero {
-        padding: 1.5rem 0.25rem 0.5rem;
+      .pg-kicker {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--bc-accent);
       }
 
-      .pg-hero h1 {
-        margin: 0 0 0.4rem;
-        font-size: clamp(1.65rem, 3vw, 2.25rem);
-        letter-spacing: -0.03em;
+      .pg-section__title {
+        margin: 0.15rem 0 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
       }
 
-      .pg-hero p {
+      .pg-section__note {
         margin: 0;
+        font-size: 0.75rem;
         color: var(--bc-fg-muted);
-        max-width: 60ch;
       }
 
-      .pg-grid {
+      /* 12-col asymmetric bento grid */
+      .pg-bento {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .pg-panel {
+        border-radius: var(--bc-radius-outer);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
         gap: 1rem;
+      }
+
+      .pg-label {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--bc-fg-muted);
+      }
+
+      .pg-subcopy {
+        margin: 0.2rem 0 0;
+        font-size: 0.8rem;
+        color: var(--bc-fg-muted);
       }
 
       .pg-row {
@@ -72,184 +268,472 @@
         gap: 0.6rem;
       }
 
-      .pg-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--bc-fg-muted);
-        margin: 0 0 0.35rem;
-      }
-
-      .pg-field {
-        display: grid;
-        gap: 0.45rem;
-      }
-
-      .pg-section-head {
+      .pg-between {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
-        margin-bottom: 0.25rem;
+        gap: 0.65rem;
+      }
+
+      /* Gliding tab panel */
+      .pg-tab-panel {
+        min-height: 76px;
+        padding: 0.9rem 1rem;
+        border-radius: var(--bc-radius-mid);
+        background-color: var(--bc-surface-subtle);
+        border: 1px solid var(--bc-border);
+        font-size: 0.875rem;
+        color: var(--bc-fg-muted);
+        line-height: 1.55;
+        animation: pg-panel-rise var(--bc-duration-base) var(--bc-ease-damped) both;
+      }
+
+      @keyframes pg-panel-rise {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 7px, 0) scale(0.99);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      .pg-tab-panel strong {
+        display: block;
+        color: var(--bc-fg);
+        margin-bottom: 0.2rem;
+        font-size: 0.9rem;
+      }
+
+      /* Compact 3-card optical preview grid */
+      .pg-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .pg-mini-card {
+        padding: 0.65rem;
+        gap: 0.65rem;
+      }
+
+      .pg-mini-preview {
+        padding: 1.15rem 0.5rem;
+        border-radius: var(--bc-radius-mid);
+        background-color: var(--bc-surface-subtle);
+        border: 1px solid var(--bc-border);
+        text-align: center;
+        color: var(--bc-accent);
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .pg-mini-title {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 650;
+      }
+
+      .pg-mini-sub {
+        margin: 0.15rem 0 0;
+        font-size: 0.72rem;
+        color: var(--bc-fg-muted);
+      }
+
+      /* Forms & field stack */
+      .pg-field {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .pg-field-label {
+        font-size: 0.78rem;
+        font-weight: 550;
+        color: var(--bc-fg-muted);
+      }
+
+      /* Overlay launcher rows */
+      .pg-launch-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .pg-launch-btn {
+        width: 100%;
+        padding: 0.95rem 1.05rem;
+        border-radius: var(--bc-radius-mid);
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .pg-launch-btn__title {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+
+      .pg-launch-btn__sub {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 450;
+        color: var(--bc-fg-muted);
+        margin-top: 0.12rem;
+      }
+
+      .pg-launch-btn__cue {
+        font-size: 0.78rem;
+        font-weight: 650;
+        color: var(--bc-accent);
+        flex-shrink: 0;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.84em;
+        padding: 0.08rem 0.32rem;
+        border-radius: 6px;
+        background-color: var(--bc-surface-subtle);
+      }
+
+      @media (min-width: 960px) {
+        .pg-nav {
+          display: inline-flex;
+        }
+
+        .pg-hero {
+          flex-direction: row;
+          align-items: flex-end;
+          padding: 2.75rem;
+        }
+
+        .pg-bento--7-5 {
+          grid-template-columns: 7fr 5fr;
+        }
+
+        .pg-bento--6-6 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .pg-mini-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
     <div class="bc-atmo-mesh" aria-hidden="true"></div>
 
-    <main class="pg-wrap">
-      <header class="pg-topbar bc-lens-float">
-        <div class="pg-brand">BubbleCore v0.1</div>
+    <header class="pg-header">
+      <div class="pg-header__bar bc-lens-float">
+        <a class="pg-brand" href="#top">
+          <span class="pg-brand__orb" aria-hidden="true"></span>
+          <span>
+            <span class="pg-brand__name">BubbleCore v0.1</span>
+            <span class="pg-brand__sub">Optical Fluid System</span>
+          </span>
+        </a>
+
+        <nav class="pg-nav" aria-label="Sections">
+          <a href="#sec-1">Triggers</a>
+          <a href="#sec-2">Surfaces</a>
+          <a href="#sec-3">Forms</a>
+          <a href="#sec-3">Overlays</a>
+        </nav>
+
         <div class="pg-controls">
+          <button class="bc-btn pg-pill-toggle" id="physics-toggle" type="button" title="Toggle spring physics profile">
+            <span class="pg-dot" id="physics-dot" aria-hidden="true"></span>
+            <span style="color: var(--bc-fg-muted);">Physics:</span>
+            <span id="physics-label" style="font-weight: 650;">Damped</span>
+          </button>
+
           <div class="bc-segmented" role="group" aria-label="Theme">
-            <button class="bc-segmented__item" data-theme-btn="auto" data-state="active" type="button">Auto</button>
             <button class="bc-segmented__item" data-theme-btn="light" type="button">Light</button>
             <button class="bc-segmented__item" data-theme-btn="dark" type="button">Dark</button>
+            <button class="bc-segmented__item" data-theme-btn="auto" data-state="active" type="button">Auto</button>
           </div>
-          <div class="bc-segmented" role="group" aria-label="Physics">
-            <button class="bc-segmented__item" data-physics-btn="damped" data-state="active" type="button">Damped</button>
-            <button class="bc-segmented__item" data-physics-btn="buoyant" type="button">Buoyant</button>
-          </div>
-          <label class="bc-switch" title="Toggle reduced motion">
-            <input class="bc-switch__input" type="checkbox" id="motion-toggle" />
-            <span>Reduced motion</span>
-          </label>
+
+          <button class="bc-btn pg-pill-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion">
+            <span class="pg-dot pg-dot--emerald" id="motion-dot" aria-hidden="true"></span>
+            <span id="motion-label">Motion</span>
+          </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <section class="pg-hero">
-        <h1>Optical bubble CSS, without the bloat.</h1>
-        <p>
-          Concentric nested radii, floating-only glass blur, detaching membrane accordions, damped vs. buoyant physics, and accessible reduced-motion defaults—running strictly from built <code>dist/bubblecore.css</code>.
-        </p>
-      </section>
-
-      <section class="pg-grid">
-        <article class="bc-card">
-          <p class="pg-label">Buttons &amp; Optical Sheen</p>
-          <div class="pg-row">
-            <button class="bc-btn bc-btn--primary" type="button" id="spin-btn">
-              <span id="spin-label">Primary</span>
-            </button>
-            <button class="bc-btn" type="button">Default</button>
-            <button class="bc-btn bc-btn--subtle" type="button">Subtle</button>
-            <button class="bc-btn bc-btn--ghost" type="button">Ghost</button>
-          </div>
-          <div class="bc-card__inner">
-            <h2 class="bc-card__title">Concentric Card Geometry</h2>
-            <p class="bc-card__body">
-              Outer radius (24px) = mid (16px) + pad (8px). Move your pointer across any card for subtle specular sheen. Zero <code>backdrop-filter</code> inline.
+    <div class="pg-shell" id="top">
+      <main class="pg-main">
+        <!-- Hero Showcase -->
+        <section class="pg-hero bc-surface-inline">
+          <div>
+            <span class="pg-eyebrow">
+              <span class="pg-dot" aria-hidden="true"></span>
+              Apple Optical Discipline &times; Fluid Surface Tension
+            </span>
+            <h1 class="pg-hero__title">Bubble physics, refined to optical glass.</h1>
+            <p class="pg-hero__copy">
+              Zero particle gimmicks. Every component obeys nested continuous geometry, critically damped spring physics, and strict GPU layering—true optical blur on floating lenses, crisp specular surfaces inline.
             </p>
           </div>
-        </article>
 
-        <article class="bc-card">
-          <p class="pg-label">Inputs &amp; Controls</p>
-          <div class="pg-field">
-            <input class="bc-input" id="demo-input" type="text" placeholder="Type a bubble label..." aria-label="Bubble label" />
-            <div class="pg-row" style="justify-content: space-between;">
-              <button class="bc-btn bc-btn--subtle" type="button" id="pulse-btn">Test Validation Pulse</button>
-              <span style="font-size: 0.78rem; color: var(--bc-fg-muted);" id="slider-readout">Tension: 64%</span>
+          <div class="pg-hero__actions">
+            <button class="bc-btn bc-btn--primary" type="button" id="hero-modal">Launch Optical Modal</button>
+            <button class="bc-btn" type="button" id="hero-drawer">Open Meniscus Sheet</button>
+            <button class="bc-btn bc-btn--subtle" type="button" id="hero-toast">Show Toast</button>
+          </div>
+        </section>
+
+        <!-- Section 01: Triggers & Navigation -->
+        <section class="pg-section" id="sec-1">
+          <div class="pg-section__head">
+            <div>
+              <span class="pg-kicker">Section 01</span>
+              <h2 class="pg-section__title">Triggers &amp; Navigation</h2>
             </div>
-            <select class="bc-select" aria-label="Surface tier">
-              <option value="inline">Inline surface (no blur)</option>
-              <option value="float">Floating lens (blurred)</option>
-            </select>
+            <p class="pg-section__note">Volume-preserving press (0.972), specular rims &amp; gliding liquid pills</p>
           </div>
-          <input class="bc-slider" id="tension-slider" type="range" min="0" max="100" value="64" aria-label="Tension" />
-        </article>
 
-        <article class="bc-card">
-          <p class="pg-label">Floating Layers</p>
-          <p class="bc-card__body">
-            Elevated surfaces where optical <code>backdrop-filter: blur()</code> refracts the atmospheric mesh behind them.
-          </p>
-          <div class="pg-row">
-            <button class="bc-btn bc-btn--primary" type="button" id="open-modal">Open Modal</button>
-            <button class="bc-btn" type="button" id="open-drawer">Open Drawer</button>
-            <button class="bc-btn bc-btn--subtle" type="button" id="show-toast">Show Toast</button>
+          <div class="pg-bento pg-bento--7-5">
+            <article class="pg-panel bc-surface-inline">
+              <p class="pg-label">Tactile Lens Buttons</p>
+              <div class="pg-row">
+                <button class="bc-btn bc-btn--primary" type="button" data-toast-msg="Primary accent action triggered|accent">Primary Accent</button>
+                <button class="bc-btn" type="button" data-toast-msg="Optical Glass secondary pressed|accent">Optical Glass</button>
+                <button class="bc-btn bc-btn--subtle" type="button" data-toast-msg="Subtle pill pressed|emerald">Subtle</button>
+                <button class="bc-btn bc-btn--ghost" type="button" data-toast-msg="Ghost trigger pressed|accent">Ghost</button>
+                <button class="bc-btn bc-btn--destructive" type="button" data-toast-msg="Destructive action simulated|crimson">Destructive</button>
+                <button class="bc-btn" type="button" id="async-btn">
+                  <span class="bc-spinner" id="async-spinner" hidden></span>
+                  <span id="async-label">Run Async (1.2s)</span>
+                </button>
+                <button class="bc-btn bc-btn--icon" type="button" aria-label="Favorite" data-toast-msg="Icon lens tapped|emerald">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="pg-subcopy">
+                Top-down specular <code>::before</code> sheen lifts softly on hover and compresses in <code>90ms</code> using <code>--bc-ease-press</code>.
+              </p>
+            </article>
+
+            <article class="pg-panel bc-surface-inline">
+              <p class="pg-label">Gliding Segmented Control &amp; Tabs</p>
+              <div class="bc-segmented bc-segmented--glide" role="tablist" aria-label="Demo tabs" id="glide-tabs" style="width: fit-content;">
+                <div class="bc-glide-pill" id="glide-pill" aria-hidden="true"></div>
+                <button class="bc-segmented__item" role="tab" data-state="active" aria-selected="true" type="button">Optical</button>
+                <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Geometry</button>
+                <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Springs</button>
+              </div>
+              <div class="pg-tab-panel" id="glide-panel">
+                <strong>Floating-Only Optical Blur</strong>
+                True <code>backdrop-filter: blur()</code> is reserved strictly for elevated floating layers so inline scrolling remains locked at 60fps.
+              </div>
+              <p class="pg-subcopy">Measured via <code>offsetLeft</code> &amp; <code>offsetWidth</code> for zero-jitter fluid glide.</p>
+            </article>
           </div>
-        </article>
+        </section>
 
-        <article class="bc-card">
-          <p class="pg-label">Segmented Control &amp; Switch</p>
-          <div class="bc-segmented" role="tablist" aria-label="Demo tabs" id="demo-tabs">
-            <button class="bc-segmented__item" role="tab" data-state="active" aria-selected="true" type="button">Overview</button>
-            <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Tokens</button>
-            <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Motion</button>
+        <!-- Section 02: Surfaces & Disclosure -->
+        <section class="pg-section" id="sec-2">
+          <div class="pg-section__head">
+            <div>
+              <span class="pg-kicker">Section 02</span>
+              <h2 class="pg-section__title">Surfaces &amp; Disclosure</h2>
+            </div>
+            <p class="pg-section__note">Detaching membrane accordion &amp; cursor-tracked optical cards</p>
           </div>
-          <p class="bc-card__body" id="tab-caption">
-            Active tab lifts smoothly with concentric pill geometry and crisp specular rim.
-          </p>
-          <label class="bc-switch">
-            <input class="bc-switch__input" type="checkbox" checked />
-            <span>Stretching membrane switch (press &amp; hold)</span>
-          </label>
-        </article>
-      </section>
 
-      <section>
-        <div class="pg-section-head">
-          <p class="pg-label" style="margin: 0;">Detaching Membrane Accordion</p>
-          <div class="bc-segmented" role="group" aria-label="Accordion mode">
-            <button class="bc-segmented__item" data-acc-mode="exclusive" data-state="active" type="button">Exclusive</button>
-            <button class="bc-segmented__item" data-acc-mode="multi" type="button">Multi</button>
-          </div>
-        </div>
+          <div class="pg-bento pg-bento--7-5">
+            <article class="pg-panel bc-surface-inline">
+              <div class="pg-between">
+                <div>
+                  <p class="pg-label">Flagship Detaching Membrane Accordion</p>
+                  <p class="pg-subcopy">Active row inflates, detaches vertically, and illuminates its top specular rim.</p>
+                </div>
+                <button class="bc-btn pg-pill-toggle" id="acc-mode-btn" type="button" style="background-color: var(--bc-accent-subtle); color: var(--bc-accent); border-color: transparent; font-weight: 650;">
+                  Exclusive
+                </button>
+              </div>
 
-        <div class="bc-accordion-stack" id="accordion-stack">
-          <div class="bc-accordion" data-state="open">
-            <button class="bc-accordion__trigger" type="button" aria-expanded="true">
-              <span>How does the detaching membrane accordion work?</span>
-              <span class="bc-accordion__orb" aria-hidden="true"></span>
-            </button>
-            <div class="bc-accordion__panel">
-              <div class="bc-accordion__inner">
-                <div class="bc-accordion__content">
-                  Closed rows nest cleanly at <code>--bc-radius-mid</code>. The active row detaches vertically with <code>margin-block: 10px</code>, inflates to <code>--bc-radius-outer</code>, elevates its specular rim and shadow, and expands smoothly via <code>grid-template-rows: 0fr → 1fr</code>.
+              <div class="bc-accordion-stack" id="accordion-stack">
+                <div class="bc-accordion" data-state="open">
+                  <button class="bc-accordion__trigger" type="button" aria-expanded="true">
+                    <span>Why does the active membrane detach?</span>
+                    <span class="bc-accordion__orb" aria-hidden="true"></span>
+                  </button>
+                  <div class="bc-accordion__panel">
+                    <div class="bc-accordion__inner">
+                      <div class="bc-accordion__content">
+                        Instead of a flat border expanding, opening a row increases its corner radius from <code>16px</code> to <code>24px</code>, adds <code>10px</code> of vertical breathing room, and shifts elevation—giving it the physical presence of an inflated optical lens.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bc-accordion" data-state="closed">
+                  <button class="bc-accordion__trigger" type="button" aria-expanded="false">
+                    <span>How is 60fps performance preserved?</span>
+                    <span class="bc-accordion__orb" aria-hidden="true"></span>
+                  </button>
+                  <div class="bc-accordion__panel">
+                    <div class="bc-accordion__inner">
+                      <div class="bc-accordion__content">
+                        Inline surfaces intentionally omit <code>backdrop-filter</code> and rely on crisp tinted fills with <code>1px</code> top specular highlights. Only elevated floating layers apply optical blur.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bc-accordion" data-state="closed">
+                  <button class="bc-accordion__trigger" type="button" aria-expanded="false">
+                    <span>Exclusive vs. Multi pressure transfer</span>
+                    <span class="bc-accordion__orb" aria-hidden="true"></span>
+                  </button>
+                  <div class="bc-accordion__panel">
+                    <div class="bc-accordion__inner">
+                      <div class="bc-accordion__content">
+                        In Exclusive mode, opening a sibling row smoothly deflates the active membrane back into the stack as the new chamber expands—try toggling the mode pill above to compare.
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </article>
 
-          <div class="bc-accordion" data-state="closed">
-            <button class="bc-accordion__trigger" type="button" aria-expanded="false">
-              <span>Why is backdrop-filter banned on inline elements?</span>
-              <span class="bc-accordion__orb" aria-hidden="true"></span>
-            </button>
-            <div class="bc-accordion__panel">
-              <div class="bc-accordion__inner">
-                <div class="bc-accordion__content">
-                  Restricting blur strictly to floating layers (nav, modal, drawer, toast) keeps scrolling smooth and dense text crisp while letting elevated sheets visibly refract the calm atmospheric mesh.
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <article class="pg-panel bc-surface-inline">
+                <p class="pg-label">Buoyant Optical Cards</p>
+                <p class="pg-subcopy">Move your pointer across any card to track its specular sheen.</p>
+                <div class="pg-mini-grid">
+                  <article class="bc-card pg-mini-card" data-toast-msg="Nested geometry: 24px outer / 16px mid|accent" style="cursor: pointer;">
+                    <div class="pg-mini-preview">24 / 16</div>
+                    <div>
+                      <h3 class="pg-mini-title">Nested Radii</h3>
+                      <p class="pg-mini-sub">Exact padding math</p>
+                    </div>
+                  </article>
+                  <article class="bc-card pg-mini-card" data-toast-msg="Specular edge: 1px top inset highlight|accent" style="cursor: pointer;">
+                    <div class="pg-mini-preview">1px Rim</div>
+                    <div>
+                      <h3 class="pg-mini-title">Specular Edge</h3>
+                      <p class="pg-mini-sub">Top inner light</p>
+                    </div>
+                  </article>
+                  <article class="bc-card pg-mini-card" data-toast-msg="GPU layered: zero inline blur|emerald" style="cursor: pointer;">
+                    <div class="pg-mini-preview">60fps</div>
+                    <div>
+                      <h3 class="pg-mini-title">GPU Layered</h3>
+                      <p class="pg-mini-sub">Zero scroll jank</p>
+                    </div>
+                  </article>
                 </div>
-              </div>
-            </div>
-          </div>
+              </article>
 
-          <div class="bc-accordion" data-state="closed">
-            <button class="bc-accordion__trigger" type="button" aria-expanded="false">
-              <span>How do Damped and Buoyant physics profiles differ?</span>
-              <span class="bc-accordion__orb" aria-hidden="true"></span>
-            </button>
-            <div class="bc-accordion__panel">
-              <div class="bc-accordion__inner">
-                <div class="bc-accordion__content">
-                  <strong>Damped</strong> uses a critically damped curve (<code>cubic-bezier(0.22, 1, 0.36, 1)</code>) for crisp optical restraint. <strong>Buoyant</strong> switches to a gentle overshoot curve (<code>cubic-bezier(0.34, 1.42, 0.64, 1)</code>) with deeper press compression.
+              <article class="bc-card" style="padding: 1.25rem;">
+                <p class="pg-label">Concentric Geometry Spec</p>
+                <div class="bc-card__inner">
+                  <h3 class="bc-card__title"><code>r_outer = r_mid + pad</code></h3>
+                  <p class="bc-card__body" style="margin-top: 0.25rem;">
+                    Every nested panel honors concentric corner radii so inner surfaces never visually pinch outer borders.
+                  </p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
 
+        <!-- Section 03: Forms & Floating Lenses -->
+        <section class="pg-section" id="sec-3">
+          <div class="pg-section__head">
+            <div>
+              <span class="pg-kicker">Section 03</span>
+              <h2 class="pg-section__title">Forms &amp; Floating Lenses</h2>
+            </div>
+            <p class="pg-section__note">Meniscus inputs, validation pulse, stretching switch &amp; blurred overlays</p>
+          </div>
+
+          <div class="pg-bento pg-bento--6-6">
+            <article class="pg-panel bc-surface-inline">
+              <p class="pg-label">Meniscus Form Controls</p>
+
+              <div class="pg-field">
+                <label class="pg-field-label" for="demo-input">Optical Surface Name</label>
+                <input class="bc-input" id="demo-input" type="text" placeholder="Type a bubble label..." />
+              </div>
+
+              <div class="pg-row" style="justify-content: space-between;">
+                <button class="bc-btn bc-btn--destructive" type="button" id="pulse-btn">Test Validation Pulse</button>
+                <span style="font-size: 0.78rem; color: var(--bc-fg-muted);" id="slider-readout">Tension: 64%</span>
+              </div>
+
+              <div class="pg-field">
+                <label class="pg-field-label" for="surface-select">Material Layer</label>
+                <select class="bc-select" id="surface-select">
+                  <option value="inline">Inline surface (zero blur)</option>
+                  <option value="float">Floating lens (blurred glass)</option>
+                  <option value="sheet">Meniscus sheet (leading morph)</option>
+                </select>
+              </div>
+
+              <div class="pg-between" style="padding-top: 0.25rem;">
+                <label class="bc-switch">
+                  <input class="bc-switch__input" type="checkbox" checked />
+                  <span>Stretching membrane switch</span>
+                </label>
+              </div>
+
+              <input class="bc-slider" id="tension-slider" type="range" min="0" max="100" value="64" aria-label="Surface tension" />
+            </article>
+
+            <article class="pg-panel bc-surface-inline">
+              <p class="pg-label">Dialogs, Sheets &amp; Notifications</p>
+              <p class="pg-subcopy">Elevated surfaces where true <code>backdrop-filter</code> refracts the atmospheric mesh behind them.</p>
+
+              <div class="pg-launch-list">
+                <button class="bc-btn pg-launch-btn" type="button" id="open-modal">
+                  <span>
+                    <span class="pg-launch-btn__title">Buoyant Modal Dialog</span>
+                    <span class="pg-launch-btn__sub">Inflates from scale(0.94) with animated backdrop blur</span>
+                  </span>
+                  <span class="pg-launch-btn__cue">Open &rarr;</span>
+                </button>
+
+                <button class="bc-btn pg-launch-btn" type="button" id="open-drawer">
+                  <span>
+                    <span class="pg-launch-btn__title">Meniscus Side Drawer</span>
+                    <span class="pg-launch-btn__sub">Glides with --bc-ease-sheet, morphs 36px &rarr; 24px</span>
+                  </span>
+                  <span class="pg-launch-btn__cue">Open &rarr;</span>
+                </button>
+
+                <button class="bc-btn pg-launch-btn" type="button" id="show-toast">
+                  <span>
+                    <span class="pg-launch-btn__title">Floating Optical Toast</span>
+                    <span class="pg-launch-btn__sub">Cycles accent, emerald, amber &amp; crimson status dots</span>
+                  </span>
+                  <span class="pg-launch-btn__cue">Trigger &rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating Modal -->
     <div class="bc-modal-backdrop" id="demo-modal" data-state="closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="bc-modal">
         <h2 class="bc-modal__title" id="modal-title">Optical Glass Modal</h2>
         <p class="bc-modal__body">
-          This floating dialog smoothly animates <code>backdrop-filter</code> over a semi-opaque fallback surface using nested radius math and the active physics curve.
+          Smoothly transitions <code>backdrop-filter</code> over a semi-opaque fallback surface using concentric nested radii and the active physics curve.
         </p>
         <div class="bc-modal__actions">
           <button class="bc-btn bc-btn--ghost" type="button" id="close-modal">Cancel</button>
@@ -258,6 +742,7 @@
       </div>
     </div>
 
+    <!-- Floating Meniscus Drawer -->
     <aside class="bc-drawer" id="demo-drawer" data-state="closed" aria-label="Meniscus drawer">
       <div class="bc-drawer__header">
         <h2 class="bc-drawer__title">Meniscus Drawer</h2>
@@ -268,11 +753,12 @@
           Elevated sheet using the dedicated <code>--bc-ease-sheet</code> curve, morphing its leading edge radius from <code>36px</code> closed to <code>24px</code> open.
         </p>
         <p>
-          Try switching between <strong>Damped</strong> and <strong>Buoyant</strong> physics in the top bar, or enable <strong>Reduced motion</strong>.
+          Toggle between <strong>Damped</strong> and <strong>Buoyant</strong> physics in the header bar or pause animations with <strong>Motion</strong>.
         </p>
       </div>
     </aside>
 
+    <!-- Floating Toast -->
     <div class="bc-toast" id="demo-toast" data-state="closed" role="status" aria-live="polite">
       <span class="bc-toast__dot" id="toast-dot" aria-hidden="true"></span>
       <span id="toast-text">Surface tension tuned.</span>
@@ -281,29 +767,47 @@
     <script>
       const root = document.documentElement;
 
-      function bindGroup(selector, attr, dataKey) {
-        const buttons = document.querySelectorAll(selector);
-        buttons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            buttons.forEach((b) => b.setAttribute("data-state", "closed"));
-            btn.setAttribute("data-state", "active");
-            root.setAttribute(attr, btn.dataset[dataKey]);
-          });
+      /* Theme segmented control */
+      const themeButtons = document.querySelectorAll("[data-theme-btn]");
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          themeButtons.forEach((b) => b.setAttribute("data-state", "closed"));
+          btn.setAttribute("data-state", "active");
+          root.setAttribute("data-theme", btn.dataset.themeBtn);
         });
-      }
-
-      bindGroup("[data-theme-btn]", "data-theme", "themeBtn");
-      bindGroup("[data-physics-btn]", "data-physics", "physicsBtn");
-
-      document.getElementById("motion-toggle").addEventListener("change", (e) => {
-        root.setAttribute("data-reduced-motion", e.target.checked ? "true" : "false");
       });
 
+      /* Physics profile pill toggle */
+      const physicsToggle = document.getElementById("physics-toggle");
+      const physicsLabel = document.getElementById("physics-label");
+      const physicsDot = document.getElementById("physics-dot");
+      physicsToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-physics") === "damped" ? "buoyant" : "damped";
+        root.setAttribute("data-physics", next);
+        physicsLabel.textContent = next === "damped" ? "Damped" : "Buoyant";
+        physicsDot.className = next === "damped" ? "pg-dot" : "pg-dot pg-dot--amber";
+        showToast(next === "damped" ? "Physics: Critically damped" : "Physics: Buoyant overshoot", next === "damped" ? "accent" : "amber");
+      });
+
+      /* Reduced motion pill toggle */
+      const motionToggle = document.getElementById("motion-toggle");
+      const motionDot = document.getElementById("motion-dot");
+      const motionLabel = document.getElementById("motion-label");
+      motionToggle.addEventListener("click", () => {
+        const active = root.getAttribute("data-reduced-motion") === "true";
+        const next = !active;
+        root.setAttribute("data-reduced-motion", String(next));
+        motionToggle.setAttribute("aria-pressed", String(next));
+        motionDot.className = next ? "pg-dot pg-dot--amber" : "pg-dot pg-dot--emerald";
+        motionLabel.textContent = next ? "Reduced" : "Motion";
+      });
+
+      /* Slider readout */
       document.getElementById("tension-slider").addEventListener("input", (e) => {
         document.getElementById("slider-readout").textContent = `Tension: ${e.target.value}%`;
       });
 
-      /* Cursor-tracked specular sheen on inline cards */
+      /* Cursor-tracked specular sheen on .bc-card */
       document.querySelectorAll(".bc-card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           const rect = card.getBoundingClientRect();
@@ -312,15 +816,20 @@
         });
       });
 
-      /* Optical loading spinner button toggle */
-      const spinBtn = document.getElementById("spin-btn");
-      spinBtn.addEventListener("click", () => {
-        if (spinBtn.disabled) return;
-        spinBtn.disabled = true;
-        spinBtn.innerHTML = `<span class="bc-spinner" aria-hidden="true"></span><span>Loading...</span>`;
+      /* Async loading spinner button */
+      const asyncBtn = document.getElementById("async-btn");
+      const asyncSpinner = document.getElementById("async-spinner");
+      const asyncLabel = document.getElementById("async-label");
+      asyncBtn.addEventListener("click", () => {
+        if (asyncBtn.disabled) return;
+        asyncBtn.disabled = true;
+        asyncSpinner.hidden = false;
+        asyncLabel.textContent = "Calibrating...";
         setTimeout(() => {
-          spinBtn.disabled = false;
-          spinBtn.innerHTML = `<span>Primary</span>`;
+          asyncBtn.disabled = false;
+          asyncSpinner.hidden = true;
+          asyncLabel.textContent = "Run Async (1.2s)";
+          showToast("Optical calibration complete", "emerald");
         }, 1200);
       });
 
@@ -333,34 +842,59 @@
         demoInput.focus();
       });
 
-      /* Segmented control tabs */
-      const tabCaptions = [
-        "Active tab lifts smoothly with concentric pill geometry and crisp specular rim.",
-        "All custom properties are prefixed with --bc-* inside @layer bubble.tokens.",
-        "Toggle Damped vs. Buoyant above to compare spring overshoot live."
+      /* Gliding segmented control & tabs */
+      const glideTrack = document.getElementById("glide-tabs");
+      const glidePill = document.getElementById("glide-pill");
+      const glideButtons = glideTrack.querySelectorAll(".bc-segmented__item");
+      const glidePanel = document.getElementById("glide-panel");
+      const tabContent = [
+        {
+          title: "Floating-Only Optical Blur",
+          body: "True <code>backdrop-filter: blur()</code> is reserved strictly for elevated floating layers so inline scrolling remains locked at 60fps."
+        },
+        {
+          title: "Concentric Nested Geometry",
+          body: "Outer containers calculate <code>r_outer = r_mid + pad</code> (<code>24px = 16px + 8px</code>) so inner corners always echo outer curves cleanly."
+        },
+        {
+          title: "Dual Spring Curves",
+          body: "Switch between critically damped glass (<code>0.22, 1, 0.36, 1</code>) and expressive buoyant overshoot (<code>0.34, 1.42, 0.64, 1</code>) live."
+        }
       ];
-      const tabs = document.querySelectorAll("#demo-tabs .bc-segmented__item");
-      tabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => {
-            t.setAttribute("data-state", "closed");
-            t.setAttribute("aria-selected", "false");
+
+      function moveGlidePill(activeBtn) {
+        glidePill.style.width = `${activeBtn.offsetWidth}px`;
+        glidePill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      }
+
+      glideButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          glideButtons.forEach((b) => {
+            b.setAttribute("data-state", "closed");
+            b.setAttribute("aria-selected", "false");
           });
-          tab.setAttribute("data-state", "active");
-          tab.setAttribute("aria-selected", "true");
-          document.getElementById("tab-caption").textContent = tabCaptions[idx];
+          btn.setAttribute("data-state", "active");
+          btn.setAttribute("aria-selected", "true");
+          moveGlidePill(btn);
+          glidePanel.style.animation = "none";
+          void glidePanel.offsetWidth;
+          glidePanel.style.animation = "";
+          glidePanel.innerHTML = `<strong>${tabContent[idx].title}</strong>${tabContent[idx].body}`;
         });
       });
 
-      /* Detaching Membrane Accordion (Exclusive vs Multi mode) */
+      window.addEventListener("resize", () => {
+        const current = glideTrack.querySelector('[data-state="active"]');
+        if (current) moveGlidePill(current);
+      });
+      requestAnimationFrame(() => moveGlidePill(glideButtons[0]));
+
+      /* Detaching Membrane Accordion (Exclusive vs Multi) */
       let accMode = "exclusive";
-      const accModeBtns = document.querySelectorAll("[data-acc-mode]");
-      accModeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          accModeBtns.forEach((b) => b.setAttribute("data-state", "closed"));
-          btn.setAttribute("data-state", "active");
-          accMode = btn.dataset.accMode;
-        });
+      const accModeBtn = document.getElementById("acc-mode-btn");
+      accModeBtn.addEventListener("click", () => {
+        accMode = accMode === "exclusive" ? "multi" : "exclusive";
+        accModeBtn.textContent = accMode === "exclusive" ? "Exclusive" : "Multi";
       });
 
       const accordions = document.querySelectorAll("#accordion-stack .bc-accordion");
@@ -379,38 +913,69 @@
         });
       });
 
-      /* Floating overlays */
+      /* Floating modal & drawer */
       const modal = document.getElementById("demo-modal");
-      document.getElementById("open-modal").addEventListener("click", () => modal.setAttribute("data-state", "open"));
-      document.getElementById("close-modal").addEventListener("click", () => modal.setAttribute("data-state", "closed"));
-      document.getElementById("confirm-modal").addEventListener("click", () => modal.setAttribute("data-state", "closed"));
+      const openModal = () => modal.setAttribute("data-state", "open");
+      const closeModal = () => modal.setAttribute("data-state", "closed");
+      document.getElementById("hero-modal").addEventListener("click", openModal);
+      document.getElementById("open-modal").addEventListener("click", openModal);
+      document.getElementById("close-modal").addEventListener("click", closeModal);
+      document.getElementById("confirm-modal").addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.setAttribute("data-state", "closed");
+        if (e.target === modal) closeModal();
       });
 
       const drawer = document.getElementById("demo-drawer");
-      document.getElementById("open-drawer").addEventListener("click", () => drawer.setAttribute("data-state", "open"));
-      document.getElementById("close-drawer").addEventListener("click", () => drawer.setAttribute("data-state", "closed"));
+      const openDrawer = () => drawer.setAttribute("data-state", "open");
+      const closeDrawer = () => drawer.setAttribute("data-state", "closed");
+      document.getElementById("hero-drawer").addEventListener("click", openDrawer);
+      document.getElementById("open-drawer").addEventListener("click", openDrawer);
+      document.getElementById("close-drawer").addEventListener("click", closeDrawer);
 
+      /* Toast notifications */
       const toast = document.getElementById("demo-toast");
       const toastDot = document.getElementById("toast-dot");
       const toastText = document.getElementById("toast-text");
-      const toastStates = [
-        { cls: "bc-toast__dot", msg: "Surface tension tuned." },
-        { cls: "bc-toast__dot bc-toast__dot--emerald", msg: "Optical layer synced." },
-        { cls: "bc-toast__dot bc-toast__dot--amber", msg: "Buoyancy profile active." },
-        { cls: "bc-toast__dot bc-toast__dot--crimson", msg: "Validation pulse triggered." }
+      const toastCycle = [
+        ["Surface tension tuned.", "accent"],
+        ["Optical layer synced.", "emerald"],
+        ["Buoyancy profile active.", "amber"],
+        ["Validation pulse triggered.", "crimson"]
       ];
       let toastIndex = 0;
       let toastTimer;
-      document.getElementById("show-toast").addEventListener("click", () => {
+
+      function showToast(msg, tone = "accent") {
         clearTimeout(toastTimer);
-        const state = toastStates[toastIndex % toastStates.length];
-        toastIndex += 1;
-        toastDot.className = state.cls;
-        toastText.textContent = state.msg;
+        toastDot.className = tone === "accent" ? "bc-toast__dot" : `bc-toast__dot bc-toast__dot--${tone}`;
+        toastText.textContent = msg;
         toast.setAttribute("data-state", "open");
         toastTimer = setTimeout(() => toast.setAttribute("data-state", "closed"), 2600);
+      }
+
+      document.getElementById("hero-toast").addEventListener("click", () => {
+        const [msg, tone] = toastCycle[toastIndex % toastCycle.length];
+        toastIndex += 1;
+        showToast(msg, tone);
+      });
+      document.getElementById("show-toast").addEventListener("click", () => {
+        const [msg, tone] = toastCycle[toastIndex % toastCycle.length];
+        toastIndex += 1;
+        showToast(msg, tone);
+      });
+
+      document.querySelectorAll("[data-toast-msg]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const [msg, tone] = el.dataset.toastMsg.split("|");
+          showToast(msg, tone);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          closeDrawer();
+        }
       });
     </script>
   </body>

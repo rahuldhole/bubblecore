@@ -26,6 +26,15 @@
       transform var(--bc-duration-fast) var(--bc-ease-spring);
   }
 
+  .bc-segmented--glide {
+    position: relative;
+  }
+
+  .bc-segmented--glide > .bc-segmented__item {
+    position: relative;
+    z-index: 1;
+  }
+
   .bc-segmented__item:hover:not([data-state="active"]) {
     color: var(--bc-fg);
   }
@@ -36,5 +45,28 @@
     color: var(--bc-fg);
     box-shadow: var(--bc-rim), var(--bc-shadow-sm);
     transform: scale(var(--bc-scale-inflate));
+  }
+
+  /* Gliding pill indicator variant (driven by offsetLeft / offsetWidth) */
+  .bc-glide-pill {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface);
+    box-shadow: var(--bc-rim), var(--bc-shadow-sm);
+    pointer-events: none;
+    transition:
+      transform var(--bc-duration-base) var(--bc-ease-spring),
+      width var(--bc-duration-base) var(--bc-ease-spring);
+    will-change: transform, width;
+  }
+
+  .bc-segmented--glide > .bc-segmented__item[data-state="active"],
+  .bc-segmented--glide > .bc-segmented__item[aria-selected="true"] {
+    background-color: transparent;
+    box-shadow: none;
+    transform: none;
   }
 }

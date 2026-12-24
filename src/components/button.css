@@ -99,6 +99,25 @@
     border-color: transparent;
   }
 
+  .bc-btn--destructive {
+    color: var(--bc-status-crimson);
+    background-color: rgba(225, 29, 72, 0.1);
+    border-color: rgba(225, 29, 72, 0.24);
+    box-shadow: none;
+  }
+
+  .bc-btn--destructive:hover:not(:disabled) {
+    background-color: rgba(225, 29, 72, 0.16);
+    border-color: rgba(225, 29, 72, 0.36);
+  }
+
+  .bc-btn--icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--bc-radius-pill);
+  }
+
   /* Optical loading spinner */
   .bc-spinner {
     width: 14px;
