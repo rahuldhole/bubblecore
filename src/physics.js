@@ -8,10 +8,15 @@ function isReducedMotion(docEl, mq) {
   return docEl.getAttribute("data-reduced-motion") === "true" || Boolean(mq?.matches);
 }
 
+function emit(el, type, charge = 0) {
+  el?.dispatchEvent?.(new CustomEvent("bc:bubble", { detail: { type, charge }, bubbles: true }));
+}
+
 function clearLive(el, s) {
   if (!s.live) return;
   s.live = false;
   el.removeAttribute("data-bc-live");
+  el.removeAttribute("data-bc-dragging");
   el.style.removeProperty("--bc-px");
   el.style.removeProperty("--bc-py");
   el.style.removeProperty("--bc-sx");
@@ -19,10 +24,8 @@ function clearLive(el, s) {
 }
 
 /**
- * Unified bubble physics runtime:
- * - UI controls stay anchored (cursor specular tracking + subtle volume-preserving press + gentle click ripple).
- * - Cards stay completely anchored (specular tracking only).
- * - [data-bubble-tub] [data-bubble] orbs run real 2D sphere-to-sphere soft-body collisions and pointer parting.
+ * Unified bubble physics runtime supporting cursor wake, grab/drag/fling,
+ * press-and-hold tension charge, soft-body tub collisions, ripples, pops, and bc:bubble events.
  * @param {Document|Element} [root=document]
  */
 export function createBubbleTub(root = document) {
@@ -33,11 +36,18 @@ export function createBubbleTub(root = document) {
 
   const states = new Map();
   const tubBubbles = [];
-  let pointerX = -9999;
-  let pointerY = -9999;
+  let px = -9999;
+  let py = -9999;
+  let pvx = 0;
+  let pvy = 0;
+  let lastPtrTs = 0;
   let pointerActive = false;
-  let hoveredEl = null;
   let pressedEl = null;
+  let pressStart = 0;
+  let dragEl = null;
+  let dragMoved = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
   let rectsDirty = true;
   let rafId = 0;
   let lastTs = 0;
@@ -59,9 +69,8 @@ export function createBubbleTub(root = document) {
   }
 
   function refresh() {
-    const scope = root && root.querySelectorAll ? root : document;
+    const scope = root?.querySelectorAll ? root : document;
     const found = new Set(scope.querySelectorAll(`${CONTROL_SEL},${TUB_BUBBLE_SEL}`));
-
     for (const [el, s] of states) {
       if (!found.has(el) || !el.isConnected) {
         clearLive(el, s);
@@ -99,10 +108,12 @@ export function createBubbleTub(root = document) {
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
+    pressedEl = null;
+    dragEl = null;
+    dragMoved = false;
     for (const [el, s] of states) {
-      s.x = s.y = s.vx = s.vy = 0;
+      s.x = s.y = s.vx = s.vy = s.vsx = s.vsy = 0;
       s.sx = s.sy = 1;
-      s.vsx = s.vsy = 0;
       clearLive(el, s);
     }
   }
@@ -116,33 +127,32 @@ export function createBubbleTub(root = document) {
   function ripple(x, y, strength = 1) {
     if (destroyed || isReducedMotion(docEl, mq)) return;
     if (rectsDirty) updateRects();
-
     for (const [el, s] of states) {
       if (!s.visible || el.disabled || el === pressedEl || el.classList.contains("bc-popping")) continue;
-      const radius = s.isTub ? 340 : 190;
-      const force = (s.isTub ? 190 : 42) * strength;
-      const px = s.cx + s.x;
-      const py = s.cy + s.y;
-      const dx = px - x;
-      const dy = py - y;
+      const radius = s.isTub ? 360 : 200;
+      const force = (s.isTub ? 210 : 48) * strength;
+      const dx = s.cx + s.x - x;
+      const dy = s.cy + s.y - y;
       const dist = Math.hypot(dx, dy);
       if (dist < 1 || dist > radius) continue;
       const falloff = 1 - dist / radius;
       const imp = (force * falloff * falloff) / s.m;
       s.vx += (dx / dist) * imp;
       s.vy += (dy / dist) * imp;
-      const sq = (s.isTub ? 0.12 : 0.04) * falloff * strength / s.m;
+      const sq = ((s.isTub ? 0.13 : 0.04) * falloff * strength) / s.m;
       s.vsx += sq * 9;
       s.vsy -= sq * 9;
     }
+    emit(root instanceof Element ? root : document.body, "ripple", clamp(strength, 0, 2));
     wake();
   }
 
   function pop(el) {
     if (!el || destroyed) return;
     const r = el.getBoundingClientRect();
+    emit(el, "pop", 1);
     el.classList.add("bc-popping");
-    ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 1.4);
+    ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 1.45);
     setTimeout(() => {
       const s = states.get(el);
       if (s) {
@@ -164,34 +174,47 @@ export function createBubbleTub(root = document) {
     lastTs = ts;
     if (rectsDirty) updateRects();
 
-    // Pointer parting ONLY inside [data-bubble-tub] clusters (never on UI buttons)
+    // Pointer velocity-coupled wake inside [data-bubble-tub]
     if (pointerActive && tubBubbles.length) {
       for (const s of tubBubbles) {
-        if (!s.visible || s.el.classList.contains("bc-popping")) continue;
-        const bx = s.cx + s.x;
-        const by = s.cy + s.y;
-        const dx = bx - pointerX;
-        const dy = by - pointerY;
+        if (!s.visible || s.el === dragEl || s.el.classList.contains("bc-popping")) continue;
+        const dx = s.cx + s.x - px;
+        const dy = s.cy + s.y - py;
         const dist = Math.hypot(dx, dy);
-        const reach = s.r + 74;
+        const reach = s.r + 80;
         if (dist > 0.5 && dist < reach) {
           const f = 1 - dist / reach;
-          const push = (520 * f * dt) / s.m;
-          s.vx += (dx / dist) * push;
-          s.vy += (dy / dist) * push;
+          const push = (540 * f * dt) / s.m;
+          s.vx += (dx / dist) * push + (pvx * 0.16 * f * dt * 10) / s.m;
+          s.vy += (dy / dist) * push + (pvy * 0.16 * f * dt * 10) / s.m;
         }
       }
     }
+    pvx *= Math.exp(-dt * 14);
+    pvy *= Math.exp(-dt * 14);
 
-    // Real 2D sphere-to-sphere collision & momentum transfer inside tub clusters
+    // Grabbed bubble follows pointer & stretches subtly along drag velocity
+    if (dragEl && dragMoved) {
+      const ds = states.get(dragEl);
+      if (ds) {
+        const tx = clamp(px - ds.cx, -120, 120);
+        const ty = clamp(py - ds.cy, -120, 120);
+        ds.vx = (tx - ds.x) * 18;
+        ds.vy = (ty - ds.y) * 18;
+        ds.x += (tx - ds.x) * 0.45;
+        ds.y += (ty - ds.y) * 0.45;
+      }
+    }
+
+    // 2D sphere-to-sphere soft-body collision & momentum transfer
     for (let i = 0; i < tubBubbles.length; i++) {
       const a = tubBubbles[i];
       if (!a.visible || a.el.classList.contains("bc-popping")) continue;
       for (let j = i + 1; j < tubBubbles.length; j++) {
         const b = tubBubbles[j];
         if (a.tub !== b.tub || !b.visible || b.el.classList.contains("bc-popping")) continue;
-        const dx = (b.cx + b.x) - (a.cx + a.x);
-        const dy = (b.cy + b.y) - (a.cy + a.y);
+        const dx = b.cx + b.x - (a.cx + a.x);
+        const dy = b.cy + b.y - (a.cy + a.y);
         const dist = Math.hypot(dx, dy) || 0.001;
         const minDist = a.r + b.r + 6;
         if (dist >= minDist) continue;
@@ -200,27 +223,25 @@ export function createBubbleTub(root = document) {
         const ny = dy / dist;
         const overlap = minDist - dist;
         const totalM = a.m + b.m;
-        const ra = b.m / totalM;
-        const rb = a.m / totalM;
+        const ra = a.el === dragEl ? 0 : b.m / totalM;
+        const rb = b.el === dragEl ? 0 : a.m / totalM;
+        a.x -= nx * overlap * ra * 0.6;
+        a.y -= ny * overlap * ra * 0.6;
+        b.x += nx * overlap * rb * 0.6;
+        b.y += ny * overlap * rb * 0.6;
 
-        // Soft-body separation
-        a.x -= nx * overlap * ra * 0.55;
-        a.y -= ny * overlap * ra * 0.55;
-        b.x += nx * overlap * rb * 0.55;
-        b.y += ny * overlap * rb * 0.55;
-
-        // Elastic bounce + subtle squash on collision
-        const rvx = b.vx - a.vx;
-        const rvy = b.vy - a.vy;
-        const rel = rvx * nx + rvy * ny;
+        const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
         if (rel < 0) {
           const imp = (-1.45 * rel) / (1 / a.m + 1 / b.m);
-          a.vx -= (imp * nx) / a.m;
-          a.vy -= (imp * ny) / a.m;
-          b.vx += (imp * nx) / b.m;
-          b.vy += (imp * ny) / b.m;
-
-          const sq = clamp(-rel * 0.0022, 0, 0.08);
+          if (a.el !== dragEl) {
+            a.vx -= (imp * nx) / a.m;
+            a.vy -= (imp * ny) / a.m;
+          }
+          if (b.el !== dragEl) {
+            b.vx += (imp * nx) / b.m;
+            b.vy += (imp * ny) / b.m;
+          }
+          const sq = clamp(-rel * 0.0024, 0, 0.085);
           a.vsx += (Math.abs(ny) - Math.abs(nx)) * sq * 12;
           a.vsy += (Math.abs(nx) - Math.abs(ny)) * sq * 12;
           b.vsx += (Math.abs(ny) - Math.abs(nx)) * sq * 12;
@@ -230,6 +251,8 @@ export function createBubbleTub(root = document) {
     }
 
     let energy = 0;
+    const holdCharge = pressedEl && !dragMoved ? clamp((ts - pressStart) / 450, 0, 1) : 0;
+
     for (const [el, s] of states) {
       if (!el.isConnected) {
         states.delete(el);
@@ -240,26 +263,40 @@ export function createBubbleTub(root = document) {
         continue;
       }
 
-      const k = s.isTub ? 120 : 280;
-      const d = s.isTub ? 8.5 : 22;
+      const isPressed = el === pressedEl;
+      const isDragged = el === dragEl && dragMoved;
+      const k = s.isTub ? 115 : 280;
+      const d = s.isTub ? 8.2 : 22;
       const sk = 260;
-      const sd = s.isTub ? 11 : 18;
+      const sd = s.isTub ? 10.5 : 18;
       const invM = 1 / s.m;
 
-      const isPressed = el === pressedEl;
-      const pressAmp = s.isTub ? 0.08 : 0.04;
-      const tsx = isPressed ? 1 + pressAmp : 1;
-      const tsy = isPressed ? 1 / (1 + pressAmp) : 1;
+      let tsx = 1;
+      let tsy = 1;
+      if (isDragged) {
+        const stretch = clamp(Math.hypot(s.vx, s.vy) * 0.00018, 0, 0.11);
+        const horiz = Math.abs(s.vx) >= Math.abs(s.vy);
+        tsx = horiz ? 1 + stretch : 1 / (1 + stretch);
+        tsy = horiz ? 1 / (1 + stretch) : 1 + stretch;
+      } else if (isPressed) {
+        const amp = (s.isTub ? 0.085 : 0.04) + holdCharge * (s.isTub ? 0.055 : 0.025);
+        const shim = holdCharge > 0.4 ? Math.sin(ts * 0.05) * holdCharge * 0.015 : 0;
+        tsx = 1 + amp + shim;
+        tsy = 1 / (1 + amp) - shim;
+      }
 
-      s.vx += (-s.x * k - s.vx * d) * invM * dt;
-      s.vy += (-s.y * k - s.vy * d) * invM * dt;
-      s.x = clamp(s.x + s.vx * dt, -68, 68);
-      s.y = clamp(s.y + s.vy * dt, -52, 52);
+      if (!isDragged) {
+        const maxOff = s.isTub ? 120 : 28;
+        s.vx += (-s.x * k - s.vx * d) * invM * dt;
+        s.vy += (-s.y * k - s.vy * d) * invM * dt;
+        s.x = clamp(s.x + s.vx * dt, -maxOff, maxOff);
+        s.y = clamp(s.y + s.vy * dt, -maxOff, maxOff);
+      }
 
       s.vsx += ((tsx - s.sx) * sk - s.vsx * sd) * dt;
       s.vsy += ((tsy - s.sy) * sk - s.vsy * sd) * dt;
-      s.sx = clamp(s.sx + s.vsx * dt, 0.88, 1.12);
-      s.sy = clamp(s.sy + s.vsy * dt, 0.88, 1.12);
+      s.sx = clamp(s.sx + s.vsx * dt, 0.88, 1.14);
+      s.sy = clamp(s.sy + s.vsy * dt, 0.88, 1.14);
 
       const e =
         Math.abs(s.x) + Math.abs(s.y) +
@@ -267,7 +304,7 @@ export function createBubbleTub(root = document) {
         (Math.abs(s.sx - 1) + Math.abs(s.sy - 1)) * 22 +
         (Math.abs(s.vsx) + Math.abs(s.vsy)) * 1.4;
 
-      if (e > 0.04 || isPressed) {
+      if (e > 0.04 || isPressed || isDragged) {
         energy += e;
         if (!s.live) {
           s.live = true;
@@ -278,72 +315,98 @@ export function createBubbleTub(root = document) {
         el.style.setProperty("--bc-sx", s.sx.toFixed(4));
         el.style.setProperty("--bc-sy", s.sy.toFixed(4));
       } else {
-        s.x = s.y = s.vx = s.vy = 0;
+        s.x = s.y = s.vx = s.vy = s.vsx = s.vsy = 0;
         s.sx = s.sy = 1;
-        s.vsx = s.vsy = 0;
         clearLive(el, s);
       }
     }
 
-    if (energy > 0.002 || pressedEl) {
+    if (energy > 0.002 || pressedEl || dragEl) {
       rafId = requestAnimationFrame(step);
     }
   }
 
   function onPointerMove(e) {
-    pointerX = e.clientX;
-    pointerY = e.clientY;
+    const now = performance.now();
+    const dt = Math.max(0.008, (now - lastPtrTs) / 1000);
+    if (pointerActive) {
+      pvx = clamp((e.clientX - px) / dt, -1400, 1400);
+      pvy = clamp((e.clientY - py) / dt, -1400, 1400);
+    }
+    lastPtrTs = now;
+    px = e.clientX;
+    py = e.clientY;
     pointerActive = true;
 
     const hit = e.target instanceof Element ? e.target.closest(SPECULAR_SEL) : null;
-    if (hit !== hoveredEl) hoveredEl = hit;
     if (hit) {
       const r = hit.getBoundingClientRect();
-      hit.style.setProperty("--bc-mx", `${(e.clientX - r.left).toFixed(1)}px`);
-      hit.style.setProperty("--bc-my", `${(e.clientY - r.top).toFixed(1)}px`);
+      hit.style.setProperty("--bc-mx", `${(px - r.left).toFixed(1)}px`);
+      hit.style.setProperty("--bc-my", `${(py - r.top).toFixed(1)}px`);
     }
 
-    // Only wake the loop when moving near a [data-bubble-tub] cluster
-    if (tubBubbles.length) {
-      const overTub = e.target instanceof Element && e.target.closest("[data-bubble-tub]");
-      if (overTub) wake();
+    if (dragEl && !dragMoved && Math.hypot(px - dragStartX, py - dragStartY) > 5) {
+      dragMoved = true;
+      dragEl.setAttribute("data-bc-dragging", "true");
+    }
+
+    if (dragEl || (tubBubbles.length && e.target instanceof Element && e.target.closest("[data-bubble-tub]"))) {
+      wake();
     }
   }
 
   function onPointerLeave() {
     pointerActive = false;
-    hoveredEl = null;
+    pvx = pvy = 0;
   }
 
   function onPointerDown(e) {
     if (!(e.target instanceof Element)) return;
     const hit = e.target.closest(`${CONTROL_SEL},${TUB_BUBBLE_SEL}`);
     if (!hit || hit.disabled) return;
+    px = dragStartX = e.clientX;
+    py = dragStartY = e.clientY;
+    pointerActive = true;
     pressedEl = hit;
+    pressStart = performance.now();
     const s = ensureState(hit);
-    const amp = s.isTub ? 0.08 : 0.04;
+    if (s.isTub) {
+      dragEl = hit;
+      dragMoved = false;
+    }
+    const amp = s.isTub ? 0.085 : 0.04;
     s.vsx += amp * 12;
     s.vsy -= amp * 12;
-    ripple(e.clientX, e.clientY, s.isTub ? 1.1 : 0.8);
+    emit(hit, "press", 0);
     wake();
   }
 
   function onPointerUp() {
-    if (!pressedEl) return;
-    const s = states.get(pressedEl);
-    if (s) {
-      const amp = s.isTub ? 0.07 : 0.035;
-      s.vsx -= amp * 10;
-      s.vsy += amp * 10;
+    if (!pressedEl && !dragEl) return;
+    const el = pressedEl || dragEl;
+    const s = states.get(el);
+    const charge = clamp((performance.now() - pressStart) / 450, 0, 1);
+
+    if (dragEl && dragMoved && s) {
+      s.vx *= 0.85;
+      s.vy *= 0.85;
+      dragEl.removeAttribute("data-bc-dragging");
+      emit(el, "fling", clamp(Math.hypot(s.vx, s.vy) / 600, 0, 1));
+    } else if (s) {
+      const amp = s.isTub ? 0.08 : 0.038;
+      s.vsx -= amp * (10 + charge * 6);
+      s.vsy += amp * (10 + charge * 6);
+      const r = el.getBoundingClientRect();
+      ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 0.8 + charge * 1.1);
+      emit(el, "release", charge);
     }
     pressedEl = null;
+    dragEl = null;
+    dragMoved = false;
     wake();
   }
 
-  function markDirty() {
-    rectsDirty = true;
-  }
-
+  const markDirty = () => { rectsDirty = true; };
   const target = root === document ? window : root;
   document.addEventListener("pointermove", onPointerMove, { passive: true });
   document.addEventListener("pointerleave", onPointerLeave, { passive: true });
@@ -361,11 +424,8 @@ export function createBubbleTub(root = document) {
   });
   attrMo.observe(docEl, { attributes: true, attributeFilter: ["data-reduced-motion"] });
 
-  const onMqChange = () => {
-    if (isReducedMotion(docEl, mq)) resetAll();
-  };
+  const onMqChange = () => { if (isReducedMotion(docEl, mq)) resetAll(); };
   mq?.addEventListener?.("change", onMqChange);
-
   refresh();
 
   return {
@@ -391,17 +451,13 @@ export function createBubbleTub(root = document) {
   };
 }
 
-/**
- * Pop a single bubble element with an expanding thin-film ring and optional shockwave.
- * @param {Element} el
- * @param {{ pop?: (el: Element) => void } | null} [tub]
- */
 export function popBubble(el, tub) {
   if (!el) return;
   if (tub && typeof tub.pop === "function") {
     tub.pop(el);
     return;
   }
+  emit(el, "pop", 1);
   el.classList.add("bc-popping");
   setTimeout(() => el.remove(), 240);
 }

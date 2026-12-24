@@ -6,6 +6,12 @@
     transition-property: background-color, border-color, box-shadow, opacity;
   }
 
+  [data-bc-dragging="true"] {
+    cursor: grabbing !important;
+    z-index: 5;
+    box-shadow: var(--bc-rim), var(--bc-shadow-lg) !important;
+  }
+
   /* Clean spherical soap-bubble utility (inline-safe: strictly NO backdrop-filter) */
   .bc-bubble {
     position: relative;
