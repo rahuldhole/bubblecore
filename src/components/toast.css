@@ -60,7 +60,7 @@
   }
 
   .bc-toast--leaving {
-    animation: bc-toast-out 200ms var(--bc-ease-damped) forwards;
+    animation: bc-toast-out 240ms var(--bc-ease-press) forwards;
   }
 
   .bc-toast__close {
@@ -122,21 +122,31 @@
   }
 
   @keyframes bc-toast-in {
-    from {
+    0% {
       opacity: 0;
-      transform: translate3d(0, 18px, 0) scale(0.92);
+      transform: translate3d(0, 22px, 0) scale(0.88, 1.08);
     }
 
-    to {
+    100% {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1, 1);
     }
   }
 
   @keyframes bc-toast-out {
-    to {
+    0% {
+      opacity: 1;
+      transform: scale(1, 1);
+    }
+
+    30% {
+      opacity: 1;
+      transform: scale(1.06, 0.96);
+    }
+
+    100% {
       opacity: 0;
-      transform: translate3d(0, -6px, 0) scale(0.95);
+      transform: scale(1.14, 1.14);
     }
   }
 

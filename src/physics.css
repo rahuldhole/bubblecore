@@ -1,0 +1,178 @@
+@layer bubble.utilities {
+  /* Progressive-enhancement spring transform hook (driven by bubblecore/physics) */
+  [data-bc-live="true"] {
+    transform: translate3d(var(--bc-px, 0), var(--bc-py, 0), 0)
+      rotate(var(--bc-rot, 0deg))
+      scale(var(--bc-sx, 1), var(--bc-sy, 1));
+    transition-property: background-color, border-color, box-shadow, opacity;
+  }
+
+  /* Interactive bubble utility (inline-safe: strictly NO backdrop-filter) */
+  .bc-bubble {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--bc-radius-pill);
+    background:
+      radial-gradient(
+        110% 90% at var(--bc-mx, 32%) var(--bc-my, 24%),
+        rgba(255, 255, 255, 0.72),
+        rgba(255, 255, 255, 0.08) 42%,
+        transparent 72%
+      ),
+      var(--bc-surface);
+    border: 1px solid var(--bc-border);
+    box-shadow: var(--bc-rim), var(--bc-shadow-sm);
+    color: var(--bc-fg);
+    cursor: pointer;
+    user-select: none;
+    will-change: transform;
+    transition:
+      transform var(--bc-duration-fast) var(--bc-ease-spring),
+      border-color 180ms ease,
+      box-shadow 220ms var(--bc-ease-damped);
+  }
+
+  .bc-bubble:hover {
+    border-color: var(--bc-border-strong);
+    box-shadow:
+      var(--bc-rim),
+      var(--bc-shadow-md),
+      inset 0 0 0 1px rgba(56, 189, 248, var(--bc-irid-alpha));
+  }
+
+  .bc-bubble:active:not([data-bc-live="true"]) {
+    transform: scale(var(--bc-squash-x), var(--bc-squash-y));
+    transition-duration: 90ms;
+    transition-timing-function: var(--bc-ease-press);
+  }
+
+  /* Stress-reactive thin-film iridescence overlay (inline-safe gradients only) */
+  .bc-irid {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bc-irid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--bc-stress, 0);
+    background: radial-gradient(
+      140px circle at var(--bc-mx, 50%) var(--bc-my, 25%),
+      rgba(56, 189, 248, var(--bc-irid-alpha)),
+      rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.72)) 42%,
+      rgba(251, 191, 36, calc(var(--bc-irid-alpha) * 0.35)) 66%,
+      transparent 80%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  /* Pure-CSS :has() sibling parting when JS physics is not driving the element */
+  :is([data-physics="buoyant"], [data-physics="tub"]) .bc-btn:not([data-bc-live="true"]):has(+ .bc-btn:hover),
+  :is([data-physics="buoyant"], [data-physics="tub"]) .bc-chip:not([data-bc-live="true"]):has(+ .bc-chip:hover) {
+    transform: translateX(calc(var(--bc-part-dist) * -1));
+  }
+
+  :is([data-physics="buoyant"], [data-physics="tub"]) .bc-btn:hover + .bc-btn:not([data-bc-live="true"]),
+  :is([data-physics="buoyant"], [data-physics="tub"]) .bc-chip:hover + .bc-chip:not([data-bc-live="true"]) {
+    transform: translateX(var(--bc-part-dist));
+  }
+
+  /* Membrane pop-burst exit with expanding thin-film ring */
+  .bc-popping {
+    position: relative;
+    overflow: visible !important;
+    pointer-events: none;
+    animation: bc-bubble-pop 240ms var(--bc-ease-press) forwards;
+  }
+
+  .bc-popping::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
+    pointer-events: none;
+    animation: bc-pop-ring 260ms var(--bc-ease-damped) forwards;
+  }
+
+  /* Gentle ambient float for decorative or sandbox bubbles in tub mode */
+  [data-physics="tub"] .bc-bubble-float {
+    animation: bc-float-bob 5.6s ease-in-out infinite;
+    animation-delay: calc(var(--bc-i, 0) * -0.9s);
+  }
+
+  [data-physics="tub"] .bc-bubble-float:hover,
+  [data-physics="tub"] .bc-bubble-float[data-bc-live="true"] {
+    animation-play-state: paused;
+  }
+
+  @keyframes bc-bubble-pop {
+    0% {
+      opacity: 1;
+      transform: scale(1, 1);
+    }
+
+    30% {
+      opacity: 1;
+      transform: scale(1.12, 1.08);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.26, 1.26);
+    }
+  }
+
+  @keyframes bc-pop-ring {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.9);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.48);
+    }
+  }
+
+  @keyframes bc-bubble-shudder {
+    0%,
+    100% {
+      transform: translateX(0) scale(1, 1);
+    }
+
+    18% {
+      transform: translateX(-6px) scale(1.03, 0.97);
+    }
+
+    36% {
+      transform: translateX(5px) scale(0.98, 1.02);
+    }
+
+    54% {
+      transform: translateX(-3px) scale(1.02, 0.98);
+    }
+
+    72% {
+      transform: translateX(2px) scale(0.99, 1.01);
+    }
+  }
+
+  @keyframes bc-float-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(0, -5px, 0);
+    }
+  }
+}

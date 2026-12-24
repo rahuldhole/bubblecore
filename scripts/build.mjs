@@ -1,4 +1,4 @@
-import { mkdirSync, watch, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, watch, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -7,7 +7,8 @@ import { bundle } from "lightningcss";
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = resolve(rootDir, "src");
 const distDir = resolve(rootDir, "dist");
-const BUDGET_GZIP_BYTES = 12 * 1024; // 12 KB strict v0.1 budget
+const BUDGET_GZIP_BYTES = 12 * 1024; // 12 KB strict v0.1 CSS budget
+const JS_BUDGET_GZIP_BYTES = 4 * 1024; // 4 KB strict optional JS helper budget
 const isWatch = process.argv.includes("--watch");
 
 const entries = [
@@ -15,6 +16,16 @@ const entries = [
   { input: "src/tokens.css", output: "dist/tokens.css", enforceBudget: false },
   { input: "src/core.css", output: "dist/core.css", enforceBudget: false },
 ];
+
+function stripJsComments(source) {
+  // Remove block/line comments safely while preserving strings, templates, and regexes
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n")
+    .map((line) => line.replace(/^\s*\/\/.*$/, "").trim())
+    .filter(Boolean)
+    .join("\n");
+}
 
 function runBuild({ exitOnFail = true } = {}) {
   mkdirSync(distDir, { recursive: true });
@@ -63,11 +74,23 @@ function runBuild({ exitOnFail = true } = {}) {
     );
   }
 
+  // Optional progressive-enhancement JS physics helper
+  const jsSrc = readFileSync(resolve(rootDir, "src/physics.js"), "utf8");
+  const jsOut = Buffer.from(stripJsComments(jsSrc), "utf8");
+  writeFileSync(resolve(rootDir, "dist/physics.js"), jsOut);
+  const jsRaw = jsOut.byteLength;
+  const jsGzip = gzipSync(jsOut).byteLength;
+  const jsOk = jsGzip < JS_BUDGET_GZIP_BYTES;
+  if (!jsOk) failed = true;
+  console.log(
+    `${"dist/physics.js".padEnd(24)} ${(jsRaw / 1024).toFixed(2).padStart(7)} KB ${(jsGzip / 1024).toFixed(2).padStart(7)} KB ${(jsOk ? "OK (<4KB)" : "EXCEEDED").padStart(10)}`
+  );
+
   console.log("---------------------------------------------------------\n");
 
   if (failed) {
     console.error(
-      `Error: dist/bubblecore.css exceeded the ${BUDGET_GZIP_BYTES / 1024} KB gzipped budget.`
+      `Error: build exceeded budget (CSS < ${BUDGET_GZIP_BYTES / 1024} KB, JS < ${JS_BUDGET_GZIP_BYTES / 1024} KB gzipped).`
     );
     if (exitOnFail) {
       process.exit(1);

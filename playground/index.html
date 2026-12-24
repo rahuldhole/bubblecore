@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-physics="damped" data-reduced-motion="false">
+<html lang="en" data-theme="auto" data-physics="tub" data-reduced-motion="false">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -399,6 +399,60 @@
         background-color: var(--bc-surface-subtle);
       }
 
+      .pg-tub-stage {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem 1.05rem;
+        min-height: 168px;
+        padding: 1.5rem;
+        border-radius: var(--bc-radius-mid);
+        border: 1px dashed var(--bc-border-strong);
+        background:
+          radial-gradient(60% 70% at 22% 28%, rgba(56, 189, 248, 0.1), transparent 65%),
+          radial-gradient(50% 65% at 78% 72%, rgba(192, 132, 252, 0.08), transparent 65%),
+          var(--bc-surface-subtle);
+        overflow: hidden;
+      }
+
+      .pg-orb {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+      }
+
+      .pg-orb--lg {
+        width: 96px;
+        height: 96px;
+        padding: 0;
+        font-size: 0.85rem;
+      }
+
+      .pg-orb--md {
+        width: 72px;
+        height: 72px;
+        padding: 0;
+        font-size: 0.75rem;
+      }
+
+      .pg-orb--sm {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        font-size: 0.7rem;
+      }
+
+      .pg-orb--accent {
+        border-color: rgba(56, 189, 248, 0.42);
+        color: var(--bc-accent);
+      }
+
+      .pg-orb--violet {
+        border-color: rgba(192, 132, 252, 0.42);
+      }
+
       [hidden] {
         display: none !important;
       }
@@ -454,10 +508,10 @@
         </nav>
 
         <div class="pg-controls">
-          <button class="bc-btn pg-pill-toggle" id="physics-toggle" type="button" title="Toggle spring physics profile">
-            <span class="pg-dot" id="physics-dot" aria-hidden="true"></span>
+          <button class="bc-btn pg-pill-toggle" id="physics-toggle" type="button" title="Cycle physics profile (Damped, Buoyant, Tub)">
+            <span class="pg-dot pg-dot--emerald" id="physics-dot" aria-hidden="true"></span>
             <span style="color: var(--bc-fg-muted);">Physics:</span>
-            <span id="physics-label" style="font-weight: 650;">Damped</span>
+            <span id="physics-label" style="font-weight: 650;">Tub</span>
           </button>
 
           <div class="bc-segmented" role="group" aria-label="Theme">
@@ -497,6 +551,36 @@
           <button class="bc-btn" type="button" data-open="drawer">Open Meniscus Sheet</button>
           <button class="bc-btn bc-btn--subtle" type="button" data-open="cmd">Spotlight &#8984;K</button>
         </div>
+      </section>
+
+      <!-- INTERACTIVE BUBBLE TUB SANDBOX -->
+      <section class="pg-section" id="sec-tub">
+        <article class="pg-panel bc-surface-inline">
+          <div class="pg-between" style="flex-wrap: wrap; gap: 0.65rem;">
+            <div>
+              <span class="pg-kicker">Live Physics Medium</span>
+              <h2 class="pg-section__title" style="font-size: 1.25rem; margin-top: 0.1rem;">Bubble Tub Sandbox</h2>
+              <p class="pg-subcopy" style="margin: 0.15rem 0 0;">
+                Sweep your cursor to part the cluster, press to squash with volume preservation, click to ripple, or <strong>double-click any bubble to pop</strong>. Mode: <strong id="tub-mode-hint">Tub</strong>
+              </p>
+            </div>
+            <div class="pg-row">
+              <button class="bc-btn bc-btn--primary" id="tub-wave-btn" type="button">Drop Shockwave</button>
+              <button class="bc-btn" id="tub-pop-btn" type="button">Pop &amp; Respawn</button>
+            </div>
+          </div>
+
+          <div class="pg-tub-stage" id="tub-stage" aria-label="Interactive bubble physics cluster">
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--lg pg-orb--accent" data-bubble style="--bc-i: 0;" type="button">Buoyancy</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--sm" data-bubble style="--bc-i: 1;" type="button">Pop</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--violet" data-bubble style="--bc-i: 2;" type="button">Surface Tension</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--md pg-orb--accent" data-bubble style="--bc-i: 3;" type="button">Elastic</button>
+            <button class="bc-bubble bc-bubble-float pg-orb" data-bubble style="--bc-i: 4;" type="button">Meniscus</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--sm pg-orb--violet" data-bubble style="--bc-i: 5;" type="button">Film</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--md" data-bubble style="--bc-i: 6;" type="button">Ripple</button>
+            <button class="bc-bubble bc-bubble-float pg-orb pg-orb--accent" data-bubble style="--bc-i: 7;" type="button">Iridescent</button>
+          </div>
+        </article>
       </section>
 
       <!-- SECTION 01 — TRIGGERS & NAVIGATION -->
@@ -829,8 +913,8 @@
                     Popovers support live interactive controls while inflating from their anchor corner.
                   </p>
                   <div class="pg-between pg-divider" style="padding-top: 0.65rem;">
-                    <span style="font-size: 0.78rem; font-weight: 550;">Buoyant Mode</span>
-                    <button class="bc-switch-btn" id="popover-physics-sw" type="button" role="switch" aria-checked="false" aria-label="Toggle Buoyant Mode"></button>
+                    <span style="font-size: 0.78rem; font-weight: 550;">Physics Mode (Cycle)</span>
+                    <button class="bc-switch-btn" id="popover-physics-sw" type="button" role="switch" aria-checked="true" aria-label="Cycle Physics Mode"></button>
                   </div>
                 </div>
               </div>
@@ -1104,10 +1188,10 @@
           </p>
           <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
             <div>
-              <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Buoyant Physics</p>
-              <p class="pg-subcopy" style="margin: 0;">Compare spring overshoot</p>
+              <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Bubble Physics (Cycle)</p>
+              <p class="pg-subcopy" style="margin: 0;">Damped &rarr; Buoyant &rarr; Tub</p>
             </div>
-            <button class="bc-switch-btn" id="drawer-physics-sw" type="button" role="switch" aria-checked="false" aria-label="Toggle Buoyant Physics"></button>
+            <button class="bc-switch-btn" id="drawer-physics-sw" type="button" role="switch" aria-checked="true" aria-label="Cycle Physics Profile"></button>
           </div>
           <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
             <div>
@@ -1136,7 +1220,7 @@
           <div class="bc-hover-list" id="cmd-list">
             <div class="bc-hover-pill" id="cmd-pill" style="border-radius: 12px;" aria-hidden="true"></div>
             <button class="bc-cmd__row" data-cmd="theme" type="button"><span>Switch Light / Dark Theme</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Appearance</span></button>
-            <button class="bc-cmd__row" data-cmd="physics" type="button"><span>Toggle Damped / Buoyant Physics</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Motion</span></button>
+            <button class="bc-cmd__row" data-cmd="physics" type="button"><span>Cycle Physics: Damped / Buoyant / Tub</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Motion</span></button>
             <button class="bc-cmd__row" data-cmd="rm" type="button"><span>Toggle Reduced Motion</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">A11y</span></button>
             <button class="bc-cmd__row" data-cmd="drawer" type="button"><span>Open Meniscus Side Drawer</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Overlay</span></button>
             <button class="bc-cmd__row" data-cmd="toast" type="button"><span>Fire Success Optical Toast</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Feedback</span></button>
@@ -1195,20 +1279,29 @@
           showToast(`Theme switched to ${next === "dark" ? "Dark Obsidian" : "Light Pearl"}`, "accent");
         }
 
-        /* 2. Physics & Reduced Motion */
+        /* 2. Physics & Reduced Motion (3-mode cycle: damped -> buoyant -> tub) */
         const physicsLabel = document.getElementById("physics-label");
         const physicsDot = document.getElementById("physics-dot");
+        const tubModeHint = document.getElementById("tub-mode-hint");
         const popPhysicsSw = document.getElementById("popover-physics-sw");
         const drawerPhysicsSw = document.getElementById("drawer-physics-sw");
+        const physicsOrder = ["damped", "buoyant", "tub"];
+        const physicsMeta = {
+          damped: { label: "Damped", dot: "pg-dot", tone: "accent", active: false, toast: "Damped (Apple optical)" },
+          buoyant: { label: "Buoyant", dot: "pg-dot pg-dot--amber", tone: "amber", active: true, toast: "Buoyant (jelly wobble)" },
+          tub: { label: "Tub", dot: "pg-dot pg-dot--emerald", tone: "emerald", active: true, toast: "Tub (full coupled field)" },
+        };
         function togglePhysics() {
-          const next = root.getAttribute("data-physics") === "buoyant" ? "damped" : "buoyant";
-          const isBuoyant = next === "buoyant";
+          const cur = root.getAttribute("data-physics") || "tub";
+          const next = physicsOrder[(physicsOrder.indexOf(cur) + 1) % physicsOrder.length];
+          const meta = physicsMeta[next];
           root.setAttribute("data-physics", next);
-          physicsLabel.textContent = isBuoyant ? "Buoyant" : "Damped";
-          physicsDot.className = isBuoyant ? "pg-dot pg-dot--amber" : "pg-dot";
-          popPhysicsSw.setAttribute("aria-checked", String(isBuoyant));
-          drawerPhysicsSw.setAttribute("aria-checked", String(isBuoyant));
-          showToast(`Physics profile: ${isBuoyant ? "Buoyant" : "Damped (Apple)"}`, isBuoyant ? "amber" : "accent");
+          physicsLabel.textContent = meta.label;
+          physicsDot.className = meta.dot;
+          if (tubModeHint) tubModeHint.textContent = meta.label;
+          popPhysicsSw.setAttribute("aria-checked", String(meta.active));
+          drawerPhysicsSw.setAttribute("aria-checked", String(meta.active));
+          showToast(`Physics profile: ${meta.toast}`, meta.tone);
         }
         document.getElementById("physics-toggle").addEventListener("click", togglePhysics);
         popPhysicsSw.addEventListener("click", togglePhysics);
@@ -1247,7 +1340,11 @@
           const dismiss = () => {
             if (t.classList.contains("bc-toast--leaving")) return;
             t.classList.add("bc-toast--leaving");
-            setTimeout(() => t.remove(), 210);
+            if (window.__bcTub) {
+              const r = t.getBoundingClientRect();
+              window.__bcTub.ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 0.9);
+            }
+            setTimeout(() => t.remove(), 240);
           };
           t.querySelector("button").addEventListener("click", dismiss);
           toastStack.appendChild(t);
@@ -1673,8 +1770,12 @@
         tagList.addEventListener("click", (e) => {
           if (!e.target.classList.contains("bc-chip__rm")) return;
           const chip = e.target.closest(".bc-chip");
-          chip.classList.add("bc-chip--popping");
-          setTimeout(() => chip.remove(), 190);
+          if (window.__bcTub && typeof window.__bcPopBubble === "function") {
+            window.__bcPopBubble(chip, window.__bcTub);
+          } else {
+            chip.classList.add("bc-chip--popping");
+            setTimeout(() => chip.remove(), 240);
+          }
         });
 
         /* 9. Feedback: Collapsing Alerts, Progress, Skeleton */
@@ -1705,6 +1806,53 @@
           toggleSkelBtn.textContent = isLoaded ? "Show Skeleton" : "Show Loaded";
         });
       })();
+    </script>
+    <script type="module">
+      import { createBubbleTub, popBubble } from "../dist/physics.js";
+
+      const tub = createBubbleTub(document);
+      window.__bcTub = tub;
+      window.__bcPopBubble = popBubble;
+
+      const stage = document.getElementById("tub-stage");
+      const waveBtn = document.getElementById("tub-wave-btn");
+      const popBtn = document.getElementById("tub-pop-btn");
+      const initialMarkup = stage.innerHTML;
+
+      waveBtn.addEventListener("click", () => {
+        const r = stage.getBoundingClientRect();
+        tub.ripple(r.left + r.width * 0.5, r.top + r.height * 0.5, 1.8);
+      });
+
+      function popAndRespawn(target) {
+        if (!target || !target.parentElement) return;
+        const clone = target.cloneNode(true);
+        popBubble(target, tub);
+        setTimeout(() => {
+          if (!stage.contains(clone)) {
+            clone.classList.remove("bc-popping");
+            clone.removeAttribute("data-bc-live");
+            stage.appendChild(clone);
+            tub.refresh();
+          }
+        }, 720);
+      }
+
+      stage.addEventListener("dblclick", (e) => {
+        const b = e.target.closest("[data-bubble]");
+        if (b) popAndRespawn(b);
+      });
+
+      popBtn.addEventListener("click", () => {
+        const bubbles = Array.from(stage.querySelectorAll("[data-bubble]:not(.bc-popping)"));
+        if (!bubbles.length) {
+          stage.innerHTML = initialMarkup;
+          tub.refresh();
+          return;
+        }
+        const pick = bubbles[Math.floor(Math.random() * bubbles.length)];
+        popAndRespawn(pick);
+      });
     </script>
   </body>
 </html>

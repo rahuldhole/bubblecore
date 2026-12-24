@@ -44,11 +44,13 @@
     border-color: var(--bc-border-strong);
   }
 
-  /* Disciplined double-pulse validation error (no chaotic shaking) */
+  /* Unstable jelly shudder + crimson pressure pulse for validation errors */
   .bc-input[data-invalid="true"],
   .bc-select[data-invalid="true"] {
     border-color: var(--bc-status-crimson);
-    animation: bc-crimson-pulse 680ms var(--bc-ease-damped);
+    animation:
+      bc-crimson-pulse 680ms var(--bc-ease-damped),
+      bc-bubble-shudder 420ms var(--bc-ease-damped);
   }
 
   @keyframes bc-crimson-pulse {

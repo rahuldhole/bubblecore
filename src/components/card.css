@@ -28,9 +28,11 @@
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-      260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
-      rgba(0, 113, 227, 0.1),
-      transparent 68%
+      280px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+      rgba(56, 189, 248, var(--bc-irid-alpha)),
+      rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.65)) 36%,
+      rgba(251, 191, 36, calc(var(--bc-irid-alpha) * 0.3)) 56%,
+      transparent 74%
     );
     transition: opacity 240ms ease;
   }
@@ -38,34 +40,41 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .bc-card::after {
       background: radial-gradient(
-        260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
-        rgba(255, 255, 255, 0.085),
-        transparent 68%
+        280px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+        rgba(255, 255, 255, 0.09),
+        rgba(56, 189, 248, calc(var(--bc-irid-alpha) * 0.72)) 36%,
+        rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.55)) 58%,
+        transparent 74%
       );
     }
   }
 
   [data-theme="dark"] .bc-card::after {
     background: radial-gradient(
-      260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
-      rgba(255, 255, 255, 0.085),
-      transparent 68%
+      280px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+      rgba(255, 255, 255, 0.09),
+      rgba(56, 189, 248, calc(var(--bc-irid-alpha) * 0.72)) 36%,
+      rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.55)) 58%,
+      transparent 74%
     );
   }
 
   .bc-card:hover {
-    transform: translateY(-3px);
     background-color: var(--bc-surface-hover);
     border-color: rgba(0, 113, 227, 0.28);
     box-shadow: var(--bc-rim), var(--bc-shadow-md);
+  }
+
+  .bc-card:hover:not([data-bc-live="true"]) {
+    transform: translateY(-3px);
   }
 
   .bc-card:hover::after {
     opacity: 1;
   }
 
-  .bc-card:active {
-    transform: scale(0.985);
+  .bc-card:active:not([data-bc-live="true"]) {
+    transform: scale(1.015, 0.98);
     transition-duration: 100ms;
   }
 

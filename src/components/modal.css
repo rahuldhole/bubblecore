@@ -37,7 +37,7 @@
     -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
     backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.94);
+    transform: translate3d(0, 14px, 0) scale(0.88, 0.94);
     transition:
       opacity 220ms ease,
       transform var(--bc-duration-base) var(--bc-ease-spring);
@@ -45,7 +45,7 @@
 
   .bc-modal-backdrop[data-state="open"] > .bc-modal {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1, 1);
   }
 
   .bc-modal__title {

@@ -31,9 +31,17 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 55%);
+    background:
+      radial-gradient(
+        130px circle at var(--bc-mx, 50%) var(--bc-my, 18%),
+        rgba(255, 255, 255, 0.34),
+        rgba(56, 189, 248, var(--bc-irid-alpha)) 36%,
+        rgba(192, 132, 252, calc(var(--bc-irid-alpha) * 0.7)) 58%,
+        transparent 76%
+      ),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 55%);
     pointer-events: none;
-    opacity: 0.75;
+    opacity: 0.58;
     transition: opacity 180ms ease;
   }
 
@@ -42,17 +50,23 @@
     cursor: not-allowed;
   }
 
-  .bc-btn:hover:not(:disabled) {
-    border-color: var(--bc-border-strong);
-    transform: translateY(-1px) scale(var(--bc-scale-inflate));
-  }
-
-  .bc-btn:hover:not(:disabled)::before {
+  .bc-btn:focus-visible::before,
+  .bc-btn:hover:not(:disabled)::before,
+  .bc-btn:active:not(:disabled)::before {
     opacity: 1;
   }
 
-  .bc-btn:active:not(:disabled) {
-    transform: scale(var(--bc-scale-press));
+  .bc-btn:hover:not(:disabled) {
+    border-color: var(--bc-border-strong);
+  }
+
+  .bc-btn:hover:not(:disabled, [data-bc-live="true"]) {
+    border-color: var(--bc-border-strong);
+    transform: translateY(-1.5px) scale(var(--bc-scale-inflate));
+  }
+
+  .bc-btn:active:not(:disabled, [data-bc-live="true"]) {
+    transform: scale(var(--bc-squash-x), var(--bc-squash-y));
     transition-duration: 90ms;
     transition-timing-function: var(--bc-ease-press);
   }

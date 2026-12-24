@@ -52,7 +52,9 @@
 
   .bc-switch__input:active::after,
   .bc-switch-btn:active::after {
-    width: 30px;
+    width: 31px;
+    height: 22px;
+    top: 3px;
   }
 
   .bc-switch__input:checked,
@@ -68,8 +70,10 @@
 
   .bc-switch__input:checked:active::after,
   .bc-switch-btn[aria-checked="true"]:active::after {
-    transform: translateX(14px);
-    width: 30px;
+    transform: translateX(13px);
+    width: 31px;
+    height: 22px;
+    top: 3px;
   }
 
   /* Droplet checkbox & radio sphere */

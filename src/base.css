@@ -36,6 +36,14 @@
     --bc-duration-slow: 0ms;
     --bc-scale-press: 1;
     --bc-scale-inflate: 1;
+    --bc-squash-x: 1;
+    --bc-squash-y: 1;
+    --bc-part-dist: 0px;
+    --bc-px: 0px;
+    --bc-py: 0px;
+    --bc-sx: 1;
+    --bc-sy: 1;
+    --bc-rot: 0deg;
   }
 
   [data-reduced-motion="true"] *,
@@ -54,6 +62,14 @@
       --bc-duration-slow: 0ms;
       --bc-scale-press: 1;
       --bc-scale-inflate: 1;
+      --bc-squash-x: 1;
+      --bc-squash-y: 1;
+      --bc-part-dist: 0px;
+      --bc-px: 0px;
+      --bc-py: 0px;
+      --bc-sx: 1;
+      --bc-sy: 1;
+      --bc-rot: 0deg;
     }
 
     *,

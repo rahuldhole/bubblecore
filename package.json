@@ -16,7 +16,8 @@
   "exports": {
     ".": "./dist/bubblecore.css",
     "./tokens": "./dist/tokens.css",
-    "./core": "./dist/core.css"
+    "./core": "./dist/core.css",
+    "./physics": "./dist/physics.js"
   },
   "files": [
     "dist",

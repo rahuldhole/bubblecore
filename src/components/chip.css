@@ -31,9 +31,21 @@
   }
 
   .bc-chip--popping {
-    transform: scale(0.75);
-    opacity: 0;
+    position: relative;
+    overflow: visible;
     pointer-events: none;
+    animation: bc-bubble-pop 240ms var(--bc-ease-press) forwards;
+  }
+
+  .bc-chip--popping::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
+    pointer-events: none;
+    animation: bc-pop-ring 260ms var(--bc-ease-damped) forwards;
   }
 
   .bc-chip__rm {
@@ -62,14 +74,19 @@
   }
 
   @keyframes bc-chip-in {
-    from {
+    0% {
       opacity: 0;
-      transform: scale(0.72);
+      transform: scale(0.55, 1.15);
     }
 
-    to {
+    62% {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1.06, 0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1, 1);
     }
   }
 }

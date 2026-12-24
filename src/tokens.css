@@ -55,6 +55,34 @@
     --bc-ease-damped: cubic-bezier(0.22, 1, 0.36, 1);
     --bc-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
     --bc-ease-buoyant: cubic-bezier(0.34, 1.42, 0.64, 1);
+    --bc-ease-jelly: linear(
+      0,
+      0.009,
+      0.035 2.1%,
+      0.141,
+      0.281 6.7%,
+      0.723 12.9%,
+      0.938 16.7%,
+      1.017,
+      1.077,
+      1.121,
+      1.149 24.3%,
+      1.159,
+      1.163,
+      1.161,
+      1.154 29.9%,
+      1.129 32.8%,
+      1.051 39.6%,
+      1.017 43.1%,
+      0.991,
+      0.977 51%,
+      0.974 53.8%,
+      0.975 57.1%,
+      0.997 69.8%,
+      1.003 76.9%,
+      1.004 83.8%,
+      1
+    );
     --bc-ease-press: cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Active physics profile (default: damped) */
@@ -65,6 +93,10 @@
     --bc-ease-exit: var(--bc-ease-press);
     --bc-scale-press: 0.972;
     --bc-scale-inflate: 1;
+    --bc-squash-x: 1.03;
+    --bc-squash-y: 0.96;
+    --bc-irid-alpha: 0.14;
+    --bc-part-dist: 0px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -125,12 +157,31 @@
 
   /* Buoyant physics profile: expressive surface-tension overshoot */
   [data-physics="buoyant"] {
-    --bc-duration-fast: 200ms;
-    --bc-duration-base: 420ms;
-    --bc-duration-slow: 540ms;
-    --bc-ease-spring: var(--bc-ease-buoyant);
+    --bc-duration-fast: 220ms;
+    --bc-duration-base: 460ms;
+    --bc-duration-slow: 580ms;
+    --bc-ease-spring: var(--bc-ease-jelly);
     --bc-ease-exit: var(--bc-ease-press);
     --bc-scale-press: 0.955;
     --bc-scale-inflate: 1.025;
+    --bc-squash-x: 1.065;
+    --bc-squash-y: 0.92;
+    --bc-irid-alpha: 0.24;
+    --bc-part-dist: 3px;
+  }
+
+  /* Tub physics profile: full coupled bubble-medium immersion */
+  [data-physics="tub"] {
+    --bc-duration-fast: 250ms;
+    --bc-duration-base: 520ms;
+    --bc-duration-slow: 640ms;
+    --bc-ease-spring: var(--bc-ease-jelly);
+    --bc-ease-exit: var(--bc-ease-press);
+    --bc-scale-press: 0.93;
+    --bc-scale-inflate: 1.04;
+    --bc-squash-x: 1.095;
+    --bc-squash-y: 0.885;
+    --bc-irid-alpha: 0.34;
+    --bc-part-dist: 5px;
   }
 }
