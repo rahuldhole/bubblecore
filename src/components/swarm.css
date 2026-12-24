@@ -1,5 +1,5 @@
 @layer bubble.components {
-  /* Multi-directional Bubble-Wand Swarm / Dial Popover */
+  /* Floating Swarm Action Menu & Corner Bubble-Wand Cone */
   .bc-swarm {
     position: fixed;
     right: 20px;
@@ -45,7 +45,7 @@
     -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
     backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
     opacity: 0;
-    transform: translate3d(var(--bc-sw-x, 0), 34px, 0) scale(0.22);
+    transform: translate3d(var(--bc-sw-x, 0), 26px, 0) scale(0.72, 1.16);
     transition:
       opacity 220ms ease,
       border-color 180ms ease,
@@ -55,74 +55,27 @@
     cursor: pointer;
   }
 
-  /* Direction layouts & closed wand origins */
-  .bc-swarm[data-dir="down"] {
-    flex-direction: column-reverse;
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="down"] .bc-swarm__panel {
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="down"] .bc-swarm__item {
-    transform: translate3d(var(--bc-sw-x, 0), -34px, 0) scale(0.22);
-  }
-
-  .bc-swarm[data-dir="left"] {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="left"] .bc-swarm__panel {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="left"] .bc-swarm__item {
-    transform: translate3d(34px, var(--bc-sw-y, 0), 0) scale(0.22);
-  }
-
-  .bc-swarm[data-dir="right"] {
-    flex-direction: row-reverse;
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="right"] .bc-swarm__panel {
-    flex-direction: row-reverse;
-    align-items: center;
-  }
-
-  .bc-swarm[data-dir="right"] .bc-swarm__item {
-    transform: translate3d(-34px, var(--bc-sw-y, 0), 0) scale(0.22);
-  }
-
-  .bc-swarm[data-dir="radial"] {
-    align-items: center;
-    justify-content: center;
-  }
-
-  .bc-swarm[data-dir="radial"] .bc-swarm__panel {
+  /* Corner Bubble-Wand Cone mode: all items puff out from the trigger into one directional cone */
+  .bc-swarm[data-wand] .bc-swarm__panel {
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
 
-  .bc-swarm[data-dir="radial"] .bc-swarm__item {
+  .bc-swarm[data-wand] .bc-swarm__item {
     position: absolute;
     left: 50%;
     top: 50%;
     pointer-events: none;
-    transform: translate(-50%, -50%) scale(0.18);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
   }
 
-  /* Open wand-blown states */
+  /* Default stacked open state */
   .bc-swarm__panel[data-state="open"] .bc-swarm__item {
     opacity: 1;
-    transform: translate3d(var(--bc-sw-drift, 0), 0, 0) scale(1);
-    transition-delay: calc(var(--bc-i, 0) * 52ms);
-    animation: bc-swarm-bob 4.4s ease-in-out infinite;
-    animation-delay: calc(var(--bc-i, 0) * -0.75s);
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: calc(var(--bc-i, 0) * 42ms);
   }
 
   .bc-swarm__panel[data-state="open"] .bc-swarm__item:hover {
@@ -131,50 +84,42 @@
     transition-delay: 0ms;
   }
 
-  .bc-swarm[data-dir="down"] .bc-swarm__panel[data-state="open"] .bc-swarm__item {
-    transform: translate3d(var(--bc-sw-drift, 0), 0, 0) scale(1);
-  }
-
-  .bc-swarm[data-dir="left"] .bc-swarm__panel[data-state="open"] .bc-swarm__item {
-    transform: translate3d(0, var(--bc-sw-drift, 0), 0) scale(1);
-  }
-
-  .bc-swarm[data-dir="right"] .bc-swarm__panel[data-state="open"] .bc-swarm__item {
-    transform: translate3d(0, var(--bc-sw-drift, 0), 0) scale(1);
-  }
-
-  .bc-swarm[data-dir="radial"] .bc-swarm__panel[data-state="open"] {
-    pointer-events: none;
-  }
-
-  .bc-swarm[data-dir="radial"] .bc-swarm__panel[data-state="open"] .bc-swarm__item {
-    pointer-events: auto;
-    transform: translate(
-      calc(-50% + var(--bc-sw-x, 0)),
-      calc(-50% + var(--bc-sw-y, 0))
-    ) scale(1);
-  }
-
-  /* Hover & active states */
   .bc-swarm__panel[data-state="open"] .bc-swarm__item:hover:not([data-bc-live="true"]) {
-    transform: translate3d(var(--bc-sw-drift, 0), -2px, 0) scale(1.06);
+    transform: translate3d(-4px, -1px, 0) scale(1.045);
   }
 
   .bc-swarm__panel[data-state="open"] .bc-swarm__item:active:not([data-bc-live="true"]) {
-    transform: translate3d(var(--bc-sw-drift, 0), 0, 0)
-      scale(var(--bc-squash-x), var(--bc-squash-y));
+    transform: scale(var(--bc-squash-x), var(--bc-squash-y));
     transition-duration: 90ms;
     transition-timing-function: var(--bc-ease-press);
   }
 
-  .bc-swarm[data-dir="radial"] .bc-swarm__panel[data-state="open"] .bc-swarm__item:hover:not([data-bc-live="true"]) {
+  /* Wand-cone open state */
+  .bc-swarm[data-wand] .bc-swarm__panel[data-state="open"] {
+    pointer-events: none;
+  }
+
+  .bc-swarm[data-wand] .bc-swarm__panel[data-state="open"] .bc-swarm__item {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--bc-sw-x, 0)),
+      calc(-50% + var(--bc-sw-y, 0))
+    ) scale(1);
+    transition-delay: calc(var(--bc-i, 0) * 48ms);
+    animation: bc-swarm-bob 4.4s ease-in-out infinite;
+    animation-delay: calc(var(--bc-i, 0) * -0.7s);
+  }
+
+  .bc-swarm[data-wand] .bc-swarm__panel[data-state="open"] .bc-swarm__item:hover:not([data-bc-live="true"]) {
     transform: translate(
       calc(-50% + var(--bc-sw-x, 0)),
       calc(-50% + var(--bc-sw-y, 0) - 2px)
     ) scale(1.07);
+    transition-delay: 0ms;
   }
 
-  .bc-swarm[data-dir="radial"] .bc-swarm__panel[data-state="open"] .bc-swarm__item:active:not([data-bc-live="true"]) {
+  .bc-swarm[data-wand] .bc-swarm__panel[data-state="open"] .bc-swarm__item:active:not([data-bc-live="true"]) {
     transform: translate(
       calc(-50% + var(--bc-sw-x, 0)),
       calc(-50% + var(--bc-sw-y, 0))
