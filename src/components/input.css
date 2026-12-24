@@ -3,17 +3,18 @@
   .bc-input,
   .bc-select {
     width: 100%;
-    padding: 0.55rem 0.8rem;
+    padding: 0.55rem 0.85rem;
     border: 1px solid var(--bc-border);
     border-radius: var(--bc-radius-inner);
     background-color: var(--bc-surface);
     color: var(--bc-fg);
     font-size: 0.875rem;
     line-height: 1.4;
-    box-shadow: var(--bc-rim-subtle);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
     transition:
-      border-color var(--bc-duration-fast) ease,
-      box-shadow var(--bc-duration-fast) ease;
+      border-color 180ms ease,
+      box-shadow 220ms var(--bc-ease-damped),
+      background-color 180ms ease;
   }
 
   .bc-select {
@@ -27,7 +28,8 @@
   .bc-input:focus,
   .bc-select:focus {
     border-color: var(--bc-accent);
-    box-shadow: 0 0 0 3px var(--bc-accent-subtle);
+    background-color: var(--bc-surface-hover);
+    box-shadow: 0 0 0 3.5px var(--bc-focus-ring);
     outline: none;
   }
 
@@ -40,5 +42,34 @@
   .bc-input:hover:not(:disabled),
   .bc-select:hover:not(:disabled) {
     border-color: var(--bc-border-strong);
+  }
+
+  /* Disciplined double-pulse validation error (no chaotic shaking) */
+  .bc-input[data-invalid="true"],
+  .bc-select[data-invalid="true"] {
+    border-color: var(--bc-status-crimson);
+    animation: bc-crimson-pulse 680ms var(--bc-ease-damped);
+  }
+
+  @keyframes bc-crimson-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45);
+    }
+
+    30% {
+      box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.28);
+    }
+
+    55% {
+      box-shadow: 0 0 0 1.5px rgba(225, 29, 72, 0.14);
+    }
+
+    80% {
+      box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.24);
+    }
+
+    100% {
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    }
   }
 }

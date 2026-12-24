@@ -1,5 +1,7 @@
 @layer bubble.components {
   .bc-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -17,35 +19,59 @@
     box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
     transition:
       transform var(--bc-duration-fast) var(--bc-ease-spring),
-      background-color var(--bc-duration-fast) ease,
-      border-color var(--bc-duration-fast) ease,
-      box-shadow var(--bc-duration-fast) ease;
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 220ms var(--bc-ease-damped),
+      opacity 180ms ease;
+    will-change: transform;
+  }
+
+  .bc-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 55%);
+    pointer-events: none;
+    opacity: 0.75;
+    transition: opacity 180ms ease;
   }
 
   .bc-btn:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   .bc-btn:hover:not(:disabled) {
     border-color: var(--bc-border-strong);
-    transform: scale(var(--bc-scale-inflate));
+    transform: translateY(-1px) scale(var(--bc-scale-inflate));
+  }
+
+  .bc-btn:hover:not(:disabled)::before {
+    opacity: 1;
   }
 
   .bc-btn:active:not(:disabled) {
     transform: scale(var(--bc-scale-press));
+    transition-duration: 90ms;
+    transition-timing-function: var(--bc-ease-press);
   }
 
   .bc-btn--primary {
     background-color: var(--bc-accent);
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.16);
     color: var(--bc-fg-on-accent);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--bc-shadow-sm);
+    box-shadow:
+      0 6px 18px -6px rgba(0, 113, 227, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
 
   .bc-btn--primary:hover:not(:disabled) {
     background-color: var(--bc-accent-hover);
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 10px 22px -6px rgba(0, 113, 227, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
   }
 
   .bc-btn--subtle {
@@ -54,14 +80,39 @@
     box-shadow: none;
   }
 
+  .bc-btn--subtle::before {
+    opacity: 0.4;
+  }
+
   .bc-btn--ghost {
     background-color: transparent;
     border-color: transparent;
     box-shadow: none;
   }
 
+  .bc-btn--ghost::before {
+    opacity: 0;
+  }
+
   .bc-btn--ghost:hover:not(:disabled) {
     background-color: var(--bc-accent-subtle);
     border-color: transparent;
+  }
+
+  /* Optical loading spinner */
+  .bc-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--bc-radius-pill);
+    border: 2px solid currentcolor;
+    border-top-color: transparent;
+    animation: bc-spin 720ms linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes bc-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }

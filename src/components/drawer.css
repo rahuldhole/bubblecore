@@ -12,17 +12,20 @@
     width: min(calc(100vw - 24px), 340px);
     padding: 1.25rem;
     border: 1px solid var(--bc-border);
-    border-radius: 26px 18px 18px 26px;
+    border-radius: 36px 0 0 36px;
     background-color: var(--bc-surface-float);
     box-shadow: var(--bc-rim), var(--bc-shadow-lg);
-    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
-    backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
-    transform: translateX(calc(100% + 24px));
-    transition: transform var(--bc-duration-slow) var(--bc-ease-spring);
+    -webkit-backdrop-filter: saturate(180%) blur(var(--bc-blur-lg));
+    backdrop-filter: saturate(180%) blur(var(--bc-blur-lg));
+    transform: translate3d(calc(100% + 24px), 0, 0);
+    transition:
+      transform var(--bc-duration-slow) var(--bc-ease-sheet),
+      border-radius var(--bc-duration-slow) var(--bc-ease-sheet);
   }
 
   .bc-drawer[data-state="open"] {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
+    border-radius: 24px 0 0 24px;
   }
 
   .bc-drawer__header {

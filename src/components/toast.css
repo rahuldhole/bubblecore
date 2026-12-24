@@ -17,20 +17,20 @@
     font-size: 0.875rem;
     font-weight: 500;
     box-shadow: var(--bc-rim), var(--bc-shadow-lg);
-    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
-    backdrop-filter: saturate(160%) blur(var(--bc-blur-md));
+    -webkit-backdrop-filter: saturate(180%) blur(var(--bc-blur-md));
+    backdrop-filter: saturate(180%) blur(var(--bc-blur-md));
     opacity: 0;
     pointer-events: none;
-    transform: translateY(16px) scale(0.95);
+    transform: translate3d(0, 18px, 0) scale(0.92);
     transition:
-      opacity var(--bc-duration-base) ease,
+      opacity 220ms ease,
       transform var(--bc-duration-base) var(--bc-ease-spring);
   }
 
   .bc-toast[data-state="open"] {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .bc-toast__dot {
@@ -39,5 +39,17 @@
     border-radius: var(--bc-radius-pill);
     background-color: var(--bc-accent);
     flex-shrink: 0;
+  }
+
+  .bc-toast__dot--emerald {
+    background-color: var(--bc-status-emerald);
+  }
+
+  .bc-toast__dot--amber {
+    background-color: var(--bc-status-amber);
+  }
+
+  .bc-toast__dot--crimson {
+    background-color: var(--bc-status-crimson);
   }
 }

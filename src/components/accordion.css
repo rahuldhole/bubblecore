@@ -1,19 +1,61 @@
 @layer bubble.components {
-  /* Smooth height transition via grid-template-rows: 0fr -> 1fr */
+  /* Flagship Detaching Membrane Accordion (grid-template-rows: 0fr -> 1fr) */
+  .bc-accordion-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
   .bc-accordion {
     border: 1px solid var(--bc-border);
-    border-radius: var(--bc-radius-outer);
+    border-radius: var(--bc-radius-mid);
     background-color: var(--bc-surface);
-    box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
+    box-shadow: var(--bc-rim-subtle);
     overflow: hidden;
+    transition:
+      margin-block var(--bc-duration-base) var(--bc-ease-spring),
+      border-radius var(--bc-duration-base) var(--bc-ease-spring),
+      transform var(--bc-duration-base) var(--bc-ease-spring),
+      box-shadow var(--bc-duration-base) var(--bc-ease-damped),
+      border-color 220ms ease,
+      background-color 220ms ease;
+    will-change: transform, margin-block;
+  }
+
+  .bc-accordion:hover:not([data-state="open"], [open]) {
+    background-color: var(--bc-surface-hover);
+    border-color: rgba(0, 113, 227, 0.28);
+  }
+
+  .bc-accordion[data-state="open"],
+  .bc-accordion[open] {
+    margin-block: 10px;
+    border-radius: var(--bc-radius-outer);
+    background-color: var(--bc-surface-hover);
+    border-color: rgba(0, 113, 227, 0.36);
+    box-shadow:
+      var(--bc-shadow-lg),
+      0 0 0 1px var(--bc-accent-subtle),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .bc-accordion:first-child[data-state="open"],
+  .bc-accordion:first-child[open] {
+    margin-top: 0;
+  }
+
+  .bc-accordion:last-child[data-state="open"],
+  .bc-accordion:last-child[open] {
+    margin-bottom: 0;
   }
 
   .bc-accordion__trigger {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
     width: 100%;
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1rem;
     border: 0;
     background: transparent;
     color: var(--bc-fg);
@@ -28,19 +70,36 @@
     display: none;
   }
 
-  .bc-accordion__trigger::after {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 1.75px solid var(--bc-fg-muted);
-    border-bottom: 1.75px solid var(--bc-fg-muted);
-    transform: rotate(45deg);
-    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+  .bc-accordion__orb {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--bc-radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--bc-surface-subtle);
+    color: var(--bc-fg-muted);
+    transition:
+      transform var(--bc-duration-base) var(--bc-ease-spring),
+      background-color 220ms ease,
+      color 220ms ease;
   }
 
-  .bc-accordion[data-state="open"] > .bc-accordion__trigger::after,
-  .bc-accordion[open] > .bc-accordion__trigger::after {
-    transform: rotate(-135deg);
+  .bc-accordion__orb::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.75px solid currentcolor;
+    border-bottom: 1.75px solid currentcolor;
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  .bc-accordion[data-state="open"] > .bc-accordion__trigger > .bc-accordion__orb,
+  .bc-accordion[open] > .bc-accordion__trigger > .bc-accordion__orb {
+    transform: rotate(180deg) scale(1.06);
+    background-color: var(--bc-accent);
+    color: var(--bc-fg-on-accent);
   }
 
   .bc-accordion__panel {
@@ -54,16 +113,28 @@
     grid-template-rows: 1fr;
   }
 
+  .bc-accordion__inner {
+    overflow: hidden;
+  }
+
   .bc-accordion__content {
     overflow: hidden;
     padding: 0 1rem;
     font-size: 0.875rem;
     color: var(--bc-fg-muted);
-    transition: padding var(--bc-duration-base) var(--bc-ease-spring);
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition:
+      opacity 220ms ease,
+      padding var(--bc-duration-base) var(--bc-ease-spring),
+      transform var(--bc-duration-base) var(--bc-ease-damped);
   }
 
-  .bc-accordion[data-state="open"] > .bc-accordion__panel > .bc-accordion__content,
-  .bc-accordion[open] > .bc-accordion__panel > .bc-accordion__content {
-    padding: 0 1rem 0.95rem;
+  .bc-accordion[data-state="open"] > .bc-accordion__panel .bc-accordion__content,
+  .bc-accordion[open] > .bc-accordion__panel .bc-accordion__content {
+    padding: 0 1rem 1rem;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 45ms;
   }
 }

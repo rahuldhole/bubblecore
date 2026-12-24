@@ -3,55 +3,67 @@
   [data-theme="light"] {
     color-scheme: light;
 
-    /* Surface & text tokens */
-    --bc-bg: #eef2f7;
-    --bc-surface: #fff;
-    --bc-surface-subtle: #e5ebf3;
-    --bc-surface-float: rgba(255, 255, 255, 0.78);
-    --bc-surface-backdrop: rgba(15, 23, 42, 0.36);
-    --bc-fg: #0f172a;
-    --bc-fg-muted: #475569;
+    /* Surface & text tokens — Light (Pearl / Cool Mist) */
+    --bc-bg: #f2f4f8;
+    --bc-surface: rgba(255, 255, 255, 0.86);
+    --bc-surface-hover: rgba(255, 255, 255, 0.96);
+    --bc-surface-subtle: rgba(17, 19, 24, 0.045);
+    --bc-surface-track: rgba(17, 19, 24, 0.075);
+    --bc-surface-float: rgba(255, 255, 255, 0.74);
+    --bc-surface-backdrop: rgba(10, 12, 18, 0.28);
+    --bc-fg: #111318;
+    --bc-fg-muted: #525866;
     --bc-fg-on-accent: #fff;
 
-    /* Borders & optical rims */
-    --bc-border: rgba(15, 23, 42, 0.11);
-    --bc-border-strong: rgba(15, 23, 42, 0.22);
-    --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    /* Borders & optical specular rims */
+    --bc-border: rgba(17, 19, 24, 0.09);
+    --bc-border-strong: rgba(17, 19, 24, 0.19);
+    --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.62);
 
-    /* Accent */
+    /* Semantic accent & status tokens */
     --bc-accent: #0071e3;
-    --bc-accent-hover: #0062c4;
-    --bc-accent-subtle: rgba(0, 113, 227, 0.12);
-    --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 12%, transparent);
-    --bc-focus-ring: rgba(0, 113, 227, 0.45);
+    --bc-accent-hover: #0077ed;
+    --bc-accent-subtle: rgba(0, 113, 227, 0.11);
+    --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 11%, transparent);
+    --bc-focus-ring: rgba(0, 113, 227, 0.28);
+    --bc-status-emerald: #10b981;
+    --bc-status-amber: #d97706;
+    --bc-status-crimson: #e11d48;
 
     /* Elevation shadows */
-    --bc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-    --bc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
-    --bc-shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+    --bc-shadow-sm: 0 8px 24px -14px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --bc-shadow-md: 0 12px 32px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+    --bc-shadow-lg: 0 18px 44px -16px rgba(15, 23, 42, 0.18), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
 
-    /* Concentric nested radius math: r_outer = r_inner + padding */
+    /* Concentric nested radius math: r_outer (24px) = r_mid (16px) + pad (8px) */
     --bc-radius-inner: 10px;
+    --bc-radius-mid: 16px;
     --bc-pad: 8px;
-    --bc-radius-outer: calc(var(--bc-radius-inner) + var(--bc-pad));
+    --bc-radius-outer: calc(var(--bc-radius-mid) + var(--bc-pad));
     --bc-radius-pill: 9999px;
 
     /* Optical blur tiers (floating layers only) */
     --bc-blur-sm: 10px;
-    --bc-blur-md: 18px;
-    --bc-blur-lg: 28px;
+    --bc-blur-md: 20px;
+    --bc-blur-lg: 24px;
 
     /* Typography */
     --bc-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-    /* Motion & physics defaults (damped profile) */
-    --bc-duration-fast: 150ms;
-    --bc-duration-base: 240ms;
-    --bc-duration-slow: 360ms;
-    --bc-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-    --bc-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-    --bc-scale-press: 0.975;
+    /* Dedicated motion curves */
+    --bc-ease-damped: cubic-bezier(0.22, 1, 0.36, 1);
+    --bc-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    --bc-ease-buoyant: cubic-bezier(0.34, 1.42, 0.64, 1);
+    --bc-ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Active physics profile (default: damped) */
+    --bc-duration-fast: 170ms;
+    --bc-duration-base: 320ms;
+    --bc-duration-slow: 440ms;
+    --bc-ease-spring: var(--bc-ease-damped);
+    --bc-ease-exit: var(--bc-ease-press);
+    --bc-scale-press: 0.972;
     --bc-scale-inflate: 1;
   }
 
@@ -59,62 +71,66 @@
     :root:not([data-theme="light"]) {
       color-scheme: dark;
 
-      --bc-bg: #0b1019;
-      --bc-surface: #141b28;
-      --bc-surface-subtle: #1d2636;
-      --bc-surface-float: rgba(22, 30, 44, 0.78);
-      --bc-surface-backdrop: rgba(3, 6, 12, 0.62);
-      --bc-fg: #f1f5f9;
-      --bc-fg-muted: #94a3b8;
+      --bc-bg: #090b10;
+      --bc-surface: rgba(22, 26, 35, 0.84);
+      --bc-surface-hover: rgba(30, 35, 46, 0.94);
+      --bc-surface-subtle: rgba(255, 255, 255, 0.055);
+      --bc-surface-track: rgba(255, 255, 255, 0.09);
+      --bc-surface-float: rgba(20, 24, 33, 0.74);
+      --bc-surface-backdrop: rgba(0, 0, 0, 0.52);
+      --bc-fg: #f5f7fa;
+      --bc-fg-muted: #a1a8b5;
       --bc-fg-on-accent: #fff;
-      --bc-border: rgba(241, 245, 249, 0.12);
-      --bc-border-strong: rgba(241, 245, 249, 0.24);
-      --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --bc-accent: #3b9eff;
-      --bc-accent-hover: #5cb0ff;
-      --bc-accent-subtle: rgba(59, 158, 255, 0.18);
-      --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 18%, transparent);
-      --bc-focus-ring: rgba(59, 158, 255, 0.55);
-      --bc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
-      --bc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.24);
-      --bc-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58), 0 6px 16px rgba(0, 0, 0, 0.32);
+      --bc-border: rgba(255, 255, 255, 0.11);
+      --bc-border-strong: rgba(255, 255, 255, 0.22);
+      --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --bc-accent: #0a84ff;
+      --bc-accent-hover: #2994ff;
+      --bc-accent-subtle: rgba(10, 132, 255, 0.16);
+      --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 16%, transparent);
+      --bc-focus-ring: rgba(10, 132, 255, 0.36);
+      --bc-shadow-sm: 0 12px 28px -16px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+      --bc-shadow-md: 0 18px 40px -16px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --bc-shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.38);
     }
   }
 
   [data-theme="dark"] {
     color-scheme: dark;
 
-    --bc-bg: #0b1019;
-    --bc-surface: #141b28;
-    --bc-surface-subtle: #1d2636;
-    --bc-surface-float: rgba(22, 30, 44, 0.78);
-    --bc-surface-backdrop: rgba(3, 6, 12, 0.62);
-    --bc-fg: #f1f5f9;
-    --bc-fg-muted: #94a3b8;
+    --bc-bg: #090b10;
+    --bc-surface: rgba(22, 26, 35, 0.84);
+    --bc-surface-hover: rgba(30, 35, 46, 0.94);
+    --bc-surface-subtle: rgba(255, 255, 255, 0.055);
+    --bc-surface-track: rgba(255, 255, 255, 0.09);
+    --bc-surface-float: rgba(20, 24, 33, 0.74);
+    --bc-surface-backdrop: rgba(0, 0, 0, 0.52);
+    --bc-fg: #f5f7fa;
+    --bc-fg-muted: #a1a8b5;
     --bc-fg-on-accent: #fff;
-    --bc-border: rgba(241, 245, 249, 0.12);
-    --bc-border-strong: rgba(241, 245, 249, 0.24);
-    --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --bc-accent: #3b9eff;
-    --bc-accent-hover: #5cb0ff;
-    --bc-accent-subtle: rgba(59, 158, 255, 0.18);
-    --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 18%, transparent);
-    --bc-focus-ring: rgba(59, 158, 255, 0.55);
-    --bc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
-    --bc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.24);
-    --bc-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58), 0 6px 16px rgba(0, 0, 0, 0.32);
+    --bc-border: rgba(255, 255, 255, 0.11);
+    --bc-border-strong: rgba(255, 255, 255, 0.22);
+    --bc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --bc-rim-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    --bc-accent: #0a84ff;
+    --bc-accent-hover: #2994ff;
+    --bc-accent-subtle: rgba(10, 132, 255, 0.16);
+    --bc-accent-subtle: color-mix(in oklab, var(--bc-accent) 16%, transparent);
+    --bc-focus-ring: rgba(10, 132, 255, 0.36);
+    --bc-shadow-sm: 0 12px 28px -16px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --bc-shadow-md: 0 18px 40px -16px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --bc-shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.38);
   }
 
   /* Buoyant physics profile: expressive surface-tension overshoot */
   [data-physics="buoyant"] {
-    --bc-duration-fast: 220ms;
-    --bc-duration-base: 380ms;
-    --bc-duration-slow: 520ms;
-    --bc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --bc-ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
-    --bc-scale-press: 0.94;
-    --bc-scale-inflate: 1.03;
+    --bc-duration-fast: 200ms;
+    --bc-duration-base: 420ms;
+    --bc-duration-slow: 540ms;
+    --bc-ease-spring: var(--bc-ease-buoyant);
+    --bc-ease-exit: var(--bc-ease-press);
+    --bc-scale-press: 0.955;
+    --bc-scale-inflate: 1.025;
   }
 }

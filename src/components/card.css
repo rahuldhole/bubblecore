@@ -2,24 +2,76 @@
   /* Inline surface: strictly NO backdrop-filter */
   .bc-card {
     --bc-card-pad: var(--bc-pad);
-    --bc-card-radius-inner: var(--bc-radius-inner);
+    --bc-card-radius-inner: var(--bc-radius-mid);
 
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding: var(--bc-card-pad);
+    padding: 1rem;
     border: 1px solid var(--bc-border);
     border-radius: calc(var(--bc-card-radius-inner) + var(--bc-card-pad));
     background-color: var(--bc-surface);
     box-shadow: var(--bc-rim), var(--bc-shadow-sm);
     transition:
-      border-color var(--bc-duration-base) var(--bc-ease-spring),
-      box-shadow var(--bc-duration-base) var(--bc-ease-spring);
+      transform var(--bc-duration-base) var(--bc-ease-spring),
+      border-color 220ms ease,
+      background-color 220ms ease,
+      box-shadow var(--bc-duration-base) var(--bc-ease-damped);
+  }
+
+  .bc-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+      rgba(0, 113, 227, 0.1),
+      transparent 68%
+    );
+    transition: opacity 240ms ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bc-card::after {
+      background: radial-gradient(
+        260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+        rgba(255, 255, 255, 0.085),
+        transparent 68%
+      );
+    }
+  }
+
+  [data-theme="dark"] .bc-card::after {
+    background: radial-gradient(
+      260px circle at var(--bc-mx, 50%) var(--bc-my, 50%),
+      rgba(255, 255, 255, 0.085),
+      transparent 68%
+    );
+  }
+
+  .bc-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--bc-surface-hover);
+    border-color: rgba(0, 113, 227, 0.28);
+    box-shadow: var(--bc-rim), var(--bc-shadow-md);
+  }
+
+  .bc-card:hover::after {
+    opacity: 1;
+  }
+
+  .bc-card:active {
+    transform: scale(0.985);
+    transition-duration: 100ms;
   }
 
   .bc-card__inner {
-    padding: 0.75rem;
-    border-radius: var(--bc-card-radius-inner);
+    padding: 0.85rem;
+    border-radius: var(--bc-radius-inner);
     background-color: var(--bc-surface-subtle);
     border: 1px solid var(--bc-border);
   }

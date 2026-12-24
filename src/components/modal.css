@@ -8,16 +8,21 @@
     place-items: center;
     padding: 1.25rem;
     background-color: var(--bc-surface-backdrop);
-    -webkit-backdrop-filter: blur(var(--bc-blur-sm));
-    backdrop-filter: blur(var(--bc-blur-sm));
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--bc-duration-base) ease;
+    transition:
+      opacity 240ms ease,
+      backdrop-filter 280ms ease,
+      -webkit-backdrop-filter 280ms ease;
   }
 
   .bc-modal-backdrop[data-state="open"] {
     opacity: 1;
     pointer-events: auto;
+    -webkit-backdrop-filter: blur(var(--bc-blur-sm));
+    backdrop-filter: blur(var(--bc-blur-sm));
   }
 
   .bc-modal {
@@ -29,14 +34,18 @@
     border-radius: calc(var(--bc-radius-inner) + var(--bc-modal-pad));
     background-color: var(--bc-surface-float);
     box-shadow: var(--bc-rim), var(--bc-shadow-lg);
-    -webkit-backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
-    backdrop-filter: saturate(160%) blur(var(--bc-blur-lg));
-    transform: translateY(10px) scale(0.96);
-    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+    -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+    transition:
+      opacity 220ms ease,
+      transform var(--bc-duration-base) var(--bc-ease-spring);
   }
 
   .bc-modal-backdrop[data-state="open"] > .bc-modal {
-    transform: translateY(0) scale(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .bc-modal__title {
