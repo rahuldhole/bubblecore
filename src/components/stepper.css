@@ -1,0 +1,98 @@
+@layer bubble.components {
+  /* Inline gliding pagination spheres & liquid stepper */
+  .bc-pagination {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-subtle);
+  }
+
+  .bc-pagination__btn {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--bc-radius-pill);
+    background: transparent;
+    color: var(--bc-fg-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+
+  .bc-pagination__btn[data-state="active"] {
+    color: var(--bc-fg-on-accent);
+  }
+
+  .bc-glide-pill--accent {
+    background-color: var(--bc-accent);
+    box-shadow: 0 4px 12px -4px rgba(0, 113, 227, 0.45);
+  }
+
+  /* Liquid Stepper */
+  .bc-stepper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .bc-stepper__track {
+    position: absolute;
+    left: 2rem;
+    right: 2rem;
+    top: 50%;
+    height: 6px;
+    transform: translateY(-50%);
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-track);
+    overflow: hidden;
+  }
+
+  .bc-stepper__fill {
+    height: 100%;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-accent);
+    transition: width 420ms var(--bc-ease-damped);
+  }
+
+  .bc-step-node {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface);
+    color: var(--bc-fg-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--bc-rim-subtle), var(--bc-shadow-sm);
+    transition:
+      transform var(--bc-duration-base) var(--bc-ease-spring),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 260ms var(--bc-ease-damped);
+  }
+
+  .bc-step-node[data-state="done"],
+  .bc-step-node[data-state="active"] {
+    background-color: var(--bc-accent);
+    border-color: transparent;
+    color: var(--bc-fg-on-accent);
+  }
+
+  .bc-step-node[data-state="active"] {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 5px var(--bc-accent-subtle), 0 6px 14px -4px rgba(0, 113, 227, 0.4);
+  }
+}

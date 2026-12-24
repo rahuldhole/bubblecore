@@ -72,4 +72,61 @@
       box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
     }
   }
+
+  /* Floating-label meniscus field & clear button */
+  .bc-float-field {
+    position: relative;
+    padding-top: 0.45rem;
+  }
+
+  .bc-float-input {
+    border-radius: var(--bc-radius-mid);
+    padding: 0.78rem 2.4rem 0.78rem 0.95rem;
+  }
+
+  textarea.bc-float-input {
+    resize: none;
+    padding-right: 0.95rem;
+  }
+
+  .bc-float-label {
+    position: absolute;
+    left: 0.95rem;
+    top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--bc-fg-muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 220ms var(--bc-ease-damped), color 180ms ease;
+  }
+
+  .bc-float-input:focus ~ .bc-float-label,
+  .bc-float-input:not(:placeholder-shown) ~ .bc-float-label {
+    transform: translateY(-21px) scale(0.8);
+    color: var(--bc-accent);
+  }
+
+  .bc-input-clear {
+    position: absolute;
+    right: 0.65rem;
+    top: calc(50% + 0.22rem);
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-track);
+    color: var(--bc-fg-muted);
+    font-size: 0.9rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 160ms ease, background-color 160ms ease;
+  }
+
+  .bc-input-clear:hover {
+    opacity: 0.8;
+  }
 }

@@ -1,12 +1,18 @@
 @layer bubble.components {
+  /* Inline slider: strictly NO backdrop-filter in this file */
   .bc-slider {
     appearance: none;
     width: 100%;
     height: 6px;
     border-radius: var(--bc-radius-pill);
-    background-color: var(--bc-surface-subtle);
+    background-color: var(--bc-surface-track);
     border: 1px solid var(--bc-border);
     cursor: pointer;
+  }
+
+  .bc-slider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .bc-slider::-webkit-slider-thumb {
@@ -38,8 +44,68 @@
     transition: transform var(--bc-duration-fast) var(--bc-ease-spring);
   }
 
-  .bc-slider:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  /* Velocity-tilted optical slider wrapper (pair bubble with .bc-lens-float) */
+  .bc-slider-wrap {
+    position: relative;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    user-select: none;
+  }
+
+  .bc-slider-track {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-track);
+    overflow: hidden;
+  }
+
+  .bc-slider-fill {
+    height: 100%;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-accent);
+  }
+
+  .bc-slider-thumb {
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--bc-radius-pill);
+    background-color: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.25);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 180ms var(--bc-ease-spring), box-shadow 200ms ease;
+  }
+
+  .bc-slider-wrap:hover .bc-slider-thumb,
+  .bc-slider-wrap[data-dragging="true"] .bc-slider-thumb {
+    transform: translate(-50%, -50%) scale(1.18);
+    box-shadow: 0 6px 16px -3px rgba(0, 113, 227, 0.4), 0 0 0 4px var(--bc-accent-subtle);
+  }
+
+  .bc-slider-bubble {
+    position: absolute;
+    top: -28px;
+    padding: 0.16rem 0.58rem;
+    border-radius: var(--bc-radius-pill);
+    font-size: 0.7rem;
+    font-weight: 650;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: transform 140ms var(--bc-ease-damped), opacity 160ms ease;
+  }
+
+  .bc-slider-native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
   }
 }

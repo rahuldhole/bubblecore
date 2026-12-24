@@ -9,3 +9,11 @@
 @import "./components/modal.css";
 @import "./components/drawer.css";
 @import "./components/toast.css";
+@import "./components/stepper.css";
+@import "./components/avatar.css";
+@import "./components/table.css";
+@import "./components/popover.css";
+@import "./components/command.css";
+@import "./components/swarm.css";
+@import "./components/chip.css";
+@import "./components/feedback.css";

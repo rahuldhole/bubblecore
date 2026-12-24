@@ -69,4 +69,20 @@
     box-shadow: none;
     transform: none;
   }
+
+  .bc-tab-panel {
+    animation: bc-panel-rise var(--bc-duration-base) var(--bc-ease-damped) both;
+  }
+
+  @keyframes bc-panel-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 7px, 0) scale(0.99);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
 }

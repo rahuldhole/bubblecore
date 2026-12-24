@@ -1,0 +1,98 @@
+@layer bubble.components {
+  /* Spotlight Command Palette (floating optical glass) */
+  .bc-cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(4rem, 12vh, 7rem) 1rem 1rem;
+    background-color: var(--bc-surface-backdrop);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 240ms ease,
+      backdrop-filter 280ms ease,
+      -webkit-backdrop-filter 280ms ease;
+  }
+
+  .bc-cmd-backdrop[data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+    -webkit-backdrop-filter: blur(var(--bc-blur-sm));
+    backdrop-filter: blur(var(--bc-blur-sm));
+  }
+
+  .bc-cmd {
+    width: min(100%, 520px);
+    overflow: hidden;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--bc-radius-outer);
+    background-color: var(--bc-surface-float);
+    box-shadow: var(--bc-rim), var(--bc-shadow-lg);
+    -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+    transition:
+      opacity 220ms ease,
+      transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  .bc-cmd-backdrop[data-state="open"] > .bc-cmd {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .bc-cmd__header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--bc-border);
+  }
+
+  .bc-cmd__input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--bc-fg);
+    font-size: 0.875rem;
+    outline: none;
+  }
+
+  .bc-cmd__list {
+    padding: 0.5rem;
+    max-height: 288px;
+    overflow-y: auto;
+  }
+
+  .bc-cmd__row {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bc-fg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .bc-cmd__empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--bc-fg-muted);
+  }
+}

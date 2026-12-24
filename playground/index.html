@@ -10,16 +10,6 @@
         scroll-behavior: smooth;
       }
 
-      /* Page shell & editorial rhythm */
-      .pg-shell {
-        position: relative;
-        z-index: 1;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 1.25rem 6rem;
-      }
-
-      /* Sticky floating optical glass header */
       .pg-header {
         position: sticky;
         top: 0;
@@ -28,7 +18,7 @@
       }
 
       .pg-header__bar {
-        max-width: 1200px;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0.45rem 0.65rem 0.45rem 0.55rem;
         border-radius: var(--bc-radius-pill);
@@ -36,13 +26,13 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.65rem;
+        gap: 0.6rem;
       }
 
       .pg-brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.6rem;
         text-decoration: none;
         color: inherit;
         padding-left: 0.15rem;
@@ -87,26 +77,27 @@
 
       .pg-nav {
         display: none;
+        position: relative;
         align-items: center;
-        gap: 0.15rem;
         padding: 3px;
         border-radius: var(--bc-radius-pill);
         background-color: var(--bc-surface-subtle);
       }
 
-      .pg-nav a {
+      .pg-nav__link {
+        position: relative;
+        z-index: 1;
         padding: 0.32rem 0.72rem;
         border-radius: var(--bc-radius-pill);
         font-size: 0.75rem;
         font-weight: 550;
         color: var(--bc-fg-muted);
         text-decoration: none;
-        transition: color 160ms ease, background-color 160ms ease;
+        transition: color 160ms ease;
       }
 
-      .pg-nav a:hover {
+      .pg-nav__link[data-state="active"] {
         color: var(--bc-fg);
-        background-color: var(--bc-surface);
       }
 
       .pg-controls {
@@ -117,7 +108,7 @@
       }
 
       .pg-pill-toggle {
-        padding: 0.38rem 0.72rem;
+        padding: 0.36rem 0.7rem;
         font-size: 0.75rem;
         background-color: var(--bc-surface-subtle);
         border-color: var(--bc-border);
@@ -140,14 +131,21 @@
         background-color: var(--bc-status-amber);
       }
 
-      .pg-main {
-        padding-top: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 3.25rem;
+      .pg-dot--crimson {
+        background-color: var(--bc-status-crimson);
       }
 
-      /* Hero showcase panel */
+      .pg-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+      }
+
       .pg-hero {
         border-radius: var(--bc-radius-outer);
         padding: 2rem;
@@ -186,14 +184,6 @@
         color: var(--bc-fg-muted);
       }
 
-      .pg-hero__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        align-items: center;
-      }
-
-      /* Sections */
       .pg-section {
         scroll-margin-top: 88px;
         display: flex;
@@ -231,8 +221,7 @@
         color: var(--bc-fg-muted);
       }
 
-      /* 12-col asymmetric bento grid */
-      .pg-bento {
+      .pg-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 1.25rem;
@@ -257,15 +246,16 @@
 
       .pg-subcopy {
         margin: 0.2rem 0 0;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--bc-fg-muted);
+        line-height: 1.5;
       }
 
       .pg-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.6rem;
+        gap: 0.55rem;
       }
 
       .pg-between {
@@ -276,96 +266,52 @@
         gap: 0.65rem;
       }
 
-      /* Gliding tab panel */
-      .pg-tab-panel {
-        min-height: 76px;
-        padding: 0.9rem 1rem;
+      .pg-divider {
+        border-top: 1px solid var(--bc-border);
+        padding-top: 1rem;
+      }
+
+      .pg-tab-box {
+        min-height: 68px;
+        padding: 0.85rem 1rem;
         border-radius: var(--bc-radius-mid);
         background-color: var(--bc-surface-subtle);
         border: 1px solid var(--bc-border);
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         color: var(--bc-fg-muted);
         line-height: 1.55;
-        animation: pg-panel-rise var(--bc-duration-base) var(--bc-ease-damped) both;
       }
 
-      @keyframes pg-panel-rise {
-        from {
-          opacity: 0;
-          transform: translate3d(0, 7px, 0) scale(0.99);
-        }
-
-        to {
-          opacity: 1;
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-      }
-
-      .pg-tab-panel strong {
-        display: block;
+      .pg-tab-box strong {
         color: var(--bc-fg);
-        margin-bottom: 0.2rem;
-        font-size: 0.9rem;
       }
 
-      /* Compact 3-card optical preview grid */
       .pg-mini-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.85rem;
+        gap: 0.75rem;
       }
 
       .pg-mini-card {
         padding: 0.65rem;
-        gap: 0.65rem;
+        gap: 0.6rem;
+        cursor: pointer;
       }
 
       .pg-mini-preview {
-        padding: 1.15rem 0.5rem;
+        padding: 1rem 0.4rem;
         border-radius: var(--bc-radius-mid);
         background-color: var(--bc-surface-subtle);
         border: 1px solid var(--bc-border);
         text-align: center;
         color: var(--bc-accent);
-        font-size: 0.92rem;
+        font-size: 0.875rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
-      }
-
-      .pg-mini-title {
-        margin: 0;
-        font-size: 0.8rem;
-        font-weight: 650;
-      }
-
-      .pg-mini-sub {
-        margin: 0.15rem 0 0;
-        font-size: 0.72rem;
-        color: var(--bc-fg-muted);
-      }
-
-      /* Forms & field stack */
-      .pg-field {
-        display: grid;
-        gap: 0.4rem;
-      }
-
-      .pg-field-label {
-        font-size: 0.78rem;
-        font-weight: 550;
-        color: var(--bc-fg-muted);
-      }
-
-      /* Overlay launcher rows */
-      .pg-launch-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
       }
 
       .pg-launch-btn {
         width: 100%;
-        padding: 0.95rem 1.05rem;
+        padding: 0.85rem 1rem;
         border-radius: var(--bc-radius-mid);
         justify-content: space-between;
         text-align: left;
@@ -373,34 +319,91 @@
 
       .pg-launch-btn__title {
         display: block;
-        font-size: 0.9rem;
+        font-size: 0.875rem;
         font-weight: 650;
       }
 
       .pg-launch-btn__sub {
         display: block;
-        font-size: 0.75rem;
+        font-size: 0.73rem;
         font-weight: 450;
         color: var(--bc-fg-muted);
-        margin-top: 0.12rem;
+        margin-top: 0.1rem;
       }
 
-      .pg-launch-btn__cue {
-        font-size: 0.78rem;
+      .pg-kbd {
+        padding: 0.15rem 0.42rem;
+        border-radius: 6px;
+        background-color: var(--bc-surface-subtle);
+        font-size: 0.68rem;
         font-weight: 650;
-        color: var(--bc-accent);
-        flex-shrink: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--bc-fg-muted);
+      }
+
+      .pg-check-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .pg-toast-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .pg-skel-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .pg-av-dark {
+        background-color: #0f172a;
+        color: #fff;
+      }
+
+      .pg-av-blue {
+        background-color: var(--bc-accent);
+        color: #fff;
+      }
+
+      .pg-av-slate {
+        background-color: #475569;
+        color: #fff;
+      }
+
+      .pg-av-mid {
+        background-color: #64748b;
+        color: #fff;
+      }
+
+      .pg-av-more {
+        background-color: var(--bc-surface-track);
+        color: var(--bc-fg-muted);
+      }
+
+      .pg-err-msg {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 550;
+        color: var(--bc-status-crimson);
       }
 
       code {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 0.84em;
-        padding: 0.08rem 0.32rem;
+        padding: 0.06rem 0.3rem;
         border-radius: 6px;
         background-color: var(--bc-surface-subtle);
       }
 
-      @media (min-width: 960px) {
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (min-width: 980px) {
         .pg-nav {
           display: inline-flex;
         }
@@ -411,12 +414,12 @@
           padding: 2.75rem;
         }
 
-        .pg-bento--7-5 {
+        .pg-grid--7-5 {
           grid-template-columns: 7fr 5fr;
         }
 
-        .pg-bento--6-6 {
-          grid-template-columns: 1fr 1fr;
+        .pg-grid--3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
       }
 
@@ -430,6 +433,7 @@
   <body>
     <div class="bc-atmo-mesh" aria-hidden="true"></div>
 
+    <!-- Sticky Floating Optical Glass Header -->
     <header class="pg-header">
       <div class="pg-header__bar bc-lens-float">
         <a class="pg-brand" href="#top">
@@ -440,11 +444,13 @@
           </span>
         </a>
 
-        <nav class="pg-nav" aria-label="Sections">
-          <a href="#sec-1">Triggers</a>
-          <a href="#sec-2">Surfaces</a>
-          <a href="#sec-3">Forms</a>
-          <a href="#sec-3">Overlays</a>
+        <nav class="pg-nav" id="header-nav" aria-label="Section Navigation">
+          <div class="bc-glide-pill" id="header-nav-pill" aria-hidden="true"></div>
+          <a class="pg-nav__link" href="#sec-1" data-state="active">Triggers</a>
+          <a class="pg-nav__link" href="#sec-2">Surfaces</a>
+          <a class="pg-nav__link" href="#sec-3">Overlays</a>
+          <a class="pg-nav__link" href="#sec-4">Forms</a>
+          <a class="pg-nav__link" href="#sec-5">Feedback</a>
         </nav>
 
         <div class="pg-controls">
@@ -464,519 +470,1241 @@
             <span class="pg-dot pg-dot--emerald" id="motion-dot" aria-hidden="true"></span>
             <span id="motion-label">Motion</span>
           </button>
+
+          <button class="bc-btn pg-pill-toggle" id="open-cmd-btn" type="button" title="Open Spotlight Command Palette">
+            <span class="pg-kbd">&#8984;K</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <div class="pg-shell" id="top">
-      <main class="pg-main">
-        <!-- Hero Showcase -->
-        <section class="pg-hero bc-surface-inline">
+    <main class="pg-shell" id="top">
+      <!-- Hero Showcase -->
+      <section class="pg-hero bc-surface-inline">
+        <div>
+          <span class="pg-eyebrow">
+            <span class="pg-dot" aria-hidden="true"></span>
+            Apple Optical Discipline &times; Fluid Surface Tension
+          </span>
+          <h1 class="pg-hero__title">Bubble physics, refined to optical glass.</h1>
+          <p class="pg-hero__copy">
+            Zero particle gimmicks. Every component obeys nested continuous geometry, critically damped spring physics, and strict GPU layering—true optical blur on floating lenses, crisp specular surfaces inline.
+          </p>
+        </div>
+
+        <div class="pg-row">
+          <button class="bc-btn bc-btn--primary" type="button" data-open="modal">Launch Optical Modal</button>
+          <button class="bc-btn" type="button" data-open="drawer">Open Meniscus Sheet</button>
+          <button class="bc-btn bc-btn--subtle" type="button" data-open="cmd">Spotlight &#8984;K</button>
+        </div>
+      </section>
+
+      <!-- SECTION 01 — TRIGGERS & NAVIGATION -->
+      <section class="pg-section" id="sec-1">
+        <div class="pg-section__head">
           <div>
-            <span class="pg-eyebrow">
-              <span class="pg-dot" aria-hidden="true"></span>
-              Apple Optical Discipline &times; Fluid Surface Tension
-            </span>
-            <h1 class="pg-hero__title">Bubble physics, refined to optical glass.</h1>
-            <p class="pg-hero__copy">
-              Zero particle gimmicks. Every component obeys nested continuous geometry, critically damped spring physics, and strict GPU layering—true optical blur on floating lenses, crisp specular surfaces inline.
-            </p>
+            <span class="pg-kicker">Section 01</span>
+            <h2 class="pg-section__title">Triggers &amp; Navigation</h2>
           </div>
+          <p class="pg-section__note">Volume-preserving press (0.972), gliding glass pills &amp; liquid steppers</p>
+        </div>
 
-          <div class="pg-hero__actions">
-            <button class="bc-btn bc-btn--primary" type="button" id="hero-modal">Launch Optical Modal</button>
-            <button class="bc-btn" type="button" id="hero-drawer">Open Meniscus Sheet</button>
-            <button class="bc-btn bc-btn--subtle" type="button" id="hero-toast">Show Toast</button>
-          </div>
-        </section>
-
-        <!-- Section 01: Triggers & Navigation -->
-        <section class="pg-section" id="sec-1">
-          <div class="pg-section__head">
-            <div>
-              <span class="pg-kicker">Section 01</span>
-              <h2 class="pg-section__title">Triggers &amp; Navigation</h2>
+        <div class="pg-grid pg-grid--7-5">
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Tactile Lens Buttons</p>
+            <div class="pg-row">
+              <button class="bc-btn bc-btn--primary" type="button" data-toast="Primary action triggered|accent">Primary Accent</button>
+              <button class="bc-btn" type="button" data-toast="Optical Glass secondary pressed|accent">Optical Glass</button>
+              <button class="bc-btn bc-btn--ghost" type="button" data-toast="Ghost trigger pressed|accent">Subtle Ghost</button>
+              <button class="bc-btn bc-btn--destructive" type="button" data-toast="Destructive action simulated|crimson">Destructive</button>
+              <button class="bc-btn" type="button" id="async-btn">
+                <span class="bc-spinner" id="async-spinner" hidden></span>
+                <span id="async-label">Run Async (1.6s)</span>
+              </button>
+              <button class="bc-btn bc-btn--icon" type="button" aria-label="Favorite" data-toast="Icon lens tapped|emerald">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z" />
+                </svg>
+              </button>
             </div>
-            <p class="pg-section__note">Volume-preserving press (0.972), specular rims &amp; gliding liquid pills</p>
-          </div>
 
-          <div class="pg-bento pg-bento--7-5">
-            <article class="pg-panel bc-surface-inline">
-              <p class="pg-label">Tactile Lens Buttons</p>
+            <div class="pg-divider pg-between">
+              <div>
+                <p class="pg-label">Gliding Pagination Spheres</p>
+                <p class="pg-subcopy" id="page-status">Showing page 1 of 6</p>
+              </div>
               <div class="pg-row">
-                <button class="bc-btn bc-btn--primary" type="button" data-toast-msg="Primary accent action triggered|accent">Primary Accent</button>
-                <button class="bc-btn" type="button" data-toast-msg="Optical Glass secondary pressed|accent">Optical Glass</button>
-                <button class="bc-btn bc-btn--subtle" type="button" data-toast-msg="Subtle pill pressed|emerald">Subtle</button>
-                <button class="bc-btn bc-btn--ghost" type="button" data-toast-msg="Ghost trigger pressed|accent">Ghost</button>
-                <button class="bc-btn bc-btn--destructive" type="button" data-toast-msg="Destructive action simulated|crimson">Destructive</button>
-                <button class="bc-btn" type="button" id="async-btn">
-                  <span class="bc-spinner" id="async-spinner" hidden></span>
-                  <span id="async-label">Run Async (1.2s)</span>
-                </button>
-                <button class="bc-btn bc-btn--icon" type="button" aria-label="Favorite" data-toast-msg="Icon lens tapped|emerald">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z" />
-                  </svg>
-                </button>
+                <button class="bc-btn bc-btn--icon" style="width: 32px; height: 32px;" id="page-prev" type="button" aria-label="Previous page">&lsaquo;</button>
+                <div class="bc-pagination" id="page-track">
+                  <div class="bc-glide-pill bc-glide-pill--accent" id="page-pill" aria-hidden="true"></div>
+                  <button class="bc-pagination__btn" data-page="1" data-state="active" type="button">1</button>
+                  <button class="bc-pagination__btn" data-page="2" type="button">2</button>
+                  <button class="bc-pagination__btn" data-page="3" type="button">3</button>
+                  <button class="bc-pagination__btn" data-page="4" type="button">4</button>
+                  <button class="bc-pagination__btn" data-page="5" type="button">5</button>
+                  <button class="bc-pagination__btn" data-page="6" type="button">6</button>
+                </div>
+                <button class="bc-btn bc-btn--icon" style="width: 32px; height: 32px;" id="page-next" type="button" aria-label="Next page">&rsaquo;</button>
               </div>
-              <p class="pg-subcopy">
-                Top-down specular <code>::before</code> sheen lifts softly on hover and compresses in <code>90ms</code> using <code>--bc-ease-press</code>.
-              </p>
-            </article>
-
-            <article class="pg-panel bc-surface-inline">
-              <p class="pg-label">Gliding Segmented Control &amp; Tabs</p>
-              <div class="bc-segmented bc-segmented--glide" role="tablist" aria-label="Demo tabs" id="glide-tabs" style="width: fit-content;">
-                <div class="bc-glide-pill" id="glide-pill" aria-hidden="true"></div>
-                <button class="bc-segmented__item" role="tab" data-state="active" aria-selected="true" type="button">Optical</button>
-                <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Geometry</button>
-                <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Springs</button>
-              </div>
-              <div class="pg-tab-panel" id="glide-panel">
-                <strong>Floating-Only Optical Blur</strong>
-                True <code>backdrop-filter: blur()</code> is reserved strictly for elevated floating layers so inline scrolling remains locked at 60fps.
-              </div>
-              <p class="pg-subcopy">Measured via <code>offsetLeft</code> &amp; <code>offsetWidth</code> for zero-jitter fluid glide.</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Section 02: Surfaces & Disclosure -->
-        <section class="pg-section" id="sec-2">
-          <div class="pg-section__head">
-            <div>
-              <span class="pg-kicker">Section 02</span>
-              <h2 class="pg-section__title">Surfaces &amp; Disclosure</h2>
             </div>
-            <p class="pg-section__note">Detaching membrane accordion &amp; cursor-tracked optical cards</p>
-          </div>
+          </article>
 
-          <div class="pg-bento pg-bento--7-5">
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Gliding Segmented Control &amp; Tabs</p>
+            <div class="bc-segmented bc-segmented--glide" role="tablist" aria-label="System pillars" id="seg-track" style="width: fit-content;">
+              <div class="bc-glide-pill" id="seg-pill" aria-hidden="true"></div>
+              <button class="bc-segmented__item" role="tab" data-state="active" aria-selected="true" type="button">Optical</button>
+              <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Geometry</button>
+              <button class="bc-segmented__item" role="tab" aria-selected="false" type="button">Springs</button>
+            </div>
+            <div class="pg-tab-box bc-tab-panel" id="seg-panel">
+              <strong>Optical Materials:</strong> Floating lenses use <code>blur(20px) saturate(180%)</code> while inline cards stay crisp and GPU-light.
+            </div>
+            <p class="pg-subcopy">Measured via <code>offsetLeft</code> &amp; <code>offsetWidth</code> for zero-jitter fluid glide.</p>
+          </article>
+        </div>
+
+        <article class="pg-panel bc-surface-inline">
+          <div class="pg-between">
+            <div>
+              <p class="pg-label">Liquid Stepper</p>
+              <p class="pg-subcopy" id="step-caption" style="color: var(--bc-fg); font-weight: 550;">Step 2 of 4 &mdash; Optical Material Calibration</p>
+            </div>
+            <div class="pg-row">
+              <button class="bc-btn" id="step-back" type="button" style="padding: 0.4rem 0.9rem; font-size: 0.78rem;">Back</button>
+              <button class="bc-btn bc-btn--primary" id="step-next" type="button" style="padding: 0.4rem 0.95rem; font-size: 0.78rem;">Continue</button>
+            </div>
+          </div>
+          <div class="bc-stepper">
+            <div class="bc-stepper__track">
+              <div class="bc-stepper__fill" id="step-fill" style="width: 33.3%;"></div>
+            </div>
+            <button class="bc-step-node" data-step="0" data-state="done" type="button">&#10003;</button>
+            <button class="bc-step-node" data-step="1" data-state="active" type="button">2</button>
+            <button class="bc-step-node" data-step="2" type="button">3</button>
+            <button class="bc-step-node" data-step="3" type="button">4</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 02 — SURFACES & DISCLOSURE -->
+      <section class="pg-section" id="sec-2">
+        <div class="pg-section__head">
+          <div>
+            <span class="pg-kicker">Section 02</span>
+            <h2 class="pg-section__title">Surfaces &amp; Disclosure</h2>
+          </div>
+          <p class="pg-section__note">Detaching membrane accordion, repelling avatars, optical cards &amp; capsule rows</p>
+        </div>
+
+        <div class="pg-grid pg-grid--7-5">
+          <article class="pg-panel bc-surface-inline">
+            <div class="pg-between">
+              <div>
+                <p class="pg-label">Flagship Detaching Membrane Accordion</p>
+                <p class="pg-subcopy">Active row inflates, detaches vertically, and illuminates its top specular rim.</p>
+              </div>
+              <button class="bc-btn pg-pill-toggle" id="acc-mode-btn" type="button" style="background-color: var(--bc-accent-subtle); color: var(--bc-accent); border-color: transparent; font-weight: 650;">
+                Exclusive
+              </button>
+            </div>
+
+            <div class="bc-accordion-stack" id="accordion-stack">
+              <div class="bc-accordion" data-state="open">
+                <button class="bc-accordion__trigger" type="button" aria-expanded="true">
+                  <span>Why does the active membrane detach?</span>
+                  <span class="bc-accordion__orb" aria-hidden="true"></span>
+                </button>
+                <div class="bc-accordion__panel">
+                  <div class="bc-accordion__inner">
+                    <div class="bc-accordion__content">
+                      Opening a row increases its corner radius from <code>16px</code> to <code>24px</code>, adds <code>10px</code> of vertical breathing room, and shifts elevation—giving it the presence of an inflated optical lens.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-accordion" data-state="closed">
+                <button class="bc-accordion__trigger" type="button" aria-expanded="false">
+                  <span>How is 60fps performance preserved?</span>
+                  <span class="bc-accordion__orb" aria-hidden="true"></span>
+                </button>
+                <div class="bc-accordion__panel">
+                  <div class="bc-accordion__inner">
+                    <div class="bc-accordion__content">
+                      Inline surfaces omit <code>backdrop-filter</code> and rely on crisp tinted fills with <code>1px</code> top specular highlights. Only elevated floating layers apply optical blur.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-accordion" data-state="closed">
+                <button class="bc-accordion__trigger" type="button" aria-expanded="false">
+                  <span>Exclusive vs. Multi pressure transfer</span>
+                  <span class="bc-accordion__orb" aria-hidden="true"></span>
+                </button>
+                <div class="bc-accordion__panel">
+                  <div class="bc-accordion__inner">
+                    <div class="bc-accordion__content">
+                      In Exclusive mode, opening a sibling row smoothly deflates the active membrane back into the stack as the new chamber expands.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
             <article class="pg-panel bc-surface-inline">
+              <p class="pg-label">Repelling Avatar Stack</p>
+              <div class="bc-avatar-stack" style="padding-top: 0.4rem;">
+                <div class="bc-avatar-wrap bc-tip-wrap">
+                  <div class="bc-avatar pg-av-dark" tabindex="0">EL</div>
+                  <span class="bc-tip" data-dir="top">Elena Lin &middot; Design Lead</span>
+                </div>
+                <div class="bc-avatar-wrap bc-tip-wrap">
+                  <div class="bc-avatar pg-av-blue" tabindex="0">MK</div>
+                  <span class="bc-tip" data-dir="top">Marcus Kim &middot; Motion Eng</span>
+                </div>
+                <div class="bc-avatar-wrap bc-tip-wrap">
+                  <div class="bc-avatar pg-av-slate" tabindex="0">SR</div>
+                  <span class="bc-tip" data-dir="top">Sora Sato &middot; Systems</span>
+                </div>
+                <div class="bc-avatar-wrap bc-tip-wrap">
+                  <div class="bc-avatar pg-av-mid" tabindex="0">JD</div>
+                  <span class="bc-tip" data-dir="top">Jules Diaz &middot; A11y</span>
+                </div>
+                <div class="bc-avatar-wrap bc-tip-wrap">
+                  <div class="bc-avatar pg-av-more" tabindex="0">+6</div>
+                  <span class="bc-tip" data-dir="top">6 more contributors</span>
+                </div>
+              </div>
+              <p class="pg-subcopy">Hover any sphere—adjacent avatars smoothly part to give it optical space.</p>
+            </article>
+
+            <div class="pg-mini-grid">
+              <article class="bc-card pg-mini-card" data-toast="Nested Geometry: 24px outer / 16px mid|accent">
+                <div class="pg-mini-preview">24 / 16</div>
+                <div>
+                  <h3 style="margin: 0; font-size: 0.78rem; font-weight: 650;">Nested Radii</h3>
+                  <p style="margin: 0.12rem 0 0; font-size: 0.7rem; color: var(--bc-fg-muted);">Exact padding math</p>
+                </div>
+              </article>
+              <article class="bc-card pg-mini-card" data-toast="Optical Sheen tracks pointer coordinates|accent">
+                <div class="pg-mini-preview">1px Rim</div>
+                <div>
+                  <h3 style="margin: 0; font-size: 0.78rem; font-weight: 650;">Specular Edge</h3>
+                  <p style="margin: 0.12rem 0 0; font-size: 0.7rem; color: var(--bc-fg-muted);">Top inner light</p>
+                </div>
+              </article>
+              <article class="bc-card pg-mini-card" data-toast="Damped spring curve active|emerald">
+                <div class="pg-mini-preview">60fps</div>
+                <div>
+                  <h3 style="margin: 0; font-size: 0.78rem; font-weight: 650;">GPU Layered</h3>
+                  <p style="margin: 0.12rem 0 0; font-size: 0.7rem; color: var(--bc-fg-muted);">Zero scroll jank</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <article class="pg-panel bc-surface-inline">
+          <div class="pg-between">
+            <div>
+              <p class="pg-label">Floating Capsule Data Table</p>
+              <p class="pg-subcopy">Click column headers to sort; hover any row to elevate it into a floating capsule.</p>
+            </div>
+            <span id="sort-indicator" style="font-size: 0.75rem; font-weight: 550; color: var(--bc-fg-muted);">Sorted by: Component (ASC)</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="bc-table">
+              <thead>
+                <tr>
+                  <th><button class="bc-table__sort" data-sort="name" type="button">Component &#8597;</button></th>
+                  <th><button class="bc-table__sort" data-sort="layer" type="button">Material Layer &#8597;</button></th>
+                  <th><button class="bc-table__sort" data-sort="status" type="button">Status &#8597;</button></th>
+                  <th style="text-align: right;"><button class="bc-table__sort" data-sort="latency" type="button" style="margin-left: auto;">Frame Budget &#8597;</button></th>
+                </tr>
+              </thead>
+              <tbody id="capsule-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 03 — OVERLAYS & FLOATING LENSES -->
+      <section class="pg-section" id="sec-3">
+        <div class="pg-section__head">
+          <div>
+            <span class="pg-kicker">Section 03</span>
+            <h2 class="pg-section__title">Overlays &amp; Floating Lenses</h2>
+          </div>
+          <p class="pg-section__note">True optical backdrop-filter on elevated floating layers</p>
+        </div>
+
+        <div class="pg-grid pg-grid--3">
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Dialogs, Sheets &amp; Spotlight</p>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button class="bc-btn pg-launch-btn" type="button" data-open="modal">
+                <span>
+                  <span class="pg-launch-btn__title">Buoyant Modal Dialog</span>
+                  <span class="pg-launch-btn__sub">Inflates from scale(0.94)</span>
+                </span>
+                <span style="font-size: 0.78rem; font-weight: 650; color: var(--bc-accent);">Open &rarr;</span>
+              </button>
+              <button class="bc-btn pg-launch-btn" type="button" data-open="drawer">
+                <span>
+                  <span class="pg-launch-btn__title">Meniscus Side Drawer</span>
+                  <span class="pg-launch-btn__sub">Glides with --bc-ease-sheet</span>
+                </span>
+                <span style="font-size: 0.78rem; font-weight: 650; color: var(--bc-accent);">Open &rarr;</span>
+              </button>
+              <button class="bc-btn pg-launch-btn" type="button" data-open="cmd">
+                <span>
+                  <span class="pg-launch-btn__title">Spotlight Command Palette</span>
+                  <span class="pg-launch-btn__sub">Keyboard &uarr;&darr; / Enter / Esc</span>
+                </span>
+                <span class="pg-kbd">&#8984;K</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Dropdown &amp; Custom Liquid Select</p>
+
+            <div class="bc-popover-wrap" data-popover-root>
+              <button class="bc-btn" style="width: 100%; justify-content: space-between; border-radius: var(--bc-radius-mid);" type="button" data-popover-trigger>
+                <span>Optical Actions Menu</span>
+                <span aria-hidden="true" style="color: var(--bc-fg-muted);">&#9662;</span>
+              </button>
+              <div class="bc-popover" data-popover-panel data-state="closed" style="--bc-origin: top left;">
+                <div class="bc-hover-list" data-hover-list>
+                  <div class="bc-hover-pill" data-hover-pill aria-hidden="true"></div>
+                  <button class="bc-hover-row" type="button" data-toast="Duplicated component spec|accent"><span>Duplicate Layer</span><span style="color: var(--bc-fg-muted);">&#8984;D</span></button>
+                  <button class="bc-hover-row" type="button" data-toast="Copied CSS custom properties|emerald"><span>Copy Token CSS</span><span style="color: var(--bc-fg-muted);">&#8984;C</span></button>
+                  <button class="bc-hover-row" type="button" data-toast="Exported design tokens JSON|accent"><span>Export JSON</span><span style="color: var(--bc-fg-muted);">&#8984;E</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: 0.35rem;">
+              <span style="font-size: 0.78rem; font-weight: 550; color: var(--bc-fg-muted);">Material Density (Liquid Select)</span>
+              <div class="bc-popover-wrap" data-popover-root>
+                <button class="bc-input" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; border-radius: var(--bc-radius-mid);" type="button" data-popover-trigger>
+                  <span id="liquid-select-val">Optical Glass (Standard)</span>
+                  <span aria-hidden="true" style="color: var(--bc-fg-muted);">&#9662;</span>
+                </button>
+                <div class="bc-popover" data-popover-panel data-state="closed" style="--bc-origin: top center;">
+                  <div class="bc-hover-list" data-hover-list>
+                    <div class="bc-hover-pill" data-hover-pill aria-hidden="true"></div>
+                    <button class="bc-hover-row select-opt" type="button" data-val="Optical Glass (Standard)">
+                      <span>Optical Glass (Standard)</span><span class="opt-check" style="color: var(--bc-accent); font-weight: 700;">&#10003;</span>
+                    </button>
+                    <button class="bc-hover-row select-opt" type="button" data-val="Ultra-Thin Translucent">
+                      <span>Ultra-Thin Translucent</span><span class="opt-check" style="color: var(--bc-accent); font-weight: 700; opacity: 0;">&#10003;</span>
+                    </button>
+                    <button class="bc-hover-row select-opt" type="button" data-val="High-Contrast Opaque">
+                      <span>High-Contrast Opaque</span><span class="opt-check" style="color: var(--bc-accent); font-weight: 700; opacity: 0;">&#10003;</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pg-panel bc-surface-inline" style="justify-content: space-between;">
+            <div style="display: grid; gap: 0.75rem;">
+              <p class="pg-label">Rich Optical Popover</p>
+              <div class="bc-popover-wrap" style="width: fit-content;" data-popover-root>
+                <button class="bc-btn bc-btn--primary" type="button" data-popover-trigger style="font-size: 0.78rem; padding: 0.48rem 0.95rem;">
+                  Inspect Optical Spec
+                </button>
+                <div class="bc-popover" data-popover-panel data-state="closed" style="--bc-origin: top left; right: auto; width: 256px; padding: 1rem; border-radius: var(--bc-radius-outer);">
+                  <div class="pg-between" style="margin-bottom: 0.5rem;">
+                    <span style="font-size: 0.78rem; font-weight: 650;">Quick Refraction</span>
+                    <span style="font-size: 0.7rem; font-weight: 650; color: var(--bc-accent);">20px Blur</span>
+                  </div>
+                  <p class="pg-subcopy" style="margin-bottom: 0.75rem;">
+                    Popovers support live interactive controls while inflating from their anchor corner.
+                  </p>
+                  <div class="pg-between pg-divider" style="padding-top: 0.65rem;">
+                    <span style="font-size: 0.78rem; font-weight: 550;">Buoyant Mode</span>
+                    <button class="bc-switch-btn" id="popover-physics-sw" type="button" role="switch" aria-checked="false" aria-label="Toggle Buoyant Mode"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pg-divider" style="display: grid; gap: 0.65rem;">
+              <p class="pg-label">Directional Floating Tooltips</p>
+              <div class="pg-row">
+                <div class="bc-tip-wrap">
+                  <button class="bc-btn" type="button" style="padding: 0.35rem 0.72rem; font-size: 0.75rem;">Top</button>
+                  <span class="bc-tip" data-dir="top">Floats above</span>
+                </div>
+                <div class="bc-tip-wrap">
+                  <button class="bc-btn" type="button" style="padding: 0.35rem 0.72rem; font-size: 0.75rem;">Bottom</button>
+                  <span class="bc-tip" data-dir="bottom">Floats below</span>
+                </div>
+                <div class="bc-tip-wrap">
+                  <button class="bc-btn" type="button" style="padding: 0.35rem 0.72rem; font-size: 0.75rem;">Left</button>
+                  <span class="bc-tip" data-dir="left">Left lens</span>
+                </div>
+                <div class="bc-tip-wrap">
+                  <button class="bc-btn" type="button" style="padding: 0.35rem 0.72rem; font-size: 0.75rem;">Right</button>
+                  <span class="bc-tip" data-dir="right">Right lens</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — FORM CONTROLS & MICRO-PHYSICS -->
+      <section class="pg-section" id="sec-4">
+        <div class="pg-section__head">
+          <div>
+            <span class="pg-kicker">Section 04</span>
+            <h2 class="pg-section__title">Form Controls &amp; Micro-Physics</h2>
+          </div>
+          <p class="pg-section__note">Meniscus focus halos, stretching switches, velocity-tilted slider &amp; tag chips</p>
+        </div>
+
+        <div class="pg-grid pg-grid--3">
+          <article class="pg-panel bc-surface-inline">
+            <div class="pg-between">
+              <p class="pg-label">Meniscus Inputs</p>
+              <button class="bc-btn bc-btn--destructive" id="test-validation-btn" type="button" style="padding: 0.25rem 0.65rem; font-size: 0.7rem;">
+                Test Validation Error
+              </button>
+            </div>
+
+            <div class="bc-float-field">
+              <input class="bc-input bc-float-input" id="meniscus-input" type="text" placeholder=" " value="BubbleCore Optical" />
+              <label class="bc-float-label" for="meniscus-input">Workspace Name</label>
+              <button class="bc-input-clear" id="clear-input-btn" type="button" aria-label="Clear input">&times;</button>
+            </div>
+            <p class="pg-err-msg" id="validation-msg" hidden>Double-pulse validation halo &mdash; calm, legible, zero chaotic shaking.</p>
+
+            <div class="bc-float-field">
+              <textarea class="bc-input bc-float-input" id="meniscus-area" rows="3" placeholder=" "></textarea>
+              <label class="bc-float-label" for="meniscus-area">Design Notes</label>
+            </div>
+          </article>
+
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Switches, Checkboxes &amp; Radios</p>
+
+            <div style="display: grid; gap: 0.85rem;">
               <div class="pg-between">
                 <div>
-                  <p class="pg-label">Flagship Detaching Membrane Accordion</p>
-                  <p class="pg-subcopy">Active row inflates, detaches vertically, and illuminates its top specular rim.</p>
+                  <span style="display: block; font-size: 0.85rem; font-weight: 550;">Optical Specular Rims</span>
+                  <span class="pg-subcopy">Press &amp; hold thumb to feel stretch</span>
                 </div>
-                <button class="bc-btn pg-pill-toggle" id="acc-mode-btn" type="button" style="background-color: var(--bc-accent-subtle); color: var(--bc-accent); border-color: transparent; font-weight: 650;">
-                  Exclusive
-                </button>
+                <button class="bc-switch-btn" type="button" role="switch" aria-checked="true" aria-label="Optical Specular Rims"></button>
               </div>
-
-              <div class="bc-accordion-stack" id="accordion-stack">
-                <div class="bc-accordion" data-state="open">
-                  <button class="bc-accordion__trigger" type="button" aria-expanded="true">
-                    <span>Why does the active membrane detach?</span>
-                    <span class="bc-accordion__orb" aria-hidden="true"></span>
-                  </button>
-                  <div class="bc-accordion__panel">
-                    <div class="bc-accordion__inner">
-                      <div class="bc-accordion__content">
-                        Instead of a flat border expanding, opening a row increases its corner radius from <code>16px</code> to <code>24px</code>, adds <code>10px</code> of vertical breathing room, and shifts elevation—giving it the physical presence of an inflated optical lens.
-                      </div>
-                    </div>
-                  </div>
+              <div class="pg-between">
+                <div>
+                  <span style="display: block; font-size: 0.85rem; font-weight: 550;">Interruptible Springs</span>
+                  <span class="pg-subcopy">Redirect smoothly mid-flight</span>
                 </div>
-
-                <div class="bc-accordion" data-state="closed">
-                  <button class="bc-accordion__trigger" type="button" aria-expanded="false">
-                    <span>How is 60fps performance preserved?</span>
-                    <span class="bc-accordion__orb" aria-hidden="true"></span>
-                  </button>
-                  <div class="bc-accordion__panel">
-                    <div class="bc-accordion__inner">
-                      <div class="bc-accordion__content">
-                        Inline surfaces intentionally omit <code>backdrop-filter</code> and rely on crisp tinted fills with <code>1px</code> top specular highlights. Only elevated floating layers apply optical blur.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bc-accordion" data-state="closed">
-                  <button class="bc-accordion__trigger" type="button" aria-expanded="false">
-                    <span>Exclusive vs. Multi pressure transfer</span>
-                    <span class="bc-accordion__orb" aria-hidden="true"></span>
-                  </button>
-                  <div class="bc-accordion__panel">
-                    <div class="bc-accordion__inner">
-                      <div class="bc-accordion__content">
-                        In Exclusive mode, opening a sibling row smoothly deflates the active membrane back into the stack as the new chamber expands—try toggling the mode pill above to compare.
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <button class="bc-switch-btn" type="button" role="switch" aria-checked="true" aria-label="Interruptible Springs"></button>
               </div>
-            </article>
-
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-              <article class="pg-panel bc-surface-inline">
-                <p class="pg-label">Buoyant Optical Cards</p>
-                <p class="pg-subcopy">Move your pointer across any card to track its specular sheen.</p>
-                <div class="pg-mini-grid">
-                  <article class="bc-card pg-mini-card" data-toast-msg="Nested geometry: 24px outer / 16px mid|accent" style="cursor: pointer;">
-                    <div class="pg-mini-preview">24 / 16</div>
-                    <div>
-                      <h3 class="pg-mini-title">Nested Radii</h3>
-                      <p class="pg-mini-sub">Exact padding math</p>
-                    </div>
-                  </article>
-                  <article class="bc-card pg-mini-card" data-toast-msg="Specular edge: 1px top inset highlight|accent" style="cursor: pointer;">
-                    <div class="pg-mini-preview">1px Rim</div>
-                    <div>
-                      <h3 class="pg-mini-title">Specular Edge</h3>
-                      <p class="pg-mini-sub">Top inner light</p>
-                    </div>
-                  </article>
-                  <article class="bc-card pg-mini-card" data-toast-msg="GPU layered: zero inline blur|emerald" style="cursor: pointer;">
-                    <div class="pg-mini-preview">60fps</div>
-                    <div>
-                      <h3 class="pg-mini-title">GPU Layered</h3>
-                      <p class="pg-mini-sub">Zero scroll jank</p>
-                    </div>
-                  </article>
-                </div>
-              </article>
-
-              <article class="bc-card" style="padding: 1.25rem;">
-                <p class="pg-label">Concentric Geometry Spec</p>
-                <div class="bc-card__inner">
-                  <h3 class="bc-card__title"><code>r_outer = r_mid + pad</code></h3>
-                  <p class="bc-card__body" style="margin-top: 0.25rem;">
-                    Every nested panel honors concentric corner radii so inner surfaces never visually pinch outer borders.
-                  </p>
-                </div>
-              </article>
             </div>
-          </div>
-        </section>
 
-        <!-- Section 03: Forms & Floating Lenses -->
-        <section class="pg-section" id="sec-3">
-          <div class="pg-section__head">
-            <div>
-              <span class="pg-kicker">Section 03</span>
-              <h2 class="pg-section__title">Forms &amp; Floating Lenses</h2>
-            </div>
-            <p class="pg-section__note">Meniscus inputs, validation pulse, stretching switch &amp; blurred overlays</p>
-          </div>
-
-          <div class="pg-bento pg-bento--6-6">
-            <article class="pg-panel bc-surface-inline">
-              <p class="pg-label">Meniscus Form Controls</p>
-
-              <div class="pg-field">
-                <label class="pg-field-label" for="demo-input">Optical Surface Name</label>
-                <input class="bc-input" id="demo-input" type="text" placeholder="Type a bubble label..." />
-              </div>
-
-              <div class="pg-row" style="justify-content: space-between;">
-                <button class="bc-btn bc-btn--destructive" type="button" id="pulse-btn">Test Validation Pulse</button>
-                <span style="font-size: 0.78rem; color: var(--bc-fg-muted);" id="slider-readout">Tension: 64%</span>
-              </div>
-
-              <div class="pg-field">
-                <label class="pg-field-label" for="surface-select">Material Layer</label>
-                <select class="bc-select" id="surface-select">
-                  <option value="inline">Inline surface (zero blur)</option>
-                  <option value="float">Floating lens (blurred glass)</option>
-                  <option value="sheet">Meniscus sheet (leading morph)</option>
-                </select>
-              </div>
-
-              <div class="pg-between" style="padding-top: 0.25rem;">
-                <label class="bc-switch">
-                  <input class="bc-switch__input" type="checkbox" checked />
-                  <span>Stretching membrane switch</span>
+            <div class="pg-divider pg-check-grid">
+              <div style="display: grid; gap: 0.6rem;">
+                <span class="pg-label">Checkboxes</span>
+                <label class="bc-choice">
+                  <input class="bc-sr-only" type="checkbox" checked />
+                  <span class="bc-check-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path class="bc-check-path" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span>Tabular Nums</span>
+                </label>
+                <label class="bc-choice">
+                  <input class="bc-sr-only" type="checkbox" />
+                  <span class="bc-check-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path class="bc-check-path" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span>High Contrast</span>
                 </label>
               </div>
 
-              <input class="bc-slider" id="tension-slider" type="range" min="0" max="100" value="64" aria-label="Surface tension" />
-            </article>
-
-            <article class="pg-panel bc-surface-inline">
-              <p class="pg-label">Dialogs, Sheets &amp; Notifications</p>
-              <p class="pg-subcopy">Elevated surfaces where true <code>backdrop-filter</code> refracts the atmospheric mesh behind them.</p>
-
-              <div class="pg-launch-list">
-                <button class="bc-btn pg-launch-btn" type="button" id="open-modal">
-                  <span>
-                    <span class="pg-launch-btn__title">Buoyant Modal Dialog</span>
-                    <span class="pg-launch-btn__sub">Inflates from scale(0.94) with animated backdrop blur</span>
-                  </span>
-                  <span class="pg-launch-btn__cue">Open &rarr;</span>
-                </button>
-
-                <button class="bc-btn pg-launch-btn" type="button" id="open-drawer">
-                  <span>
-                    <span class="pg-launch-btn__title">Meniscus Side Drawer</span>
-                    <span class="pg-launch-btn__sub">Glides with --bc-ease-sheet, morphs 36px &rarr; 24px</span>
-                  </span>
-                  <span class="pg-launch-btn__cue">Open &rarr;</span>
-                </button>
-
-                <button class="bc-btn pg-launch-btn" type="button" id="show-toast">
-                  <span>
-                    <span class="pg-launch-btn__title">Floating Optical Toast</span>
-                    <span class="pg-launch-btn__sub">Cycles accent, emerald, amber &amp; crimson status dots</span>
-                  </span>
-                  <span class="pg-launch-btn__cue">Trigger &rarr;</span>
-                </button>
+              <div style="display: grid; gap: 0.6rem;">
+                <span class="pg-label">Radios</span>
+                <label class="bc-choice">
+                  <input class="bc-sr-only" type="radio" name="tier" checked />
+                  <span class="bc-radio-dot"><span class="bc-radio-core"></span></span>
+                  <span>Damped</span>
+                </label>
+                <label class="bc-choice">
+                  <input class="bc-sr-only" type="radio" name="tier" />
+                  <span class="bc-radio-dot"><span class="bc-radio-core"></span></span>
+                  <span>Buoyant</span>
+                </label>
               </div>
-            </article>
-          </div>
-        </section>
-      </main>
-    </div>
+            </div>
+          </article>
 
-    <!-- Floating Modal -->
+          <article class="pg-panel bc-surface-inline" style="justify-content: space-between;">
+            <div style="display: grid; gap: 0.6rem;">
+              <div class="pg-between">
+                <label class="pg-label" for="optical-slider">Optical Range Slider</label>
+                <span id="slider-readout" style="font-size: 0.78rem; font-weight: 650; color: var(--bc-accent);">68%</span>
+              </div>
+              <div class="bc-slider-wrap" id="slider-wrap" style="margin-top: 1.25rem;">
+                <div class="bc-slider-track">
+                  <div class="bc-slider-fill" id="slider-fill" style="width: 68%;"></div>
+                </div>
+                <div class="bc-slider-thumb" id="slider-thumb" style="left: 68%;"></div>
+                <div class="bc-slider-bubble bc-lens-float" id="slider-bubble" style="left: 68%;">68</div>
+                <input class="bc-slider-native" id="optical-slider" type="range" min="0" max="100" value="68" />
+              </div>
+              <p class="pg-subcopy">Drag quickly to see the floating value capsule tilt with velocity.</p>
+            </div>
+
+            <div class="pg-divider" style="display: grid; gap: 0.5rem;">
+              <label class="pg-label" for="tag-input">Inflating Tag Chips (Enter to Add)</label>
+              <div class="bc-chip-box">
+                <div id="tag-list" style="display: contents;">
+                  <span class="bc-chip bc-chip--accent">Liquid Glass <button class="bc-chip__rm" type="button" aria-label="Remove">&times;</button></span>
+                  <span class="bc-chip">Damped <button class="bc-chip__rm" type="button" aria-label="Remove">&times;</button></span>
+                </div>
+                <input class="bc-chip-input" id="tag-input" type="text" placeholder="Add chip..." />
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — FEEDBACK & SYSTEM STATES -->
+      <section class="pg-section" id="sec-5">
+        <div class="pg-section__head">
+          <div>
+            <span class="pg-kicker">Section 05</span>
+            <h2 class="pg-section__title">Feedback &amp; System States</h2>
+          </div>
+          <p class="pg-section__note">Optical glass toast queue, collapsing alerts, progress sheen &amp; calm skeleton</p>
+        </div>
+
+        <div class="pg-grid pg-grid--3">
+          <article class="pg-panel bc-surface-inline">
+            <p class="pg-label">Floating Optical Toast Stack</p>
+            <p class="pg-subcopy">Blurred glass toasts with hairline auto-dismiss progress and clean exit.</p>
+            <div class="pg-toast-grid">
+              <button class="bc-btn" type="button" data-toast="Optical sync complete|accent" style="font-size: 0.75rem; color: var(--bc-accent);">Info Toast</button>
+              <button class="bc-btn" type="button" data-toast="Tokens published to CDN|emerald" style="font-size: 0.75rem; color: var(--bc-status-emerald);">Success</button>
+              <button class="bc-btn" type="button" data-toast="High blur layer count|amber" style="font-size: 0.75rem; color: var(--bc-status-amber);">Warning</button>
+              <button class="bc-btn" type="button" data-toast="Network timeout occurred|crimson" style="font-size: 0.75rem; color: var(--bc-status-crimson);">Error</button>
+            </div>
+          </article>
+
+          <article class="pg-panel bc-surface-inline">
+            <div class="pg-between">
+              <p class="pg-label">Dismissible Alerts</p>
+              <button class="bc-btn bc-btn--ghost" id="restore-alerts-btn" type="button" style="padding: 0.2rem 0.55rem; font-size: 0.72rem; color: var(--bc-accent);">Restore Alerts</button>
+            </div>
+            <div style="display: grid; gap: 0.55rem;">
+              <div class="bc-alert-wrap" data-alert>
+                <div class="bc-alert-inner">
+                  <div class="bc-alert bc-alert--emerald">
+                    <span>System operational &mdash; 60fps verified.</span>
+                    <button class="bc-alert__close" type="button" aria-label="Dismiss">&times;</button>
+                  </div>
+                </div>
+              </div>
+              <div class="bc-alert-wrap" data-alert>
+                <div class="bc-alert-inner">
+                  <div class="bc-alert bc-alert--amber">
+                    <span>Press &#8984;K anywhere for Spotlight search.</span>
+                    <button class="bc-alert__close" type="button" aria-label="Dismiss">&times;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pg-panel bc-surface-inline">
+            <div style="display: grid; gap: 0.65rem;">
+              <div class="pg-between">
+                <p class="pg-label">Liquid Progress</p>
+                <span id="prog-text" style="font-size: 0.78rem; font-weight: 650; color: var(--bc-accent);">60%</span>
+              </div>
+              <div class="bc-progress">
+                <div class="bc-progress__fill" id="prog-fill" style="width: 60%;"></div>
+              </div>
+              <div class="pg-row">
+                <button class="bc-btn" id="prog-dec" type="button" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">-20%</button>
+                <button class="bc-btn" id="prog-inc" type="button" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">+20%</button>
+                <button class="bc-btn bc-btn--ghost" id="prog-reset" type="button" style="padding: 0.3rem 0.65rem; font-size: 0.72rem;">Reset</button>
+              </div>
+            </div>
+
+            <div class="pg-divider" style="display: grid; gap: 0.75rem;">
+              <div class="pg-between">
+                <p class="pg-label">Optical Skeleton</p>
+                <button class="bc-btn bc-btn--ghost" id="toggle-skel-btn" type="button" style="padding: 0.2rem 0.55rem; font-size: 0.72rem; color: var(--bc-accent);">Show Loaded</button>
+              </div>
+              <div class="pg-skel-row" id="skel-state">
+                <div class="bc-skeleton" style="width: 40px; height: 40px; flex-shrink: 0;"></div>
+                <div style="flex: 1; display: grid; gap: 0.45rem;">
+                  <div class="bc-skeleton" style="height: 12px; width: 75%;"></div>
+                  <div class="bc-skeleton" style="height: 10px; width: 50%;"></div>
+                </div>
+              </div>
+              <div class="pg-skel-row bc-tab-panel" id="loaded-state" hidden>
+                <div class="bc-avatar pg-av-blue" style="width: 40px; height: 40px; border: 0; flex-shrink: 0;">v0.1</div>
+                <div>
+                  <p style="margin: 0; font-size: 0.85rem; font-weight: 650;">Optical Engine Ready</p>
+                  <p class="pg-subcopy" style="margin: 0;">Hydrated smoothly with zero shift.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- OVERLAY 1: BUOYANT MODAL DIALOG -->
     <div class="bc-modal-backdrop" id="demo-modal" data-state="closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="bc-modal">
-        <h2 class="bc-modal__title" id="modal-title">Optical Glass Modal</h2>
+        <div class="pg-between" style="margin-bottom: 0.5rem;">
+          <div>
+            <h2 class="bc-modal__title" id="modal-title">Optical Glass Dialog</h2>
+            <p class="pg-subcopy" style="margin: 0;">Inflates cleanly from scale(0.94) over blurred backdrop</p>
+          </div>
+          <button class="bc-btn bc-btn--icon" style="width: 32px; height: 32px;" data-close="modal" type="button" aria-label="Close modal">&times;</button>
+        </div>
         <p class="bc-modal__body">
-          Smoothly transitions <code>backdrop-filter</code> over a semi-opaque fallback surface using concentric nested radii and the active physics curve.
+          Notice the crisp 1px top specular highlight, disciplined contrast, and smooth damped settle. Press Escape or click outside to dismiss.
         </p>
         <div class="bc-modal__actions">
-          <button class="bc-btn bc-btn--ghost" type="button" id="close-modal">Cancel</button>
-          <button class="bc-btn bc-btn--primary" type="button" id="confirm-modal">Done</button>
+          <button class="bc-btn bc-btn--ghost" data-close="modal" type="button">Cancel</button>
+          <button class="bc-btn bc-btn--primary" id="modal-confirm-btn" type="button">Confirm</button>
         </div>
       </div>
     </div>
 
-    <!-- Floating Meniscus Drawer -->
-    <aside class="bc-drawer" id="demo-drawer" data-state="closed" aria-label="Meniscus drawer">
-      <div class="bc-drawer__header">
-        <h2 class="bc-drawer__title">Meniscus Drawer</h2>
-        <button class="bc-btn bc-btn--subtle" type="button" id="close-drawer">Close</button>
-      </div>
-      <div class="bc-drawer__body">
-        <p>
-          Elevated sheet using the dedicated <code>--bc-ease-sheet</code> curve, morphing its leading edge radius from <code>36px</code> closed to <code>24px</code> open.
-        </p>
-        <p>
-          Toggle between <strong>Damped</strong> and <strong>Buoyant</strong> physics in the header bar or pause animations with <strong>Motion</strong>.
-        </p>
-      </div>
-    </aside>
+    <!-- OVERLAY 2: MENISCUS SIDE DRAWER -->
+    <div class="bc-drawer-backdrop" id="demo-drawer" data-state="closed" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <aside class="bc-drawer">
+        <div class="bc-drawer__body">
+          <div class="bc-drawer__header">
+            <h2 class="bc-drawer__title" id="drawer-title">Meniscus Sheet</h2>
+            <button class="bc-btn bc-btn--icon" style="width: 32px; height: 32px;" data-close="drawer" type="button" aria-label="Close sheet">&times;</button>
+          </div>
+          <p style="margin: 0;">
+            Slides in using <code>--bc-ease-sheet</code>, morphing its leading radius from <code>36px</code> to <code>24px</code> with live system controls.
+          </p>
+          <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Buoyant Physics</p>
+              <p class="pg-subcopy" style="margin: 0;">Compare spring overshoot</p>
+            </div>
+            <button class="bc-switch-btn" id="drawer-physics-sw" type="button" role="switch" aria-checked="false" aria-label="Toggle Buoyant Physics"></button>
+          </div>
+          <div class="bc-card__inner" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <p style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--bc-fg);">Reduced Motion</p>
+              <p class="pg-subcopy" style="margin: 0;">Instant accessible transitions</p>
+            </div>
+            <button class="bc-switch-btn" id="drawer-rm-sw" type="button" role="switch" aria-checked="false" aria-label="Toggle Reduced Motion"></button>
+          </div>
+        </div>
+        <button class="bc-btn bc-btn--primary" data-close="drawer" type="button" style="width: 100%;">Done</button>
+      </aside>
+    </div>
 
-    <!-- Floating Toast -->
-    <div class="bc-toast" id="demo-toast" data-state="closed" role="status" aria-live="polite">
-      <span class="bc-toast__dot" id="toast-dot" aria-hidden="true"></span>
-      <span id="toast-text">Surface tension tuned.</span>
+    <!-- OVERLAY 3: SPOTLIGHT COMMAND PALETTE (⌘K) -->
+    <div class="bc-cmd-backdrop" id="cmd-palette" data-state="closed" role="dialog" aria-modal="true" aria-label="Spotlight Command Palette">
+      <div class="bc-cmd">
+        <div class="bc-cmd__header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bc-accent)" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.3-4.3" />
+          </svg>
+          <input class="bc-cmd__input" id="cmd-input" type="text" placeholder="Type a command or search..." />
+          <span class="pg-kbd">ESC</span>
+        </div>
+        <div class="bc-cmd__list">
+          <div class="bc-hover-list" id="cmd-list">
+            <div class="bc-hover-pill" id="cmd-pill" style="border-radius: 12px;" aria-hidden="true"></div>
+            <button class="bc-cmd__row" data-cmd="theme" type="button"><span>Switch Light / Dark Theme</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Appearance</span></button>
+            <button class="bc-cmd__row" data-cmd="physics" type="button"><span>Toggle Damped / Buoyant Physics</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Motion</span></button>
+            <button class="bc-cmd__row" data-cmd="rm" type="button"><span>Toggle Reduced Motion</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">A11y</span></button>
+            <button class="bc-cmd__row" data-cmd="drawer" type="button"><span>Open Meniscus Side Drawer</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Overlay</span></button>
+            <button class="bc-cmd__row" data-cmd="toast" type="button"><span>Fire Success Optical Toast</span><span style="font-size: 0.72rem; color: var(--bc-fg-muted);">Feedback</span></button>
+          </div>
+          <p class="bc-cmd__empty" id="cmd-empty" hidden>No matching commands.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Floating Toast Stack -->
+    <div class="bc-toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <!-- Bottom-Right Floating Swarm Action Menu (5 Staggered Ascending Satellites) -->
+    <div class="bc-swarm">
+      <div class="bc-swarm__panel" id="swarm-panel" data-state="closed">
+        <button class="bc-swarm__item" data-swarm-act="modal" type="button" style="--bc-i: 4; --bc-sw-x: -14px;">
+          <span class="pg-dot" aria-hidden="true"></span>Open Modal
+        </button>
+        <button class="bc-swarm__item" data-swarm-act="drawer" type="button" style="--bc-i: 3; --bc-sw-x: 10px;">
+          <span class="pg-dot" aria-hidden="true"></span>Meniscus Sheet
+        </button>
+        <button class="bc-swarm__item" data-swarm-act="cmd" type="button" style="--bc-i: 2; --bc-sw-x: -10px;">
+          <span class="pg-dot" aria-hidden="true"></span>Spotlight &#8984;K
+        </button>
+        <button class="bc-swarm__item" data-swarm-act="theme" type="button" style="--bc-i: 1; --bc-sw-x: 8px;">
+          <span class="pg-dot" aria-hidden="true"></span>Toggle Theme
+        </button>
+        <button class="bc-swarm__item" data-swarm-act="toast" type="button" style="--bc-i: 0; --bc-sw-x: -6px;">
+          <span class="pg-dot pg-dot--emerald" aria-hidden="true"></span>Fire Toast
+        </button>
+      </div>
+      <button class="bc-btn bc-lens-float bc-swarm__btn" id="swarm-btn" type="button" aria-expanded="false" aria-controls="swarm-panel">
+        <svg class="bc-swarm__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Swarm</span>
+      </button>
     </div>
 
     <script>
-      const root = document.documentElement;
+      (() => {
+        const root = document.documentElement;
 
-      /* Theme segmented control */
-      const themeButtons = document.querySelectorAll("[data-theme-btn]");
-      themeButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          themeButtons.forEach((b) => b.setAttribute("data-state", "closed"));
-          btn.setAttribute("data-state", "active");
-          root.setAttribute("data-theme", btn.dataset.themeBtn);
-        });
-      });
-
-      /* Physics profile pill toggle */
-      const physicsToggle = document.getElementById("physics-toggle");
-      const physicsLabel = document.getElementById("physics-label");
-      const physicsDot = document.getElementById("physics-dot");
-      physicsToggle.addEventListener("click", () => {
-        const next = root.getAttribute("data-physics") === "damped" ? "buoyant" : "damped";
-        root.setAttribute("data-physics", next);
-        physicsLabel.textContent = next === "damped" ? "Damped" : "Buoyant";
-        physicsDot.className = next === "damped" ? "pg-dot" : "pg-dot pg-dot--amber";
-        showToast(next === "damped" ? "Physics: Critically damped" : "Physics: Buoyant overshoot", next === "damped" ? "accent" : "amber");
-      });
-
-      /* Reduced motion pill toggle */
-      const motionToggle = document.getElementById("motion-toggle");
-      const motionDot = document.getElementById("motion-dot");
-      const motionLabel = document.getElementById("motion-label");
-      motionToggle.addEventListener("click", () => {
-        const active = root.getAttribute("data-reduced-motion") === "true";
-        const next = !active;
-        root.setAttribute("data-reduced-motion", String(next));
-        motionToggle.setAttribute("aria-pressed", String(next));
-        motionDot.className = next ? "pg-dot pg-dot--amber" : "pg-dot pg-dot--emerald";
-        motionLabel.textContent = next ? "Reduced" : "Motion";
-      });
-
-      /* Slider readout */
-      document.getElementById("tension-slider").addEventListener("input", (e) => {
-        document.getElementById("slider-readout").textContent = `Tension: ${e.target.value}%`;
-      });
-
-      /* Cursor-tracked specular sheen on .bc-card */
-      document.querySelectorAll(".bc-card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--bc-mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--bc-my", `${e.clientY - rect.top}px`);
-        });
-      });
-
-      /* Async loading spinner button */
-      const asyncBtn = document.getElementById("async-btn");
-      const asyncSpinner = document.getElementById("async-spinner");
-      const asyncLabel = document.getElementById("async-label");
-      asyncBtn.addEventListener("click", () => {
-        if (asyncBtn.disabled) return;
-        asyncBtn.disabled = true;
-        asyncSpinner.hidden = false;
-        asyncLabel.textContent = "Calibrating...";
-        setTimeout(() => {
-          asyncBtn.disabled = false;
-          asyncSpinner.hidden = true;
-          asyncLabel.textContent = "Run Async (1.2s)";
-          showToast("Optical calibration complete", "emerald");
-        }, 1200);
-      });
-
-      /* Disciplined crimson double-pulse validation error */
-      const demoInput = document.getElementById("demo-input");
-      document.getElementById("pulse-btn").addEventListener("click", () => {
-        demoInput.removeAttribute("data-invalid");
-        void demoInput.offsetWidth;
-        demoInput.setAttribute("data-invalid", "true");
-        demoInput.focus();
-      });
-
-      /* Gliding segmented control & tabs */
-      const glideTrack = document.getElementById("glide-tabs");
-      const glidePill = document.getElementById("glide-pill");
-      const glideButtons = glideTrack.querySelectorAll(".bc-segmented__item");
-      const glidePanel = document.getElementById("glide-panel");
-      const tabContent = [
-        {
-          title: "Floating-Only Optical Blur",
-          body: "True <code>backdrop-filter: blur()</code> is reserved strictly for elevated floating layers so inline scrolling remains locked at 60fps."
-        },
-        {
-          title: "Concentric Nested Geometry",
-          body: "Outer containers calculate <code>r_outer = r_mid + pad</code> (<code>24px = 16px + 8px</code>) so inner corners always echo outer curves cleanly."
-        },
-        {
-          title: "Dual Spring Curves",
-          body: "Switch between critically damped glass (<code>0.22, 1, 0.36, 1</code>) and expressive buoyant overshoot (<code>0.34, 1.42, 0.64, 1</code>) live."
+        /* 1. Theme */
+        const themeBtns = Array.from(document.querySelectorAll("[data-theme-btn]"));
+        function setTheme(mode) {
+          root.setAttribute("data-theme", mode);
+          themeBtns.forEach((b) => b.setAttribute("data-state", b.dataset.themeBtn === mode ? "active" : "closed"));
         }
-      ];
+        themeBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeBtn)));
+        function cycleLightDark() {
+          const isDark = root.getAttribute("data-theme") === "dark" ||
+            (root.getAttribute("data-theme") === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          const next = isDark ? "light" : "dark";
+          setTheme(next);
+          showToast(`Theme switched to ${next === "dark" ? "Dark Obsidian" : "Light Pearl"}`, "accent");
+        }
 
-      function moveGlidePill(activeBtn) {
-        glidePill.style.width = `${activeBtn.offsetWidth}px`;
-        glidePill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
-      }
+        /* 2. Physics & Reduced Motion */
+        const physicsLabel = document.getElementById("physics-label");
+        const physicsDot = document.getElementById("physics-dot");
+        const popPhysicsSw = document.getElementById("popover-physics-sw");
+        const drawerPhysicsSw = document.getElementById("drawer-physics-sw");
+        function togglePhysics() {
+          const next = root.getAttribute("data-physics") === "buoyant" ? "damped" : "buoyant";
+          const isBuoyant = next === "buoyant";
+          root.setAttribute("data-physics", next);
+          physicsLabel.textContent = isBuoyant ? "Buoyant" : "Damped";
+          physicsDot.className = isBuoyant ? "pg-dot pg-dot--amber" : "pg-dot";
+          popPhysicsSw.setAttribute("aria-checked", String(isBuoyant));
+          drawerPhysicsSw.setAttribute("aria-checked", String(isBuoyant));
+          showToast(`Physics profile: ${isBuoyant ? "Buoyant" : "Damped (Apple)"}`, isBuoyant ? "amber" : "accent");
+        }
+        document.getElementById("physics-toggle").addEventListener("click", togglePhysics);
+        popPhysicsSw.addEventListener("click", togglePhysics);
+        drawerPhysicsSw.addEventListener("click", togglePhysics);
 
-      glideButtons.forEach((btn, idx) => {
-        btn.addEventListener("click", () => {
-          glideButtons.forEach((b) => {
-            b.setAttribute("data-state", "closed");
-            b.setAttribute("aria-selected", "false");
+        const motionBtn = document.getElementById("motion-toggle");
+        const motionDot = document.getElementById("motion-dot");
+        const motionLabel = document.getElementById("motion-label");
+        const drawerRmSw = document.getElementById("drawer-rm-sw");
+        function setReducedMotion(val) {
+          root.setAttribute("data-reduced-motion", String(val));
+          motionBtn.setAttribute("aria-pressed", String(val));
+          drawerRmSw.setAttribute("aria-checked", String(val));
+          motionDot.className = val ? "pg-dot pg-dot--amber" : "pg-dot pg-dot--emerald";
+          motionLabel.textContent = val ? "Reduced" : "Motion";
+        }
+        const toggleRM = () => setReducedMotion(root.getAttribute("data-reduced-motion") !== "true");
+        motionBtn.addEventListener("click", toggleRM);
+        drawerRmSw.addEventListener("click", toggleRM);
+
+        /* 3. Toast Queue Stack */
+        const toastStack = document.getElementById("toast-stack");
+        function showToast(msg, tone = "accent") {
+          const t = document.createElement("div");
+          const dotMod = tone === "accent" ? "" : ` bc-toast__dot--${tone}`;
+          const progMod = tone === "accent" ? "" : ` bc-toast__progress--${tone}`;
+          t.className = "bc-toast bc-toast--queue";
+          t.innerHTML = `
+            <span style="display:flex;align-items:center;gap:0.55rem;">
+              <span class="bc-toast__dot${dotMod}" aria-hidden="true"></span>
+              <span>${msg}</span>
+            </span>
+            <button class="bc-toast__close" type="button" aria-label="Dismiss">&times;</button>
+            <span class="bc-toast__progress${progMod}" aria-hidden="true"></span>
+          `;
+          const dismiss = () => {
+            if (t.classList.contains("bc-toast--leaving")) return;
+            t.classList.add("bc-toast--leaving");
+            setTimeout(() => t.remove(), 210);
+          };
+          t.querySelector("button").addEventListener("click", dismiss);
+          toastStack.appendChild(t);
+          if (toastStack.children.length > 4) toastStack.firstElementChild.remove();
+          setTimeout(dismiss, 3600);
+        }
+
+        /* 4. Gliding Pills: Header Nav, Segmented Control, Pagination */
+        function movePill(pill, target) {
+          if (!pill || !target) return;
+          pill.style.width = `${target.offsetWidth}px`;
+          pill.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+        }
+
+        const navLinks = Array.from(document.querySelectorAll("#header-nav .pg-nav__link"));
+        const navPill = document.getElementById("header-nav-pill");
+        let activeNav = navLinks[0];
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            activeNav = link;
+            navLinks.forEach((l) => l.setAttribute("data-state", l === link ? "active" : "closed"));
+            movePill(navPill, link);
           });
-          btn.setAttribute("data-state", "active");
-          btn.setAttribute("aria-selected", "true");
-          moveGlidePill(btn);
-          glidePanel.style.animation = "none";
-          void glidePanel.offsetWidth;
-          glidePanel.style.animation = "";
-          glidePanel.innerHTML = `<strong>${tabContent[idx].title}</strong>${tabContent[idx].body}`;
         });
-      });
 
-      window.addEventListener("resize", () => {
-        const current = glideTrack.querySelector('[data-state="active"]');
-        if (current) moveGlidePill(current);
-      });
-      requestAnimationFrame(() => moveGlidePill(glideButtons[0]));
-
-      /* Detaching Membrane Accordion (Exclusive vs Multi) */
-      let accMode = "exclusive";
-      const accModeBtn = document.getElementById("acc-mode-btn");
-      accModeBtn.addEventListener("click", () => {
-        accMode = accMode === "exclusive" ? "multi" : "exclusive";
-        accModeBtn.textContent = accMode === "exclusive" ? "Exclusive" : "Multi";
-      });
-
-      const accordions = document.querySelectorAll("#accordion-stack .bc-accordion");
-      accordions.forEach((acc) => {
-        const trigger = acc.querySelector(".bc-accordion__trigger");
-        trigger.addEventListener("click", () => {
-          const isOpen = acc.getAttribute("data-state") === "open";
-          if (!isOpen && accMode === "exclusive") {
-            accordions.forEach((other) => {
-              other.setAttribute("data-state", "closed");
-              other.querySelector(".bc-accordion__trigger").setAttribute("aria-expanded", "false");
-            });
-          }
-          acc.setAttribute("data-state", isOpen ? "closed" : "open");
-          trigger.setAttribute("aria-expanded", String(!isOpen));
-        });
-      });
-
-      /* Floating modal & drawer */
-      const modal = document.getElementById("demo-modal");
-      const openModal = () => modal.setAttribute("data-state", "open");
-      const closeModal = () => modal.setAttribute("data-state", "closed");
-      document.getElementById("hero-modal").addEventListener("click", openModal);
-      document.getElementById("open-modal").addEventListener("click", openModal);
-      document.getElementById("close-modal").addEventListener("click", closeModal);
-      document.getElementById("confirm-modal").addEventListener("click", closeModal);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModal();
-      });
-
-      const drawer = document.getElementById("demo-drawer");
-      const openDrawer = () => drawer.setAttribute("data-state", "open");
-      const closeDrawer = () => drawer.setAttribute("data-state", "closed");
-      document.getElementById("hero-drawer").addEventListener("click", openDrawer);
-      document.getElementById("open-drawer").addEventListener("click", openDrawer);
-      document.getElementById("close-drawer").addEventListener("click", closeDrawer);
-
-      /* Toast notifications */
-      const toast = document.getElementById("demo-toast");
-      const toastDot = document.getElementById("toast-dot");
-      const toastText = document.getElementById("toast-text");
-      const toastCycle = [
-        ["Surface tension tuned.", "accent"],
-        ["Optical layer synced.", "emerald"],
-        ["Buoyancy profile active.", "amber"],
-        ["Validation pulse triggered.", "crimson"]
-      ];
-      let toastIndex = 0;
-      let toastTimer;
-
-      function showToast(msg, tone = "accent") {
-        clearTimeout(toastTimer);
-        toastDot.className = tone === "accent" ? "bc-toast__dot" : `bc-toast__dot bc-toast__dot--${tone}`;
-        toastText.textContent = msg;
-        toast.setAttribute("data-state", "open");
-        toastTimer = setTimeout(() => toast.setAttribute("data-state", "closed"), 2600);
-      }
-
-      document.getElementById("hero-toast").addEventListener("click", () => {
-        const [msg, tone] = toastCycle[toastIndex % toastCycle.length];
-        toastIndex += 1;
-        showToast(msg, tone);
-      });
-      document.getElementById("show-toast").addEventListener("click", () => {
-        const [msg, tone] = toastCycle[toastIndex % toastCycle.length];
-        toastIndex += 1;
-        showToast(msg, tone);
-      });
-
-      document.querySelectorAll("[data-toast-msg]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const [msg, tone] = el.dataset.toastMsg.split("|");
-          showToast(msg, tone);
-        });
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeModal();
-          closeDrawer();
+        const segBtns = Array.from(document.querySelectorAll("#seg-track .bc-segmented__item"));
+        const segPill = document.getElementById("seg-pill");
+        const segPanel = document.getElementById("seg-panel");
+        const segCopy = [
+          "<strong>Optical Materials:</strong> Floating lenses use <code>blur(20px) saturate(180%)</code> while inline cards stay crisp and GPU-light.",
+          "<strong>Nested Geometry:</strong> Strict <code>24px &rarr; 16px &rarr; 10px</code> corner math eliminates awkward pinched corners.",
+          "<strong>Damped Springs:</strong> Fast launch, zero chaotic wobble—toggle the header Physics switch to compare with Buoyant mode."
+        ];
+        let activeSeg = segBtns[0];
+        function activateSeg(btn, idx) {
+          activeSeg = btn;
+          segBtns.forEach((b) => {
+            b.setAttribute("data-state", b === btn ? "active" : "closed");
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+          movePill(segPill, btn);
+          segPanel.style.animation = "none";
+          void segPanel.offsetWidth;
+          segPanel.style.animation = "";
+          segPanel.innerHTML = segCopy[idx];
         }
-      });
+        segBtns.forEach((b, i) => b.addEventListener("click", () => activateSeg(b, i)));
+
+        const pageBtns = Array.from(document.querySelectorAll("#page-track .bc-pagination__btn"));
+        const pagePill = document.getElementById("page-pill");
+        const pageStatus = document.getElementById("page-status");
+        let currentPage = 1;
+        function setPage(num) {
+          currentPage = Math.max(1, Math.min(pageBtns.length, num));
+          const btn = pageBtns[currentPage - 1];
+          pageBtns.forEach((b) => b.setAttribute("data-state", b === btn ? "active" : "closed"));
+          movePill(pagePill, btn);
+          pageStatus.textContent = `Showing page ${currentPage} of ${pageBtns.length}`;
+        }
+        pageBtns.forEach((b) => b.addEventListener("click", () => setPage(Number(b.dataset.page))));
+        document.getElementById("page-prev").addEventListener("click", () => setPage(currentPage - 1));
+        document.getElementById("page-next").addEventListener("click", () => setPage(currentPage + 1));
+
+        const syncPills = () => {
+          movePill(navPill, activeNav);
+          movePill(segPill, activeSeg);
+          setPage(currentPage);
+        };
+        window.addEventListener("resize", syncPills);
+        requestAnimationFrame(syncPills);
+
+        /* 5. Async Button & Liquid Stepper */
+        const asyncBtn = document.getElementById("async-btn");
+        const asyncSpinner = document.getElementById("async-spinner");
+        const asyncLabel = document.getElementById("async-label");
+        asyncBtn.addEventListener("click", () => {
+          if (asyncBtn.disabled) return;
+          asyncBtn.disabled = true;
+          asyncSpinner.hidden = false;
+          asyncLabel.textContent = "Calibrating...";
+          setTimeout(() => {
+            asyncBtn.disabled = false;
+            asyncSpinner.hidden = true;
+            asyncLabel.textContent = "Run Async (1.6s)";
+            showToast("Optical calibration succeeded", "emerald");
+          }, 1600);
+        });
+
+        const stepNodes = Array.from(document.querySelectorAll(".bc-step-node"));
+        const stepFill = document.getElementById("step-fill");
+        const stepCaption = document.getElementById("step-caption");
+        const stepTitles = [
+          "Token & Radius Architecture",
+          "Optical Material Calibration",
+          "Spring Physics Verification",
+          "Production Release"
+        ];
+        let stepIdx = 1;
+        function renderStepper(next) {
+          stepIdx = Math.max(0, Math.min(stepNodes.length - 1, next));
+          stepFill.style.width = `${(stepIdx / (stepNodes.length - 1)) * 100}%`;
+          stepCaption.textContent = `Step ${stepIdx + 1} of ${stepNodes.length} \u2014 ${stepTitles[stepIdx]}`;
+          stepNodes.forEach((n, i) => {
+            const state = i === stepIdx ? "active" : i < stepIdx ? "done" : "idle";
+            n.setAttribute("data-state", state);
+            n.textContent = i < stepIdx ? "\u2713" : String(i + 1);
+          });
+        }
+        stepNodes.forEach((n, i) => n.addEventListener("click", () => renderStepper(i)));
+        document.getElementById("step-back").addEventListener("click", () => renderStepper(stepIdx - 1));
+        document.getElementById("step-next").addEventListener("click", () => renderStepper(stepIdx + 1));
+
+        /* 6. Detaching Accordion & Capsule Table */
+        const accItems = Array.from(document.querySelectorAll("#accordion-stack .bc-accordion"));
+        const accModeBtn = document.getElementById("acc-mode-btn");
+        let accExclusive = true;
+        accModeBtn.addEventListener("click", () => {
+          accExclusive = !accExclusive;
+          accModeBtn.textContent = accExclusive ? "Exclusive" : "Multi";
+        });
+        accItems.forEach((item) => {
+          const trigger = item.querySelector(".bc-accordion__trigger");
+          trigger.addEventListener("click", () => {
+            const isOpen = item.getAttribute("data-state") === "open";
+            if (!isOpen && accExclusive) {
+              accItems.forEach((o) => {
+                o.setAttribute("data-state", "closed");
+                o.querySelector(".bc-accordion__trigger").setAttribute("aria-expanded", "false");
+              });
+            }
+            item.setAttribute("data-state", isOpen ? "closed" : "open");
+            trigger.setAttribute("aria-expanded", String(!isOpen));
+          });
+        });
+
+        const tableData = [
+          { name: "Detaching Accordion", layer: "Inline Specular", status: "Stable", latency: 0.4 },
+          { name: "Spotlight Palette", layer: "Floating Glass", status: "Stable", latency: 0.8 },
+          { name: "Meniscus Drawer", layer: "Floating Glass", status: "Stable", latency: 0.6 },
+          { name: "Swarm Action Menu", layer: "Floating Glass", status: "Beta", latency: 0.9 }
+        ];
+        let sortKey = "name";
+        let sortAsc = true;
+        const tbody = document.getElementById("capsule-tbody");
+        const sortIndicator = document.getElementById("sort-indicator");
+        function renderTable() {
+          const sorted = [...tableData].sort((a, b) => {
+            const av = a[sortKey];
+            const bv = b[sortKey];
+            if (typeof av === "number") return sortAsc ? av - bv : bv - av;
+            return sortAsc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+          });
+          tbody.innerHTML = sorted.map((r) => {
+            const cls = r.status === "Stable" ? "bc-badge bc-badge--emerald" : "bc-badge bc-badge--amber";
+            return `
+              <tr class="bc-row">
+                <td>${r.name}</td>
+                <td style="color:var(--bc-fg-muted);">${r.layer}</td>
+                <td><span class="${cls}">${r.status}</span></td>
+                <td style="text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78rem;color:var(--bc-fg-muted);">${r.latency.toFixed(1)} ms</td>
+              </tr>
+            `;
+          }).join("");
+          sortIndicator.textContent = `Sorted by: ${sortKey[0].toUpperCase() + sortKey.slice(1)} (${sortAsc ? "ASC" : "DESC"})`;
+        }
+        document.querySelectorAll(".bc-table__sort").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (sortKey === b.dataset.sort) sortAsc = !sortAsc;
+            else { sortKey = b.dataset.sort; sortAsc = true; }
+            renderTable();
+          });
+        });
+        renderTable();
+
+        document.querySelectorAll(".bc-card").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--bc-mx", `${e.clientX - rect.left}px`);
+            card.style.setProperty("--bc-my", `${e.clientY - rect.top}px`);
+          });
+        });
+
+        /* 7. Overlays: Modal, Drawer, Spotlight (⌘K), Popovers, Swarm */
+        const modal = document.getElementById("demo-modal");
+        const drawer = document.getElementById("demo-drawer");
+        const cmdPalette = document.getElementById("cmd-palette");
+        const cmdInput = document.getElementById("cmd-input");
+        const cmdRows = Array.from(document.querySelectorAll(".bc-cmd__row"));
+        const cmdPill = document.getElementById("cmd-pill");
+        const cmdEmpty = document.getElementById("cmd-empty");
+        const swarmPanel = document.getElementById("swarm-panel");
+        const swarmBtn = document.getElementById("swarm-btn");
+
+        const setOverlay = (el, open) => el.setAttribute("data-state", open ? "open" : "closed");
+        function toggleSwarm(force) {
+          const open = typeof force === "boolean" ? force : swarmPanel.getAttribute("data-state") !== "open";
+          swarmPanel.setAttribute("data-state", open ? "open" : "closed");
+          swarmBtn.setAttribute("aria-expanded", String(open));
+        }
+
+        let cmdIndex = 0;
+        const visibleCmdRows = () => cmdRows.filter((r) => !r.hidden);
+        function highlightCmd(idx) {
+          const vis = visibleCmdRows();
+          if (!vis.length) { cmdPill.style.opacity = "0"; return; }
+          cmdIndex = (idx + vis.length) % vis.length;
+          const row = vis[cmdIndex];
+          cmdPill.style.opacity = "1";
+          cmdPill.style.height = `${row.offsetHeight}px`;
+          cmdPill.style.transform = `translate3d(0, ${row.offsetTop}px, 0)`;
+        }
+        function filterCmds(q) {
+          const term = q.trim().toLowerCase();
+          let count = 0;
+          cmdRows.forEach((r) => {
+            const match = r.textContent.toLowerCase().includes(term);
+            r.hidden = !match;
+            if (match) count += 1;
+          });
+          cmdEmpty.hidden = count > 0;
+          requestAnimationFrame(() => highlightCmd(0));
+        }
+        function executeCmd(cmd) {
+          setOverlay(cmdPalette, false);
+          if (cmd === "theme") cycleLightDark();
+          if (cmd === "physics") togglePhysics();
+          if (cmd === "rm") toggleRM();
+          if (cmd === "drawer") setOverlay(drawer, true);
+          if (cmd === "toast") showToast("Executed from Spotlight \u2318K", "emerald");
+        }
+        function openCmd() {
+          setOverlay(cmdPalette, true);
+          cmdInput.value = "";
+          filterCmds("");
+          setTimeout(() => cmdInput.focus(), 40);
+        }
+
+        cmdInput.addEventListener("input", (e) => filterCmds(e.target.value));
+        cmdRows.forEach((row) => {
+          row.addEventListener("pointerenter", () => {
+            const i = visibleCmdRows().indexOf(row);
+            if (i >= 0) highlightCmd(i);
+          });
+          row.addEventListener("click", () => executeCmd(row.dataset.cmd));
+        });
+
+        document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
+        swarmBtn.addEventListener("click", () => toggleSwarm());
+
+        document.querySelectorAll("[data-open]").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (b.dataset.open === "modal") setOverlay(modal, true);
+            if (b.dataset.open === "drawer") setOverlay(drawer, true);
+            if (b.dataset.open === "cmd") openCmd();
+          });
+        });
+
+        document.querySelectorAll("[data-swarm-act]").forEach((b) => {
+          b.addEventListener("click", () => {
+            toggleSwarm(false);
+            const act = b.dataset.swarmAct;
+            if (act === "modal") setOverlay(modal, true);
+            if (act === "drawer") setOverlay(drawer, true);
+            if (act === "cmd") openCmd();
+            if (act === "theme") cycleLightDark();
+            if (act === "toast") showToast("Fired from Swarm Action Menu", "emerald");
+          });
+        });
+
+        document.querySelectorAll('[data-close="modal"]').forEach((b) => b.addEventListener("click", () => setOverlay(modal, false)));
+        document.querySelectorAll('[data-close="drawer"]').forEach((b) => b.addEventListener("click", () => setOverlay(drawer, false)));
+        modal.addEventListener("click", (e) => { if (e.target === modal) setOverlay(modal, false); });
+        drawer.addEventListener("click", (e) => { if (e.target === drawer) setOverlay(drawer, false); });
+        cmdPalette.addEventListener("click", (e) => { if (e.target === cmdPalette) setOverlay(cmdPalette, false); });
+        document.getElementById("modal-confirm-btn").addEventListener("click", () => {
+          setOverlay(modal, false);
+          showToast("Dialog action confirmed", "emerald");
+        });
+
+        const popoverRoots = Array.from(document.querySelectorAll("[data-popover-root]"));
+        function closeAllPopovers(except = null) {
+          popoverRoots.forEach((pr) => {
+            if (pr === except) return;
+            const panel = pr.querySelector("[data-popover-panel]");
+            if (panel) panel.setAttribute("data-state", "closed");
+          });
+        }
+        popoverRoots.forEach((pr) => {
+          const trigger = pr.querySelector("[data-popover-trigger]");
+          const panel = pr.querySelector("[data-popover-panel]");
+          trigger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const open = panel.getAttribute("data-state") !== "open";
+            closeAllPopovers(pr);
+            panel.setAttribute("data-state", open ? "open" : "closed");
+          });
+        });
+
+        document.querySelectorAll("[data-hover-list]").forEach((list) => {
+          const pill = list.querySelector("[data-hover-pill]");
+          if (!pill) return;
+          list.addEventListener("pointerover", (e) => {
+            const row = e.target.closest(".bc-hover-row");
+            if (!row || !list.contains(row)) return;
+            pill.style.opacity = "1";
+            pill.style.height = `${row.offsetHeight}px`;
+            pill.style.transform = `translate3d(0, ${row.offsetTop}px, 0)`;
+          });
+          list.addEventListener("pointerleave", () => { pill.style.opacity = "0"; });
+        });
+
+        const selectVal = document.getElementById("liquid-select-val");
+        const selectOpts = Array.from(document.querySelectorAll(".select-opt"));
+        selectOpts.forEach((opt) => {
+          opt.addEventListener("click", () => {
+            selectVal.textContent = opt.dataset.val;
+            selectOpts.forEach((o) => { o.querySelector(".opt-check").style.opacity = o === opt ? "1" : "0"; });
+            closeAllPopovers();
+            showToast(`Density: ${opt.dataset.val}`, "accent");
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          const msgAttr = e.target.closest("[data-toast]")?.getAttribute("data-toast");
+          if (msgAttr) {
+            const [m, tone] = msgAttr.split("|");
+            showToast(m, tone || "accent");
+            closeAllPopovers();
+            return;
+          }
+          if (!e.target.closest("[data-popover-root]")) closeAllPopovers();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            cmdPalette.getAttribute("data-state") === "open" ? setOverlay(cmdPalette, false) : openCmd();
+            return;
+          }
+          if (cmdPalette.getAttribute("data-state") === "open") {
+            if (e.key === "ArrowDown") { e.preventDefault(); highlightCmd(cmdIndex + 1); return; }
+            if (e.key === "ArrowUp") { e.preventDefault(); highlightCmd(cmdIndex - 1); return; }
+            if (e.key === "Enter") {
+              const vis = visibleCmdRows();
+              if (vis[cmdIndex]) { e.preventDefault(); executeCmd(vis[cmdIndex].dataset.cmd); }
+              return;
+            }
+          }
+          if (e.key === "Escape") {
+            setOverlay(modal, false);
+            setOverlay(drawer, false);
+            setOverlay(cmdPalette, false);
+            toggleSwarm(false);
+            closeAllPopovers();
+          }
+        });
+
+        /* 8. Forms: Clear, Validation Pulse, Switches, Velocity Slider, Tag Chips */
+        const mInput = document.getElementById("meniscus-input");
+        const valMsg = document.getElementById("validation-msg");
+        document.getElementById("clear-input-btn").addEventListener("click", () => {
+          mInput.value = "";
+          mInput.focus();
+        });
+        document.getElementById("test-validation-btn").addEventListener("click", () => {
+          mInput.removeAttribute("data-invalid");
+          void mInput.offsetWidth;
+          mInput.setAttribute("data-invalid", "true");
+          valMsg.hidden = false;
+          mInput.focus();
+        });
+        mInput.addEventListener("input", () => {
+          mInput.removeAttribute("data-invalid");
+          valMsg.hidden = true;
+        });
+
+        document.querySelectorAll(".bc-switch-btn").forEach((sw) => {
+          if (["popover-physics-sw", "drawer-physics-sw", "drawer-rm-sw"].includes(sw.id)) return;
+          sw.addEventListener("click", () => {
+            sw.setAttribute("aria-checked", String(sw.getAttribute("aria-checked") !== "true"));
+          });
+        });
+
+        const optSlider = document.getElementById("optical-slider");
+        const sWrap = document.getElementById("slider-wrap");
+        const sFill = document.getElementById("slider-fill");
+        const sThumb = document.getElementById("slider-thumb");
+        const sBubble = document.getElementById("slider-bubble");
+        const sReadout = document.getElementById("slider-readout");
+        let lastVal = Number(optSlider.value);
+        let tiltTimer;
+        optSlider.addEventListener("input", () => {
+          const val = Number(optSlider.value);
+          const tilt = Math.max(-14, Math.min(14, (val - lastVal) * 2.2));
+          lastVal = val;
+          sFill.style.width = `${val}%`;
+          sThumb.style.left = `${val}%`;
+          sBubble.style.left = `${val}%`;
+          sBubble.textContent = String(val);
+          sReadout.textContent = `${val}%`;
+          sBubble.style.transform = `translateX(-50%) rotate(${tilt}deg) scale(1.06)`;
+          clearTimeout(tiltTimer);
+          tiltTimer = setTimeout(() => {
+            sBubble.style.transform = "translateX(-50%) rotate(0deg) scale(1)";
+          }, 120);
+        });
+        optSlider.addEventListener("pointerdown", () => sWrap.setAttribute("data-dragging", "true"));
+        window.addEventListener("pointerup", () => sWrap.removeAttribute("data-dragging"));
+
+        const tagList = document.getElementById("tag-list");
+        const tagInput = document.getElementById("tag-input");
+        tagInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && tagInput.value.trim()) {
+            e.preventDefault();
+            const safe = tagInput.value.trim().slice(0, 22).replace(/</g, "&lt;");
+            const chip = document.createElement("span");
+            chip.className = "bc-chip bc-chip--accent";
+            chip.innerHTML = `${safe} <button class="bc-chip__rm" type="button" aria-label="Remove">&times;</button>`;
+            tagList.appendChild(chip);
+            tagInput.value = "";
+          }
+        });
+        tagList.addEventListener("click", (e) => {
+          if (!e.target.classList.contains("bc-chip__rm")) return;
+          const chip = e.target.closest(".bc-chip");
+          chip.classList.add("bc-chip--popping");
+          setTimeout(() => chip.remove(), 190);
+        });
+
+        /* 9. Feedback: Collapsing Alerts, Progress, Skeleton */
+        const alerts = Array.from(document.querySelectorAll("[data-alert]"));
+        alerts.forEach((a) => a.querySelector(".bc-alert__close").addEventListener("click", () => a.setAttribute("data-state", "dismissed")));
+        document.getElementById("restore-alerts-btn").addEventListener("click", () => alerts.forEach((a) => a.setAttribute("data-state", "open")));
+
+        let prog = 60;
+        const progFill = document.getElementById("prog-fill");
+        const progText = document.getElementById("prog-text");
+        const setProg = (v) => {
+          prog = Math.max(0, Math.min(100, v));
+          progFill.style.width = `${prog}%`;
+          progText.textContent = `${prog}%`;
+        };
+        document.getElementById("prog-dec").addEventListener("click", () => setProg(prog - 20));
+        document.getElementById("prog-inc").addEventListener("click", () => setProg(prog + 20));
+        document.getElementById("prog-reset").addEventListener("click", () => setProg(60));
+
+        const toggleSkelBtn = document.getElementById("toggle-skel-btn");
+        const skelState = document.getElementById("skel-state");
+        const loadedState = document.getElementById("loaded-state");
+        let isLoaded = false;
+        toggleSkelBtn.addEventListener("click", () => {
+          isLoaded = !isLoaded;
+          skelState.hidden = isLoaded;
+          loadedState.hidden = !isLoaded;
+          toggleSkelBtn.textContent = isLoaded ? "Show Skeleton" : "Show Loaded";
+        });
+      })();
     </script>
   </body>
 </html>

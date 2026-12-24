@@ -1,5 +1,5 @@
 @layer bubble.components {
-  /* Apple-proportioned stretching membrane switch */
+  /* Apple-proportioned stretching membrane switch (input or role="switch" button) */
   .bc-switch {
     position: relative;
     display: inline-flex;
@@ -10,12 +10,14 @@
     font-size: 0.875rem;
   }
 
-  .bc-switch__input {
+  .bc-switch__input,
+  .bc-switch-btn {
     appearance: none;
     position: relative;
     width: 50px;
     height: 30px;
     margin: 0;
+    padding: 0;
     flex-shrink: 0;
     border: 1px solid var(--bc-border);
     border-radius: var(--bc-radius-pill);
@@ -26,7 +28,8 @@
       border-color 200ms ease;
   }
 
-  .bc-switch__input::after {
+  .bc-switch__input::after,
+  .bc-switch-btn::after {
     content: "";
     position: absolute;
     top: 2px;
@@ -41,26 +44,133 @@
       width 180ms var(--bc-ease-damped);
   }
 
-  .bc-switch__input:disabled {
+  .bc-switch__input:disabled,
+  .bc-switch-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  .bc-switch__input:active::after {
+  .bc-switch__input:active::after,
+  .bc-switch-btn:active::after {
     width: 30px;
   }
 
-  .bc-switch__input:checked {
+  .bc-switch__input:checked,
+  .bc-switch-btn[aria-checked="true"] {
     background-color: var(--bc-accent);
     border-color: transparent;
   }
 
-  .bc-switch__input:checked::after {
+  .bc-switch__input:checked::after,
+  .bc-switch-btn[aria-checked="true"]::after {
     transform: translateX(20px);
   }
 
-  .bc-switch__input:checked:active::after {
+  .bc-switch__input:checked:active::after,
+  .bc-switch-btn[aria-checked="true"]:active::after {
     transform: translateX(14px);
     width: 30px;
+  }
+
+  /* Droplet checkbox & radio sphere */
+  .bc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .bc-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .bc-check-box,
+  .bc-radio-dot {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--bc-radius-pill);
+    border: 1.5px solid var(--bc-border-strong);
+    background-color: var(--bc-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      transform 200ms var(--bc-ease-spring),
+      border-color 180ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .bc-check-box::before,
+  .bc-radio-dot::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-accent);
+    transform: scale(0.25);
+    opacity: 0;
+    transition: transform var(--bc-duration-base) var(--bc-ease-spring), opacity 160ms ease;
+  }
+
+  input:checked + .bc-check-box,
+  input:checked + .bc-radio-dot {
+    border-color: transparent;
+    box-shadow: 0 4px 12px -3px rgba(0, 113, 227, 0.45);
+  }
+
+  .bc-choice:hover .bc-check-box,
+  .bc-choice:hover .bc-radio-dot {
+    border-color: var(--bc-accent);
+  }
+
+  .bc-choice:active .bc-check-box,
+  .bc-choice:active .bc-radio-dot {
+    transform: scale(0.92);
+  }
+
+  .bc-check-path {
+    position: relative;
+    z-index: 2;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 260ms var(--bc-ease-damped) 40ms;
+  }
+
+  .bc-radio-core {
+    position: relative;
+    z-index: 2;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--bc-radius-pill);
+    background-color: #fff;
+    transform: scale(0);
+    transition: transform var(--bc-duration-base) var(--bc-ease-spring);
+  }
+
+  input:checked + .bc-check-box::before,
+  input:checked + .bc-radio-dot::before {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  input:checked + .bc-check-box .bc-check-path {
+    stroke-dashoffset: 0;
+  }
+
+  input:checked + .bc-radio-dot .bc-radio-core {
+    transform: scale(1);
   }
 }

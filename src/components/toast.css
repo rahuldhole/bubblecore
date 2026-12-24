@@ -1,5 +1,17 @@
 @layer bubble.components {
-  /* Floating notification layer: backdrop-filter allowed */
+  /* Floating notification queue: backdrop-filter allowed */
+  .bc-toast-stack {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(calc(100vw - 40px), 320px);
+    pointer-events: none;
+  }
+
   .bc-toast {
     position: fixed;
     right: 16px;
@@ -14,11 +26,11 @@
     border-radius: var(--bc-radius-pill);
     background-color: var(--bc-surface-float);
     color: var(--bc-fg);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     box-shadow: var(--bc-rim), var(--bc-shadow-lg);
-    -webkit-backdrop-filter: saturate(180%) blur(var(--bc-blur-md));
-    backdrop-filter: saturate(180%) blur(var(--bc-blur-md));
+    -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-md));
+    backdrop-filter: saturate(185%) blur(var(--bc-blur-md));
     opacity: 0;
     pointer-events: none;
     transform: translate3d(0, 18px, 0) scale(0.92);
@@ -31,6 +43,38 @@
     opacity: 1;
     pointer-events: auto;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .bc-toast--queue {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    border-radius: var(--bc-radius-mid);
+    justify-content: space-between;
+    overflow: hidden;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    animation: bc-toast-in var(--bc-duration-base) var(--bc-ease-spring) forwards;
+  }
+
+  .bc-toast--leaving {
+    animation: bc-toast-out 200ms var(--bc-ease-damped) forwards;
+  }
+
+  .bc-toast__close {
+    border: 0;
+    background: transparent;
+    color: var(--bc-fg-muted);
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0 0.2rem;
+    cursor: pointer;
+  }
+
+  .bc-toast__close:hover {
+    color: var(--bc-fg);
   }
 
   .bc-toast__dot {
@@ -51,5 +95,58 @@
 
   .bc-toast__dot--crimson {
     background-color: var(--bc-status-crimson);
+  }
+
+  .bc-toast__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--bc-accent);
+    opacity: 0.65;
+    transform-origin: left;
+    animation: bc-toast-drain 3600ms linear forwards;
+  }
+
+  .bc-toast__progress--emerald {
+    background-color: var(--bc-status-emerald);
+  }
+
+  .bc-toast__progress--amber {
+    background-color: var(--bc-status-amber);
+  }
+
+  .bc-toast__progress--crimson {
+    background-color: var(--bc-status-crimson);
+  }
+
+  @keyframes bc-toast-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.92);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes bc-toast-out {
+    to {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.95);
+    }
+  }
+
+  @keyframes bc-toast-drain {
+    from {
+      transform: scaleX(1);
+    }
+
+    to {
+      transform: scaleX(0);
+    }
   }
 }

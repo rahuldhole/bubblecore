@@ -1,28 +1,50 @@
 @layer bubble.components {
-  /* Meniscus floating drawer: backdrop-filter allowed */
-  .bc-drawer {
+  /* Meniscus floating drawer & backdrop: backdrop-filter allowed */
+  .bc-drawer-backdrop {
     position: fixed;
-    top: 12px;
-    right: 12px;
-    bottom: 12px;
-    z-index: 60;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    justify-content: flex-end;
+    background-color: var(--bc-surface-backdrop);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 240ms ease,
+      backdrop-filter 280ms ease,
+      -webkit-backdrop-filter 280ms ease;
+  }
+
+  .bc-drawer-backdrop[data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+    -webkit-backdrop-filter: blur(var(--bc-blur-sm));
+    backdrop-filter: blur(var(--bc-blur-sm));
+  }
+
+  .bc-drawer {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 1rem;
-    width: min(calc(100vw - 24px), 340px);
-    padding: 1.25rem;
-    border: 1px solid var(--bc-border);
+    width: min(100vw, 380px);
+    height: 100%;
+    padding: 1.5rem;
+    border-left: 1px solid var(--bc-border);
     border-radius: 36px 0 0 36px;
     background-color: var(--bc-surface-float);
     box-shadow: var(--bc-rim), var(--bc-shadow-lg);
-    -webkit-backdrop-filter: saturate(180%) blur(var(--bc-blur-lg));
-    backdrop-filter: saturate(180%) blur(var(--bc-blur-lg));
-    transform: translate3d(calc(100% + 24px), 0, 0);
+    -webkit-backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    backdrop-filter: saturate(185%) blur(var(--bc-blur-lg));
+    transform: translate3d(104%, 0, 0);
     transition:
       transform var(--bc-duration-slow) var(--bc-ease-sheet),
       border-radius var(--bc-duration-slow) var(--bc-ease-sheet);
   }
 
+  .bc-drawer-backdrop[data-state="open"] > .bc-drawer,
   .bc-drawer[data-state="open"] {
     transform: translate3d(0, 0, 0);
     border-radius: 24px 0 0 24px;
@@ -37,13 +59,17 @@
 
   .bc-drawer__title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.125rem;
     font-weight: 650;
+    letter-spacing: -0.02em;
   }
 
   .bc-drawer__body {
     flex: 1;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
     font-size: 0.875rem;
     color: var(--bc-fg-muted);
   }

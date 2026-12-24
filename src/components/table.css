@@ -1,0 +1,101 @@
+@layer bubble.components {
+  /* Inline floating capsule data table */
+  .bc-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    text-align: left;
+  }
+
+  .bc-table th {
+    padding: 0.35rem 1rem;
+    font-size: 0.68rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bc-fg-muted);
+  }
+
+  .bc-table__sort {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .bc-table__sort:hover {
+    color: var(--bc-fg);
+  }
+
+  .bc-row {
+    background-color: var(--bc-surface-subtle);
+    transition:
+      transform var(--bc-duration-fast) var(--bc-ease-spring),
+      background-color 180ms ease,
+      box-shadow 220ms var(--bc-ease-damped);
+  }
+
+  .bc-row:hover {
+    transform: translateY(-1.5px) scale(1.005);
+    background-color: var(--bc-surface-hover);
+    box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.16), var(--bc-rim);
+  }
+
+  .bc-row td {
+    padding: 0.78rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .bc-row td:first-child {
+    border-radius: 14px 0 0 14px;
+    font-weight: 550;
+  }
+
+  .bc-row td:last-child {
+    border-radius: 0 14px 14px 0;
+  }
+
+  .bc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--bc-radius-pill);
+    font-size: 0.68rem;
+    font-weight: 650;
+  }
+
+  .bc-badge--emerald {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #059669;
+  }
+
+  .bc-badge--amber {
+    background-color: rgba(217, 119, 6, 0.14);
+    color: #b45309;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bc-badge--emerald {
+      color: #34d399;
+    }
+
+    :root:not([data-theme="light"]) .bc-badge--amber {
+      color: #fbbf24;
+    }
+  }
+
+  [data-theme="dark"] .bc-badge--emerald {
+    color: #34d399;
+  }
+
+  [data-theme="dark"] .bc-badge--amber {
+    color: #fbbf24;
+  }
+}

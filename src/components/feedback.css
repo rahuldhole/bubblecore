@@ -1,0 +1,121 @@
+@layer bubble.components {
+  /* Inline collapsing alerts, liquid progress sheen & calm breathing skeleton */
+  .bc-alert-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 280ms var(--bc-ease-damped),
+      opacity 220ms ease,
+      margin 280ms ease;
+  }
+
+  .bc-alert-wrap[data-state="dismissed"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-bottom: -8px;
+    pointer-events: none;
+  }
+
+  .bc-alert-inner {
+    overflow: hidden;
+  }
+
+  .bc-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.62rem 0.85rem;
+    border-radius: var(--bc-radius-mid);
+    font-size: 0.75rem;
+    font-weight: 550;
+  }
+
+  .bc-alert--emerald {
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    color: #047857;
+  }
+
+  .bc-alert--amber {
+    background-color: rgba(217, 119, 6, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.22);
+    color: #b45309;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bc-alert--emerald {
+      color: #6ee7b7;
+    }
+
+    :root:not([data-theme="light"]) .bc-alert--amber {
+      color: #fcd34d;
+    }
+  }
+
+  [data-theme="dark"] .bc-alert--emerald {
+    color: #6ee7b7;
+  }
+
+  [data-theme="dark"] .bc-alert--amber {
+    color: #fcd34d;
+  }
+
+  .bc-alert__close {
+    border: 0;
+    padding: 0 0.2rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bc-progress {
+    height: 10px;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-surface-track);
+    overflow: hidden;
+  }
+
+  .bc-progress__fill {
+    position: relative;
+    height: 100%;
+    border-radius: var(--bc-radius-pill);
+    background-color: var(--bc-accent);
+    overflow: hidden;
+    transition: width 420ms var(--bc-ease-damped);
+  }
+
+  .bc-progress__fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    transform: translateX(-100%);
+    animation: bc-sheen-glide 2.2s ease-in-out infinite;
+  }
+
+  @keyframes bc-sheen-glide {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .bc-skeleton {
+    background-color: var(--bc-surface-track);
+    border-radius: var(--bc-radius-pill);
+    animation: bc-skel-breathe 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bc-skel-breathe {
+    0%,
+    100% {
+      opacity: 0.48;
+    }
+
+    50% {
+      opacity: 0.92;
+    }
+  }
+}
